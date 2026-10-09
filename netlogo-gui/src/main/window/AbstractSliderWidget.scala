@@ -136,9 +136,10 @@ trait AbstractSliderWidget extends MultiErrorWidget with ThemeSync {
   protected var _name = ""
   private var _units = ""
   private var _vertical = false
+
   private val sliderData = new SliderData(this)
 
-  val nameComponent = new Label(loc"(slider)") {
+  lazy val nameComponent = new Label(loc"(slider)") {
     setBaseFont(getFont.deriveFont(_boldState))
   }
 
@@ -336,6 +337,9 @@ trait AbstractSliderWidget extends MultiErrorWidget with ThemeSync {
       }
     }
   }
+
+  override def getTooltipComponents: Seq[Component] =
+    Seq(nameComponent)
 
   def valueString(num: Double): String = {
     var numString = Dump.number(num)
