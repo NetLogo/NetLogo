@@ -13,7 +13,8 @@ case class ResolvedFile(path: String, relative: String, source: String)
 trait CompilationEnvironment {
   def profilingEnabled: Boolean
   def resolvePath(path: String): String
-  def resolveModulePath(currentFile:Option[String], pathComponents: Seq[String], save: Boolean): Try[ResolvedModule]
+  def resolveModulePath(currentFile: Option[String], upCount: Integer, pathComponents: Seq[String],
+                        save: Boolean): Try[ResolvedModule]
   def exists(path: String): Boolean
   def getSource(filename: String): String
   def findBundledInclude(path: String): Option[String]
@@ -23,7 +24,8 @@ trait CompilationEnvironment {
 class DummyCompilationEnvironment extends CompilationEnvironment {
   def profilingEnabled = false
   def resolvePath(filename: String): String = filename
-  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean) = Failure(new Exception)
+  def resolveModulePath(currentFile: Option[String], upCount: Integer, modulePath: Seq[String],
+                        save: Boolean) = Failure(new Exception)
   def exists(filename: String): Boolean = false
   def getSource(filename: String): String =
     if (filename == "aggregate") "" else throw new UnsupportedOperationException

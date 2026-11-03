@@ -19,13 +19,16 @@ trait AbstractCompilationEnvironment {
   def getModuleVersion(from: Option[PackageSpec], name: String): Option[VersionSpec]
   def setModuleVersion(from: Option[PackageSpec], name: String, version: VersionSpec): Unit
 
-  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean): Try[ResolvedModule] = {
+  def resolveModulePath(currentFile: Option[String], upCount: Integer, modulePath: Seq[String],
+                        save: Boolean): Try[ResolvedModule] = {
+
+    val localPathPrefix =
+      Prefix(s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
+                                        .getOrElse(""))}/${"../" * upCount}", false)
+    val repoPathPrefixes =
+      Seq(Prefix(s"${APIPM.localPackagesPath.toString}/", true), Prefix(s"${APIPM.remotePackagesPath.toString}/", true))
     val pathPrefixes: Seq[Prefix] =
-      Seq( Prefix(s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
-                                             .getOrElse(""))}/", false)
-         , Prefix(s"${APIPM.localPackagesPath.toString}/", true)
-         , Prefix(s"${APIPM.remotePackagesPath.toString}/", true)
-         )
+      if (upCount > 0) Seq(localPathPrefix) else localPathPrefix +: repoPathPrefixes
 
     val currentModule: Option[PackageSpec] = currentFile.flatMap(file => Option(new File(file).getParentFile))
                                                .flatMap(PackageUtils.createSpec)
@@ -95,7 +98,8 @@ trait AbstractCompilationEnvironment {
             }
 
             if (siblings.nonEmpty || descendants.nonEmpty) {
-              Success(FileModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
+              Success(FileModule(PathUtils.standardize(resolvePath(prefix)), pathWithExt, siblings ++ descendants,
+                                 versioned))
             } else {
               p
             }

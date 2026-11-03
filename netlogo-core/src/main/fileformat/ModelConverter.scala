@@ -57,8 +57,9 @@ class ModelConverter(
             def profilingEnabled = compilationEnv.profilingEnabled
             def resolvePath(path: String): String =
               FileIO.resolvePath(path, modelPath).map(_.normalize.toString).getOrElse(path)
-            def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean) =
-              compilationEnv.resolveModulePath(currentFile, modulePath, save)
+            def resolveModulePath(currentFile: Option[String], upCount: Integer, modulePath: Seq[String],
+                                  save: Boolean) =
+              compilationEnv.resolveModulePath(currentFile, upCount, modulePath, save)
             def findBundledInclude(path: String): Option[String] =
               compilationEnv.findBundledInclude(path)
             def findBundledImport(path: Seq[String]): Option[ResolvedModule] =

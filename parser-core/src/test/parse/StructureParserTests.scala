@@ -8,7 +8,7 @@ import org.nlogo.core.{ CompilationOperand, DummyCompilationEnvironment, DummyEx
 import org.nlogo._
 import org.scalatest.funsuite.AnyFunSuite
 
-import scala.util.{ Success, Try }
+import scala.util.{ Failure, Success, Try }
 
 class StructureParserTests extends AnyFunSuite {
 
@@ -357,22 +357,27 @@ class StructureParserTests extends AnyFunSuite {
     class TestCompilationEnvironment extends DummyCompilationEnvironment {
       override def resolveModulePath(
         currentFile: Option[String],
+        upCount: Integer,
         modulePath: Seq[String],
         save: Boolean
       ): Try[ResolvedModule] = {
 
-        val separator = System.getProperty("file.separator")
-        val suffix = sourceType.suffix
-        val getParentDir = (x: String) => x.dropRight(x.length - x.lastIndexOf(separator))
-        val parentDir = currentFile.map(getParentDir(_)).flatMap(x => if (x.isEmpty) None else Some(x))
+        if (upCount > 0) {
+          Failure(new Exception)
+        } else {
+          val separator = System.getProperty("file.separator")
+          val suffix = sourceType.suffix
+          val getParentDir = (x: String) => x.dropRight(x.length - x.lastIndexOf(separator))
+          val parentDir = currentFile.map(getParentDir(_)).flatMap(x => if (x.isEmpty) None else Some(x))
 
-        (parentDir, modulePath) match {
-          case (None, Seq("FOO")) => Success(FileModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
-          case (None, Seq("BAR")) if barSrc.nonEmpty => Success(FileModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
-                                                                           false))
-          case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(FileModule("", s"baz/qaz.$suffix",
-                                                                                  Seq(s"baz/qaz.$suffix"), false))
-          case _ => Success(FileModule("", "", Seq(), false))
+          (parentDir, modulePath) match {
+            case (None, Seq("FOO")) => Success(FileModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
+            case (None, Seq("BAR")) if barSrc.nonEmpty => Success(FileModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
+                                                                            false))
+            case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(FileModule("", s"baz/qaz.$suffix",
+                                                                                    Seq(s"baz/qaz.$suffix"), false))
+            case _ => Success(FileModule("", "", Seq(), false))
+          }
         }
       }
     }

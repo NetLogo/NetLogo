@@ -82,13 +82,14 @@ object StructureParser {
 
               val (suppliedFiles, versioned) = {
                 compilationEnvironment.findBundledImport(currentImport.pathComponents).fold {
-                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathComponents, true)
+                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.upCount,
+                                                           currentImport.pathComponents, true)
                 }(Success(_)) match {
                   case Success(FileModule(prefix, _, paths, versioned)) =>
                     (paths.map { path =>
                       includeFile(compilationEnvironment, path) match {
                         case Some((_, source)) =>
-                          ResolvedFile(path, path.stripPrefix(prefix), source)
+                          ResolvedFile(path, path.stripPrefix(prefix).stripPrefix("/"), source)
 
                         case None =>
                           exception(loc"Could not find $path", currentImport.token)
@@ -142,7 +143,7 @@ object StructureParser {
                             stripped
                           }
                         } else {
-                          lastImportComponent
+                          s"$lastImportComponent:"
                         }
                       }
                   }
@@ -446,7 +447,7 @@ object StructureParser {
   }
 
   @throws(classOf[CompilerException])
-  def findImports(tokens: Iterator[Token]): Seq[Seq[String]] = {
+  def findImports(tokens: Iterator[Token]): Seq[(Integer, Seq[String])] = {
     val reader = new SeqReader[Token](tokens.filter(_.tpe != TokenType.Comment).map(Namer0).to(LazyList), _.start)
     val combinators = new StructureCombinators
 
@@ -454,7 +455,7 @@ object StructureParser {
       case combinators.Success(declarations, _) => {
         declarations.flatMap(x =>
           x match {
-            case StructureDeclarations.Import(pathComponents, _, _, _) => Seq(pathComponents)
+            case StructureDeclarations.Import(pathComponents, upCount, _, _, _) => Seq((upCount, pathComponents))
             case _ => Seq()
           })
       }

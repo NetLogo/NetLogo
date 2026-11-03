@@ -186,9 +186,9 @@ abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
       (path, workspace.getCompilationEnvironment.resolvePath(path))
     }
 
-    val imports: Seq[(String, String)] = workspace.compiler.frontEnd.findImports(getText).flatMap { list =>
+    val imports: Seq[(String, String)] = workspace.compiler.frontEnd.findImports(getText).flatMap { (upCount, list) =>
       workspace.getCompilationEnvironment.findBundledImport(list).orElse {
-        workspace.getCompilationEnvironment.resolveModulePath(None, list, false).toOption
+        workspace.getCompilationEnvironment.resolveModulePath(None, upCount, list, false).toOption
       }.map {
         case FileModule(_, path, _, _) =>
           (list.last, PathUtils.standardize(path))

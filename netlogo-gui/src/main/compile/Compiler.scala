@@ -177,9 +177,9 @@ class Compiler(dialect: Dialect) extends PresentationCompilerInterface {
     currentFile: Option[String] = None,
     oldPaths: Set[String] = Set()
   ): Seq[String] = {
-    val imports = frontEnd.findImports(source).flatMap { imp =>
+    val imports = frontEnd.findImports(source).flatMap { (upCount, imp) =>
       compilationEnvironment.findBundledImport(imp)
-        .orElse(compilationEnvironment.resolveModulePath(currentFile, imp, false).toOption)
+        .orElse(compilationEnvironment.resolveModulePath(currentFile, upCount, imp, false).toOption)
     }
 
     val paths = imports.flatMap {

@@ -80,7 +80,7 @@ object StructureChecker {
 
     for (declaration <- declarations) {
       declaration match {
-        case Import(pathComponents, _, _, token) =>
+        case Import(pathComponents, _, _, _, token) =>
           if (pathComponents.exists(x => separators.exists(x.contains))) {
             exception(loc"Import paths may not contain slash or the system path separator", token)
           }
