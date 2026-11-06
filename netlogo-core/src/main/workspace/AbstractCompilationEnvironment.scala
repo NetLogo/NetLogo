@@ -22,9 +22,17 @@ trait AbstractCompilationEnvironment {
   def resolveModulePath(currentFile: Option[String], upCount: Integer, modulePath: Seq[String],
                         save: Boolean): Try[ResolvedModule] = {
 
+    val localPathBase =
+      s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString)).getOrElse(""))}/"
+    val crossesPackageIni = (0 until upCount).foldLeft(false) { (p, i) =>
+      p || Files.isRegularFile(Paths.get(s"$localPathBase${"../" * i}/package.ini"))
+    }
+
+    if (crossesPackageIni)
+      return Failure(new Exception(loc"Cannot go up beyond package boundary"))
+
     val localPathPrefix =
-      Prefix(s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
-                                        .getOrElse(""))}/${"../" * upCount}", false)
+      Prefix(s"$localPathBase${"../" * upCount}", false)
     val repoPathPrefixes =
       Seq(Prefix(s"${APIPM.localPackagesPath.toString}/", true), Prefix(s"${APIPM.remotePackagesPath.toString}/", true))
     val pathPrefixes: Seq[Prefix] =
