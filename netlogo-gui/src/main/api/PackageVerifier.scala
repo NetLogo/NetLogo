@@ -4,7 +4,7 @@ package org.nlogo.api
 
 import java.nio.file.{ Files, Path, Paths }
 
-import org.nlogo.core.{ CompilationEnvironment, Femto, FrontEndInterface, LocaleContext, ResolvedModule,
+import org.nlogo.core.{ BundledModule, CompilationEnvironment, Femto, FileModule, FrontEndInterface, LocaleContext,
                         StructureDeclarations }, StructureDeclarations.{ Declaration, Export, Import, Procedure }
 
 import scala.util.{ Success, Try }
@@ -57,7 +57,7 @@ object PackageVerifier {
             val full: String = comps.mkString(":")
 
             environment.resolveModulePath(Some(path.toString), comps, false) match {
-              case Success(ResolvedModule(pref, file, _, _)) =>
+              case Success(FileModule(pref, file, _, _)) =>
                 val prefix: Path = Paths.get(pref)
                 val path: Path = Paths.get(file)
 
@@ -82,6 +82,9 @@ object PackageVerifier {
                 } else if (root.relativize(path).toString.startsWith("..")) {
                   throw new Exception(loc"Module $module imports $full, which is outside of the package.")
                 }
+
+              case Success(BundledModule(_, _)) =>
+                throw new Exception(loc"Module $module imports $full, which is not from a published package.")
 
               case _ =>
                 throw new Exception(loc"Module $module imports $full, which cannot be found.")

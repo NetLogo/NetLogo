@@ -3,7 +3,7 @@
 package org.nlogo.parse
 
 import org.nlogo.core.{ CompilationOperand, DummyCompilationEnvironment, DummyExtensionManager, DummyLibraryManager,
-                        CompilerException, Femto, ResolvedModule, StructureResults }
+                        CompilerException, Femto, FileModule, ResolvedModule, StructureResults }
 
 import org.nlogo._
 import org.scalatest.funsuite.AnyFunSuite
@@ -367,12 +367,12 @@ class StructureParserTests extends AnyFunSuite {
         val parentDir = currentFile.map(getParentDir(_)).flatMap(x => if (x.isEmpty) None else Some(x))
 
         (parentDir, modulePath) match {
-          case (None, Seq("FOO")) => Success(ResolvedModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
-          case (None, Seq("BAR")) if barSrc.nonEmpty => Success(ResolvedModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
-                                                                               false))
-          case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(ResolvedModule("", s"baz/qaz.$suffix",
-                                                                                      Seq(s"baz/qaz.$suffix"), false))
-          case _ => Success(ResolvedModule("", "", Seq(), false))
+          case (None, Seq("FOO")) => Success(FileModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
+          case (None, Seq("BAR")) if barSrc.nonEmpty => Success(FileModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
+                                                                           false))
+          case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(FileModule("", s"baz/qaz.$suffix",
+                                                                                  Seq(s"baz/qaz.$suffix"), false))
+          case _ => Success(FileModule("", "", Seq(), false))
         }
       }
     }

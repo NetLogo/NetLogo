@@ -7,7 +7,7 @@ import java.nio.file.{ Files, FileVisitOption, Path, Paths }
 import java.util.Locale
 
 import org.nlogo.api.{ DepSpec, FileIO, PackageManager => APIPM, PackageSpec, PackageUtils, VersionSpec }
-import org.nlogo.core.{ LocaleContext, ResolvedModule }
+import org.nlogo.core.{ FileModule, LocaleContext, ResolvedModule }
 import org.nlogo.util.PathUtils
 
 import scala.util.{ Failure, Success, Try }
@@ -21,7 +21,8 @@ trait AbstractCompilationEnvironment {
 
   def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean): Try[ResolvedModule] = {
     val pathPrefixes: Seq[Prefix] =
-      Seq( Prefix(s"${resolvePath(currentFile.map(x => Paths.get(x).getParent.toString).getOrElse(""))}/", false)
+      Seq( Prefix(s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
+                                             .getOrElse(""))}/", false)
          , Prefix(s"${APIPM.userPackagesPath.toString}/", true)
          , Prefix(s"${APIPM.packagesPath.toString}/", true)
          )
@@ -94,7 +95,7 @@ trait AbstractCompilationEnvironment {
             }
 
             if (siblings.nonEmpty || descendants.nonEmpty) {
-              Success(ResolvedModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
+              Success(FileModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
             } else {
               p
             }

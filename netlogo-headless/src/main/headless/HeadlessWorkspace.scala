@@ -101,6 +101,9 @@ extends AbstractWorkspace(_world) with WorldLoaderInterface with PrimaryWorkspac
     resourceManager.setResources(model.resources)
   }
 
+  def getModel: Option[Model] =
+    _openModel
+
   val outputAreaBuffer = new StringBuilder
 
   /**
