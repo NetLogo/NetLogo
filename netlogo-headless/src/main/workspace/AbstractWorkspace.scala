@@ -17,12 +17,15 @@ import
   api.{ PlotInterface, CommandLogoThunk, Dump, Exceptions, ExtensionManager => APIEM, ExternalResourceManager,
     ExportPlotWarningAction, FileIO, HubNetInterface, HubNetWorkspaceInterface, JobOwner, LibraryManager, LogoException, MersenneTwisterFast, ModelType,
     PreviewCommands, PackageManager => APIPM, ReporterLogoThunk, SimpleJobOwner, WorldPropertiesInterface },
-  core.{ CompilationEnvironment, AgentKind, CompilerException, Femto, File, FileMode, LiteralParser, LocaleContext },
+  core.{ BundledInclude, BundledModule, CompilationEnvironment, AgentKind, CompilerException, Femto, File, FileMode,
+         LiteralParser, LocaleContext, Model, ResolvedFile, ResolvedModule },
   fileformat.FileFormat,
   nvm.{ Activation, Command, Context, FileManager, ImportHandler,
     Instruction, Job, JobManagerInterface, MutableLong, Procedure, RuntimePrimitiveException, Workspace },
     Procedure.{ NoProcedures, ProceduresMap },
   plot.{ CorePlotExporter, PlotManager }
+
+import org.nlogo.util.PathUtils
 
 import AbstractWorkspaceTraits._
 
@@ -172,6 +175,37 @@ with ExtendableWorkspace with ExtensionCompilationEnvironment with APIConformant
         } catch {
           case ex: MalformedURLException =>
             throw new IllegalStateException(s"$path is not a valid pathname: $ex")
+        }
+      }
+
+      override def findBundledInclude(path: String): Option[String] = {
+        val fullPath: String = PathUtils.standardize(NioPaths.get(path).normalize.toString)
+
+        getModel.flatMap(_.includes.collectFirst {
+          case BundledInclude(`fullPath`, text, false) =>
+            text
+        })
+      }
+
+      override def findBundledImport(path: Seq[String]): Option[ResolvedModule] = {
+        val fullPath: String = PathUtils.standardize(NioPaths.get(path.mkString("/")).normalize.toString).toLowerCase
+
+        getModel.flatMap { model =>
+          model.includes.collectFirst {
+            case BundledInclude(s"$pathNoExt.nlm", text, true) if pathNoExt == fullPath =>
+              BundledModule(s"$fullPath.nlm", Seq(ResolvedFile(s"$fullPath.nlm", s"$fullPath.nlm", text)))
+          }.orElse {
+            val children: Seq[ResolvedFile] = model.includes.collect {
+              case BundledInclude(s"$path", text, true) if path.startsWith(fullPath) =>
+                ResolvedFile(path, path, text)
+            }
+
+            if (children.nonEmpty) {
+              Some(BundledModule(fullPath, children))
+            } else {
+              None
+            }
+          }
         }
       }
     }
@@ -778,6 +812,8 @@ object AbstractWorkspaceTraits {
 
     import scala.io.Source
 
+    def getModel: Option[Model]
+
     def attachModelDir(filePath: String): String = {
       if (new JFile(filePath).isAbsolute())
         filePath
@@ -821,6 +857,37 @@ object AbstractWorkspaceTraits {
         } catch {
           case ex: MalformedURLException =>
             throw new IllegalStateException(s"$path is not a valid pathname: $ex")
+        }
+      }
+
+      override def findBundledInclude(path: String): Option[String] = {
+        val fullPath: String = PathUtils.standardize(NioPaths.get(path).normalize.toString)
+
+        getModel.flatMap(_.includes.collectFirst {
+          case BundledInclude(`fullPath`, text, false) =>
+            text
+        })
+      }
+
+      override def findBundledImport(path: Seq[String]): Option[ResolvedModule] = {
+        val fullPath: String = PathUtils.standardize(NioPaths.get(path.mkString("/")).normalize.toString).toLowerCase
+
+        getModel.flatMap { model =>
+          model.includes.collectFirst {
+            case BundledInclude(s"$pathNoExt.nlm", text, true) if pathNoExt == fullPath =>
+              BundledModule(s"$fullPath.nlm", Seq(ResolvedFile(s"$fullPath.nlm", s"$fullPath.nlm", text)))
+          }.orElse {
+            val children: Seq[ResolvedFile] = model.includes.collect {
+              case BundledInclude(s"$path", text, true) if path.startsWith(fullPath) =>
+                ResolvedFile(path, path, text)
+            }
+
+            if (children.nonEmpty) {
+              Some(BundledModule(fullPath, children))
+            } else {
+              None
+            }
+          }
         }
       }
 

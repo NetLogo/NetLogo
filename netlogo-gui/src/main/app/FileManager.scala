@@ -6,13 +6,13 @@ import java.awt.{ Component, Container, FileDialog => AWTFileDialog }
 import java.awt.event.KeyEvent
 import java.io.{ File, IOException }
 import java.net.{ URI, URISyntaxException }
-import java.nio.file.{ Files, Paths }
+import java.nio.file.{ Files, Path, Paths }
 
 import scala.concurrent.{ ExecutionContext, Future }
 import scala.util.{ Failure, Try }
 
 import org.nlogo.analytics.Analytics
-import org.nlogo.core.{ LocaleContext, Model }
+import org.nlogo.core.{ BundledInclude, LocaleContext, Model }
 import org.nlogo.api.{ AbstractModelLoader, Exceptions, FileIO, LibraryManager, ModelReader, ModelSaver, ModelType,
                        Version }, ModelReader.{ emptyModelPath, modelSuffix }
 import org.nlogo.app.common.{ Actions, Dialogs, ExceptionCatchingAction, ModelConfig }, Actions.Ellipsis
@@ -21,7 +21,9 @@ import org.nlogo.app.tools.{ ModelsLibraryDialog, NetLogoWebSaver }
 import org.nlogo.awt.{ Hierarchy, UserCancelException }
 import org.nlogo.fileformat.{ FailedConversionResult, SuccessfulConversion }
 import org.nlogo.fileformat.FileFormat.ModelConversion
+import org.nlogo.nvm.IncludeSource
 import org.nlogo.swing.{ BrowserLauncher, FileDialog, ModalProgressTask, OptionPane, UserAction }, UserAction.MenuAction
+import org.nlogo.util.PathUtils
 import org.nlogo.window.{ Events, FileController, GUIWorkspace, LabManagerInterface, ReconfigureWorkspaceUI },
                           Events.{ AboutToCloseFilesEvent, AboutToQuitEvent, AboutToSaveModelEvent, LoadModelEvent,
                                    LoadErrorEvent, ModelSavedEvent, OpenModelEvent }
@@ -163,6 +165,76 @@ object FileManager {
         exception.foreach(throw _)
       }
     }
+  }
+
+  class BundleIncludesAction(parent: Component, workspace: AbstractWorkspaceScala, modelLoader: AbstractModelLoader,
+                             modelSaver: ModelSaver)
+    extends ExceptionCatchingAction(loc"Bundle Includes/Imports", parent) with MenuAction {
+
+    category = UserAction.FileCategory
+    group = UserAction.FileShareGroup
+    mnemonic = 'L'
+
+    @throws(classOf[UserCancelException])
+    @throws(classOf[IOException])
+    override def action(): Unit = {
+      if (workspace.getModelPath == null) {
+        new OptionPane(parent, loc"Invalid Model", loc"You must save the model before bundling includes and imports.",
+                       OptionPane.Options.Ok, OptionPane.Icons.error)
+
+        return
+      }
+
+      val model: Model = modelSaver.currentModel
+
+      workspace.compiler.findIncludes(workspace.getModelPath, model.code, workspace.getCompilationEnvironment) match {
+        case Some(includes) if includes.nonEmpty =>
+          val name: String = workspace.getModelFileName.stripSuffix(s".${ModelReader.modelSuffix}")
+          val path: String = FileDialog.showFiles(parent, loc"Save As", AWTFileDialog.SAVE,
+                                                  s"$name-bundled.${ModelReader.modelSuffix}")
+
+          try {
+            val bundled: Seq[BundledInclude] = includes.collect {
+              case (original, IncludeSource(file, isImport)) if file.endsWith(".nls") || file.endsWith(".nlm") =>
+                val path: Path = Paths.get(file)
+
+                if (!isImport && Paths.get(original).isAbsolute)
+                  throw BundleException(loc"""|This model includes a file using an absolute path, which cannot be
+                                              |bundled. To bundle it with the model, ensure that it is located in the
+                                              |current model''s folder or one of its child folders, and that it is
+                                              |included with a relative path.""")
+
+                val relative: String = PathUtils.standardize(Paths.get(workspace.getModelDir).relativize(path)
+                                                               .normalize.toString)
+
+                if (relative.startsWith(".."))
+                  throw BundleException(loc"""|This model includes a file located above the current model''s folder,
+                                              |which cannot be bundled. To bundle it with the model, ensure that it is
+                                              |located in the current model''s folder or one of its child folders, and
+                                              |that it is included with a relative path.""")
+
+                if (isImport) {
+                  BundledInclude(relative.toLowerCase, Files.readString(path), true)
+                } else {
+                  BundledInclude(relative, Files.readString(path), false)
+                }
+            }.toSeq
+
+            modelLoader.save(model.copy(includes = bundled),
+                             Paths.get(FileIO.ensureExtension(path, ModelReader.modelSuffix)).toUri)
+          } catch {
+            case BundleException(message) =>
+              new OptionPane(parent, loc"Invalid Model", message, OptionPane.Options.Ok, OptionPane.Icons.error)
+          }
+
+        case _ =>
+          new OptionPane(parent, loc"Invalid Model",
+                         loc"This model does not contain any included files or imported modules.",
+                         OptionPane.Options.Ok, OptionPane.Icons.error)
+      }
+    }
+
+    private case class BundleException(message: String) extends Exception(message)
   }
 
   class UploadToModelingCommonsAction(parent: Component)
@@ -559,6 +631,7 @@ class FileManager(app: App,
       new NewWindowAction(parent),
       new OpenAction(this, parent),
       new ModelsLibraryAction(this, parent, workspace.getLibraryManager),
+      new BundleIncludesAction(parent, workspace, modelLoader, modelSaver),
       new UploadToModelingCommonsAction(parent),
       new SaveAsNetLogoWebAction(this, workspace, modelSaver, parent),
       new ImportClientAction(this, workspace, parent),
