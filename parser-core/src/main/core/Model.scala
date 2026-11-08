@@ -18,6 +18,7 @@ case class Model(title: Option[String] = None,
   resources: Seq[ExternalResource] = Seq(),
   extensions: Seq[String] = Seq(),
   modules: Map[ModuleDep, String] = Map(),
+  includes: Seq[BundledInclude] = Seq(),
   // these are sections in the XML format that were not recognized by the current version but should
   // remain in the model file just in case for the user's benefit (Isaac B 7/6/25)
   unknownSections: Seq[XMLElement] = Seq()) {
@@ -73,3 +74,4 @@ class Section[A <: AnyRef](key: String, value: A) extends OptionalSection[A](key
 case class ModelSettings(snapToGrid: Boolean)
 
 case class ModuleDep(from: Option[String], name: String)
+case class BundledInclude(path: String, text: String, isImport: Boolean)

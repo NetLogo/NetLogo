@@ -10,13 +10,13 @@ import scala.collection.mutable.WeakHashMap
 import scala.util.Try
 import org.nlogo.agent.{ World, Agent, OutputObject }
 import org.nlogo.api.{ AppInterface, Dump, PackageManager => APIPM, ExtensionManager => APIEM, FileIO, HubNetInterface,
-                       LibraryManager, LogoException, OutputDestination, PackageSpec, PreviewCommands, VersionSpec,
-                       Workspace => APIWorkspace }
-import org.nlogo.core.{ CompilerException, Model, ModuleDep, View, Widget => CoreWidget, WorldDimensions,
-                        WorldDimensions3D }
-import org.nlogo.nvm.{ Activation, Instruction, Command, Context, Job, MutableLong, Procedure, Tracer }
-import org.nlogo.nvm.RuntimePrimitiveException
-import org.nlogo.api.PlotCompilationErrorAction
+                       LibraryManager, LogoException, OutputDestination, PackageSpec, PlotCompilationErrorAction,
+                       PreviewCommands, VersionSpec, Workspace => APIWorkspace }
+import org.nlogo.core.{ BundledInclude, BundledModule, CompilerException, Model, ModuleDep, ResolvedFile,
+                        ResolvedModule, View, Widget => CoreWidget, WorldDimensions, WorldDimensions3D }
+import org.nlogo.nvm.{ Activation, Instruction, Command, Context, Job, MutableLong, Procedure,
+                       RuntimePrimitiveException, Tracer }
+import org.nlogo.util.PathUtils
 
 import AbstractWorkspaceTraits._
 
@@ -191,6 +191,37 @@ abstract class AbstractWorkspaceScala(app: Option[AppInterface], val world: Worl
 
           instance.setModel(model.copy(modules =
             model.modules + ((ModuleDep(from.map(_.toString), name.toLowerCase), version.toString))))
+        }
+      }
+
+      override def findBundledInclude(path: String): Option[String] = {
+        val fullPath: String = PathUtils.standardize(Paths.get(path).normalize.toString)
+
+        app.flatMap(_.getModel.includes.collectFirst {
+          case BundledInclude(`fullPath`, text, false) =>
+            text
+        })
+      }
+
+      override def findBundledImport(path: Seq[String]): Option[ResolvedModule] = {
+        val fullPath: String = PathUtils.standardize(Paths.get(path.mkString("/")).normalize.toString).toLowerCase
+
+        app.flatMap { instance =>
+          instance.getModel.includes.collectFirst {
+            case BundledInclude(s"$pathNoExt.nlm", text, true) if pathNoExt == fullPath =>
+              BundledModule(s"$fullPath.nlm", Seq(ResolvedFile(s"$fullPath.nlm", s"$fullPath.nlm", text)))
+          }.orElse {
+            val children: Seq[ResolvedFile] = instance.getModel.includes.collect {
+              case BundledInclude(s"$path", text, true) if path.startsWith(fullPath) =>
+                ResolvedFile(path, path, text)
+            }
+
+            if (children.nonEmpty) {
+              Some(BundledModule(fullPath, children))
+            } else {
+              None
+            }
+          }
         }
       }
     }

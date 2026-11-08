@@ -4,7 +4,11 @@ package org.nlogo.core
 
 import scala.util.{ Failure, Try }
 
-case class ResolvedModule(prefix: String, path: String, paths: Seq[String], versioned: Boolean)
+sealed abstract trait ResolvedModule
+
+case class FileModule(prefix: String, path: String, paths: Seq[String], versioned: Boolean) extends ResolvedModule
+case class BundledModule(path: String, files: Seq[ResolvedFile]) extends ResolvedModule
+case class ResolvedFile(path: String, relative: String, source: String)
 
 trait CompilationEnvironment {
   def profilingEnabled: Boolean
@@ -12,6 +16,8 @@ trait CompilationEnvironment {
   def resolveModulePath(currentFile:Option[String], pathComponents: Seq[String], save: Boolean): Try[ResolvedModule]
   def exists(path: String): Boolean
   def getSource(filename: String): String
+  def findBundledInclude(path: String): Option[String]
+  def findBundledImport(path: Seq[String]): Option[ResolvedModule]
 }
 
 class DummyCompilationEnvironment extends CompilationEnvironment {
@@ -21,4 +27,6 @@ class DummyCompilationEnvironment extends CompilationEnvironment {
   def exists(filename: String): Boolean = false
   def getSource(filename: String): String =
     if (filename == "aggregate") "" else throw new UnsupportedOperationException
+  def findBundledInclude(path: String): Option[String] = None
+  def findBundledImport(path: Seq[String]): Option[ResolvedModule] = None
 }
