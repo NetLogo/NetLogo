@@ -2,57 +2,117 @@
 
 package org.nlogo.workspace
 
+import java.io.File
 import java.nio.file.{ Files, FileVisitOption, Path, Paths }
 import java.util.Locale
 
-import org.nlogo.api.{ FileIO, PackageManager => APIPM }
+import org.nlogo.api.{ DepSpec, FileIO, PackageManager => APIPM, PackageSpec, PackageUtils, VersionSpec }
 import org.nlogo.core.ResolvedModule
+import org.nlogo.util.PathUtils
+
+import scala.util.matching.Regex
 
 trait AbstractCompilationEnvironment {
 
   def resolvePath(path: String): String
 
-  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String]): Option[ResolvedModule] = {
-    val pathPrefixes =
-      Seq( s"${resolvePath(currentFile.map(x => Paths.get(x).getParent.toString).getOrElse(""))}/"
-         , s"${APIPM.userPackagesPath.toString}/"
-         , s"${APIPM.packagesPath.toString}/"
+  def getModuleVersion(from: Option[PackageSpec], name: String): Option[VersionSpec]
+  def setModuleVersion(from: Option[PackageSpec], name: String, version: VersionSpec): Unit
+
+  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean): Option[ResolvedModule] = {
+    val pathPrefixes: Seq[Prefix] =
+      Seq( Prefix(s"${resolvePath(currentFile.map(x => Paths.get(x).getParent.toString).getOrElse(""))}/", false)
+         , Prefix(s"${APIPM.userPackagesPath.toString}/", true)
+         , Prefix(s"${APIPM.packagesPath.toString}/", true)
          )
 
+    val currentModule: Option[PackageSpec] = currentFile.flatMap(file => Option(new File(file).getParentFile))
+                                               .flatMap(PackageUtils.createSpec)
+
+    val name: String = modulePath.head.toLowerCase
+
     pathPrefixes.foldLeft(None) {
-      (p, pathPrefix) =>
+      case (p, Prefix(prefix, versioned)) =>
         if (p.isDefined) { // If we already found some paths, just return those.
           p
         } else {
-          val path = resolvePath(s"$pathPrefix${modulePath.mkString("/").toLowerCase(Locale.ROOT)}")
+          val maybePath: Option[String] = {
+            if (versioned) {
+              getModuleVersion(currentModule, name) match {
+                case Some(version) if Files.exists(Paths.get(s"$prefix$name-$version")) =>
+                  Option(resolvePath(s"$prefix$name-$version/${modulePath.tail.mkString("/")
+                                                                 .toLowerCase(Locale.ROOT)}"))
 
-          // If the path points to a file, just return that file.
-          val (pathWithExt, siblings) = if (FileIO.isRegularFile(s"$path.nlm")) {
-            (s"$path.nlm", Seq(s"$path.nlm"))
-          } else {
-            (path, Seq())
-          }
+                case _ =>
+                  val spec: Option[DepSpec] = currentModule.flatMap(readModuleVersion(_, name))
 
-          // If the path points to a directory, search for module files in subdirectories. Note that there can be a file
-          // and a directory "foo.nlm" and "foo" at the same level where "foo" is an arbitrary string, so we need to
-          // check both cases separately. -- 2026-09-28 Kritphong M
-          val descendants = if (FileIO.isDirectory(path)) {
-            import scala.jdk.CollectionConverters.IteratorHasAsScala
-            val fileIterator = Files.walk(Paths.get(path), FileVisitOption.FOLLOW_LINKS).iterator.asScala
-            val isModuleFile = (x: Path) => Files.isRegularFile(x) && x.getFileName.toString.toLowerCase.endsWith(".nlm")
-            fileIterator.filter(isModuleFile).map(_.toString).toSeq
-          } else {
-            Seq()
-          }
+                  val paths: Array[File] = Option(new File(prefix).listFiles).getOrElse(Array[File]()).filter {
+                    PackageUtils.packageMatches(_, name, spec)
+                  }
 
-          if (siblings.nonEmpty || descendants.nonEmpty) {
-            Some(ResolvedModule(pathPrefix, pathWithExt, siblings ++ descendants))
-          } else {
-            None
+                  if (paths.nonEmpty) {
+                    val root: File = paths.maxBy(PackageUtils.versionSpec)
+
+                    if (save)
+                      PackageUtils.versionSpec(root).foreach(setModuleVersion(currentModule, name, _))
+
+                    Option(resolvePath(s"$prefix${root.getName}/${modulePath.tail.mkString("/")
+                                                                    .toLowerCase(Locale.ROOT)}"))
+                  } else {
+                    None
+                  }
+              }
+            } else {
+              Option(resolvePath(s"$prefix${modulePath.mkString("/").toLowerCase(Locale.ROOT)}"))
+            }
+          }.map(PathUtils.standardize)
+
+          maybePath.flatMap { path =>
+            // If the path points to a file, just return that file.
+            val (pathWithExt, siblings) = if (FileIO.isRegularFile(s"$path.nlm")) {
+              (s"$path.nlm", Seq(s"$path.nlm"))
+            } else {
+              (path, Seq())
+            }
+
+            // If the path points to a directory, search for module files in subdirectories. Note that there can be a file
+            // and a directory "foo.nlm" and "foo" at the same level where "foo" is an arbitrary string, so we need to
+            // check both cases separately. -- 2026-09-28 Kritphong M
+            val descendants = if (FileIO.isDirectory(path)) {
+              import scala.jdk.CollectionConverters.IteratorHasAsScala
+              val fileIterator = Files.walk(Paths.get(path), FileVisitOption.FOLLOW_LINKS).iterator.asScala
+              val isModuleFile = (x: Path) => Files.isRegularFile(x) && x.getFileName.toString.toLowerCase.endsWith(".nlm")
+              fileIterator.filter(isModuleFile).map(_.toString).map(PathUtils.standardize).toSeq
+            } else {
+              Seq()
+            }
+
+            if (siblings.nonEmpty || descendants.nonEmpty) {
+              Some(ResolvedModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
+            } else {
+              None
+            }
           }
         }
     }
 
   }
+
+  private def readModuleVersion(from: PackageSpec, name: String): Option[DepSpec] = {
+    val depsRegex: Regex = """\s*dependencies\s*=\s*(.+)""".r
+
+    val path: Path = APIPM.userPackagesPath.resolve(s"$from/package.ini")
+
+    if (Files.exists(path)) {
+      Files.readString(path).split("\r?\n").collectFirst {
+        case depsRegex(deps) =>
+          deps.split(',').flatMap(DepSpec.parse)
+      }.flatMap(_.find(_.name == name))
+    } else {
+      None
+    }
+  }
+
+  private case class Prefix(path: String, versioned: Boolean)
 
 }
