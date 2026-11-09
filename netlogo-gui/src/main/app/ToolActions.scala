@@ -64,7 +64,7 @@ class OpenLibrariesDialog( frame:              Frame
                          , tokenizeSource:     String => Iterator[Token]
                          , updateSource:       ((String) => String) => Unit
                          , getExtPathMappings: () => Map[String, Path]
-                         ) extends ShowDialogAction(loc"Extensions") with MenuAction {
+                         ) extends ShowDialogAction(loc"Extensions and Packages") with MenuAction {
 
   category = ToolsCategory
   group    = ToolsSettingsGroup
