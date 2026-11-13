@@ -7,7 +7,7 @@ import java.nio.file.{ Files, FileVisitOption, Path, Paths }
 import java.util.Locale
 
 import org.nlogo.api.{ DepSpec, FileIO, PackageManager => APIPM, PackageSpec, PackageUtils, VersionSpec }
-import org.nlogo.core.{ FileModule, LocaleContext, ResolvedModule }
+import org.nlogo.core.{ FileModule, ImportPathPrefix, LocaleContext, ResolvedModule }
 import org.nlogo.util.PathUtils
 
 import scala.util.{ Failure, Success, Try }
@@ -19,13 +19,38 @@ trait AbstractCompilationEnvironment {
   def getModuleVersion(from: Option[PackageSpec], name: String): Option[VersionSpec]
   def setModuleVersion(from: Option[PackageSpec], name: String, version: VersionSpec): Unit
 
-  def resolveModulePath(currentFile: Option[String], upCount: Integer, modulePath: Seq[String],
-                        save: Boolean): Try[ResolvedModule] = {
+  private def distanceTo(path: Path, filename: String): Option[Int] = {
+    if (path == null) {
+      None
+    } else if (Files.isRegularFile(path.resolve(filename))) {
+      Some(0)
+    } else {
+      distanceTo(path.getParent, filename).map(_ + 1)
+    }
+  }
 
-    val localPathBase =
-      s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString)).getOrElse(""))}/"
-    val crossesPackageIni = (0 until upCount).foldLeft(false) { (p, i) =>
-      p || Files.isRegularFile(Paths.get(s"$localPathBase${"../" * i}/package.ini"))
+  def resolveModulePath(currentFile: Option[String], importPathPrefix: Option[ImportPathPrefix],
+                        modulePath: Seq[String], save: Boolean): Try[ResolvedModule] = {
+
+    val localPathBase = s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
+                                                   .getOrElse(""))}/"
+    val distanceToPackageIni = distanceTo(Paths.get(localPathBase), "package.ini")
+    val isPackageRootRelative = importPathPrefix.map(_ == ImportPathPrefix.PackageRoot).getOrElse(false)
+
+    val upCount = importPathPrefix match {
+      case Some(ImportPathPrefix.Up(n)) => n
+      case Some(ImportPathPrefix.PackageRoot) => distanceToPackageIni.getOrElse(0)
+      case _ => 0
+    }
+
+    val crossesPackageIni = distanceToPackageIni match {
+      case Some(n) => upCount > n
+      case None => false
+    }
+
+    if (isPackageRootRelative && distanceToPackageIni.isEmpty) {
+      return Failure(new Exception(loc"""|Attempting to import a module relative to the package root, but the importing
+                                         |file is not in a package"""))
     }
 
     if (crossesPackageIni)
