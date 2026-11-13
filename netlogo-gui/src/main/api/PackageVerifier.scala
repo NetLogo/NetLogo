@@ -4,8 +4,9 @@ package org.nlogo.api
 
 import java.nio.file.{ Files, Path, Paths }
 
-import org.nlogo.core.{ BundledModule, CompilationEnvironment, Femto, FileModule, FrontEndInterface, LocaleContext,
-                        StructureDeclarations }, StructureDeclarations.{ Declaration, Export, Import, Procedure }
+import org.nlogo.core.{ BundledModule, CompilationEnvironment, Femto, FileModule, FrontEndInterface, ImportPathPrefix,
+                        LocaleContext, StructureDeclarations },
+  StructureDeclarations.{ Declaration, Export, Import, Procedure }
 
 import scala.concurrent.duration.DurationInt
 import scala.util.{ Success, Try }
@@ -59,11 +60,11 @@ object PackageVerifier {
           }
 
           imports.foreach { imp =>
-            val upCount: Integer = imp.upCount
+            val pathPrefix: Option[ImportPathPrefix] = imp.pathPrefix
             val comps: Seq[String] = imp.pathComponents
             val full: String = comps.mkString(":")
 
-            environment.resolveModulePath(Some(path.toString), upCount, comps, false) match {
+            environment.resolveModulePath(Some(path.toString), pathPrefix, comps, false) match {
               case Success(FileModule(pref, file, _, _)) =>
                 val prefix: Path = Paths.get(pref)
                 val path: Path = Paths.get(file)

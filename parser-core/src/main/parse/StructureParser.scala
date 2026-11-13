@@ -22,7 +22,7 @@ import scala.collection.immutable.ListMap
 import scala.collection.mutable
 import java.util.Locale
 import org.nlogo.core.{ BundledModule, CompilationEnvironment, CompilationOperand, CompilerException, ErrorSource,
-                        FileModule, Import, LocaleContext, ProcedureSyntax, Program, ResolvedFile,
+                        FileModule, Import, ImportPathPrefix, LocaleContext, ProcedureSyntax, Program, ResolvedFile,
                         StructureDeclarations, StructureResults, Token, TokenizerInterface, TokenType }
 import org.nlogo.core.Fail._
 import org.nlogo.core.FrontEndInterface.{ ProceduresMap, ProcedureTokensMap }
@@ -82,7 +82,7 @@ object StructureParser {
 
               val (suppliedFiles, versioned) = {
                 compilationEnvironment.findBundledImport(currentImport.pathComponents).fold {
-                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.upCount,
+                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathPrefix,
                                                            currentImport.pathComponents, true)
                 }(Success(_)) match {
                   case Success(FileModule(prefix, _, paths, versioned)) =>
@@ -448,7 +448,7 @@ object StructureParser {
   }
 
   @throws(classOf[CompilerException])
-  def findImports(tokens: Iterator[Token]): Seq[(Integer, Seq[String])] = {
+  def findImports(tokens: Iterator[Token]): Seq[(Option[ImportPathPrefix], Seq[String])] = {
     val reader = new SeqReader[Token](tokens.filter(_.tpe != TokenType.Comment).map(Namer0).to(LazyList), _.start)
     val combinators = new StructureCombinators
 
@@ -456,7 +456,8 @@ object StructureParser {
       case combinators.Success(declarations, _) => {
         declarations.flatMap(x =>
           x match {
-            case StructureDeclarations.Import(pathComponents, upCount, _, _, _) => Seq((upCount, pathComponents))
+            case StructureDeclarations.Import(components, prefix, _, _, _) =>
+              Seq((prefix, components))
             case _ => Seq()
           })
       }
