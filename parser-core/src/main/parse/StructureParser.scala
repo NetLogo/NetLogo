@@ -120,32 +120,33 @@ object StructureParser {
                 }
 
                 val prefix =
-                  currentImport.pathAlias match {
-                    case Some(x) => s"$x:"
-                    case None =>
-                      if (isSelectiveImport) {
-                        ""
-                      } else {
-                        val path = relativePath.replace("/", ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
+                  if (isSelectiveImport) {
+                    ""
+                  } else {
+                    val path = relativePath.replace("/", ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
 
-                        if (path.nonEmpty) {
-                          val basePrefix = s"$butLastImportComponent:"
-                          val stripped = s"${path.stripPrefix(basePrefix)}:"
+                    val rawPrefix = if (path.nonEmpty) {
+                      val basePrefix = s"$butLastImportComponent:"
+                      val stripped = s"${path.stripPrefix(basePrefix)}:"
 
-                          if (versioned) {
-                            val versionRegex: Regex = """(.+)-(?:.+?):(.+)""".r
+                      if (versioned) {
+                        val versionRegex: Regex = """(.+)-(?:.+?):(.+)""".r
 
-                            stripped match {
-                              case versionRegex(head, tail) =>
-                                s"$head:$tail"
-                            }
-                          } else {
-                            stripped
-                          }
-                        } else {
-                          s"$lastImportComponent:"
+                        stripped match {
+                          case versionRegex(head, tail) =>
+                            s"$head:$tail"
                         }
+                      } else {
+                        stripped
                       }
+                    } else {
+                      s"$lastImportComponent:"
+                    }
+
+                    currentImport.pathAlias match {
+                      case Some(x) => rawPrefix.replaceFirst(s"^.*?:", s"$x:")
+                      case None => rawPrefix
+                    }
                   }
 
                 val modelExtensions = newResults.extensions.map(_._1.value).toSet
