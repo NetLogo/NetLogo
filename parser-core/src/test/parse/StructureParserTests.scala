@@ -380,7 +380,7 @@ class StructureParserTests extends AnyFunSuite {
                                                                             false))
             case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(FileModule("", s"baz/qaz.$suffix",
                                                                                     Seq(s"baz/qaz.$suffix"), false))
-            case _ => Success(FileModule("", "", Seq(), false))
+            case _ => Failure(new Exception(s"Could not find ${modulePath.mkString(":")}"))
           }
         }
       }
