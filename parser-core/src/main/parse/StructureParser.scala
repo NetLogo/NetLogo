@@ -66,6 +66,8 @@ object StructureParser {
 
           val moduleCache: mutable.Map[String, (ProceduresMap, ProcedureTokensMap)] = mutable.Map()
 
+          val directModulePathCache: mutable.Map[(String, Option[String]), ResolvedFile] = mutable.Map()
+
           Iterator.iterate(firstResults) { results =>
             var newResults: StructureResults = results
 
@@ -73,6 +75,7 @@ object StructureParser {
             if (newResults.imports.nonEmpty) {
               val currentImport = results.imports.head
               val newImports: mutable.Set[Import] = mutable.Set()
+              val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
 
               val fullImportPath = currentImport.pathComponents.mkString(":")
               val lastImportComponent = currentImport.pathComponents.last
@@ -100,7 +103,19 @@ object StructureParser {
                     (files, false)
 
                   case Failure(ex) =>
-                    exception(ex.getMessage, currentImport.startToken, currentImport.endToken)
+                    currentImport.pathComponents match {
+                      case Seq(x) if isSelectiveImport =>
+                        val transformedCache = directModulePathCache.view.mapValues { x =>
+                          (Seq(x), false)
+                        }
+
+                        transformedCache.getOrElse((x, currentImport.filename),
+                                                   exception(ex.getMessage, currentImport.startToken,
+                                                             currentImport.endToken))
+
+                      case _ =>
+                        exception(ex.getMessage, currentImport.startToken, currentImport.endToken)
+                    }
                 }
               }
 
@@ -114,12 +129,6 @@ object StructureParser {
                 val relativePath = currentFile.relative
                 val pathComponentCount = relativePath.split('/').length
                 val modulePathComponentCount = currentImport.pathComponents.length
-                val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
-
-                if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
-                  exception(loc"Selective import only works when importing directly from a module",
-                            currentImport.startToken, currentImport.endToken)
-                }
 
                 val prefix =
                   if (isSelectiveImport) {
@@ -150,6 +159,16 @@ object StructureParser {
                       case None => rawPrefix
                     }
                   }
+
+                // Only import paths that refer directly to a module file should be is eligible for later reference by a
+                // selective import statement. For such import paths, there should be only a single component in the
+                // prefix, so there should be no colon anywhere but at the end of the prefix. - Kritphong M 2026-11-26
+                if (prefix.indexOf(":") == prefix.length - 1) {
+                  directModulePathCache += ((lastImportComponent, currentImport.filename) -> currentFile)
+                } else if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
+                  exception(loc"Selective import only works when importing directly from a module",
+                            currentImport.startToken, currentImport.endToken)
+                }
 
                 val modelExtensions = newResults.extensions.map(_._1.value).toSet
 
