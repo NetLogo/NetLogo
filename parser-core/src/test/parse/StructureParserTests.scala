@@ -434,6 +434,23 @@ class StructureParserTests extends AnyFunSuite {
     assert(results.procedures.keys.toSet == Set(("QAZ:HELLO", None), ("HELLO", Some("baz/qaz.nlm"))))
   }
 
+  test("selective import works with previously imported module") {
+    val src = """
+      import baz:qaz
+      import [hello] from qaz
+      """
+    val qazSrc = """
+      |export [hello]
+      |
+      |to hello
+      |  show 12345
+      |end
+      """.stripMargin
+    val results = compileAll(src, SourceType.NLModule, "", "", qazSrc)
+
+    assert(results.procedures.keys.toSet == Set(("HELLO", None), ("QAZ:HELLO", None), ("HELLO", Some("baz/qaz.nlm"))))
+  }
+
   test("undeclared extensions in imported modules") {
     expectParseAllError("import foo", "The following extensions are referenced by imported modules and must be declared in the model code: ARRAY", SourceType.NLModule, "extensions [array]")
   }
