@@ -378,7 +378,7 @@ class StructureParserTests extends AnyFunSuite {
             case (None, Seq("BAR")) if barSrc.nonEmpty => Some(ResolvedModule("", s"bar.$suffix", Seq(s"bar.$suffix")))
             case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Some(ResolvedModule("", s"baz/qaz.$suffix",
                                                                                      Seq(s"baz/qaz.$suffix")))
-            case _ => Some(ResolvedModule("", "", Seq()))
+            case _ => None
           }
         }
       }
