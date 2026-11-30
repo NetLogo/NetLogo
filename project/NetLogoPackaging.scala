@@ -118,7 +118,8 @@ object NetLogoPackaging {
 
     buildMathematicaLink := {
       val sbt = if (System.getProperty("os.name").contains("Windows")) "sbt.bat" else "sbt"
-      RunProcess(Seq(sbt, s"-Dnetlogo.jar.file=${packagingMainJar.value}", "package"), mathematicaRoot.value, "package mathematica link")
+      val jar = packagingMainJar.dependsOn(netlogo / Compile / packageBin).value
+      RunProcess(Seq(sbt, s"-Dnetlogo.jar.file=$jar", "package"), mathematicaRoot.value, "package mathematica link")
     },
 
     packagedMathematicaLink := {
