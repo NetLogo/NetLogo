@@ -1405,7 +1405,6 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
 
   def askForName() = {
     val frame = new JFrame()
-    frame.setAlwaysOnTop(true)
     val prompt = I18N.gui.get("tools.loggingMode.enterName")
     val name   = new InputOptionPane(frame, "", prompt).getInput
     if (name == null) { "unknown" } else { name.toString.trim() }
