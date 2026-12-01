@@ -1,5 +1,5 @@
-import { ChangeDesc, type Extension, StateEffect, StateField, Transaction } from "@codemirror/state";
-import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
+import { ChangeDesc, type Extension, StateEffect, StateField, Transaction, RangeSet } from "@codemirror/state";
+import { Decoration, type DecorationSet, EditorView, gutter, GutterMarker } from "@codemirror/view";
 
 interface Range {
   from: number;
@@ -54,9 +54,53 @@ const underlineField = StateField.define<DecorationSet>({
   }
 });
 
+const errorMark = new class extends GutterMarker {
+  override elementClass: string = "nl-gutter-error";
+};
+
+export const gutterEffect = StateEffect.define<number>({
+  map(pos: number, change: ChangeDesc): number {
+    return change.mapPos(pos);
+  }
+});
+
+const markerField = StateField.define<RangeSet<GutterMarker>>({
+  create() {
+    return RangeSet.empty;
+  },
+
+  update(markers: RangeSet<GutterMarker>, transaction: Transaction) {
+    if (transaction.isUserEvent("clear-lint")) {
+      return RangeSet.empty;
+    }
+
+    markers = markers.map(transaction.changes);
+
+    for (const effect of transaction.effects) if (effect.is(gutterEffect)) {
+      markers = markers.update({
+        add: [
+          errorMark.range(effect.value)
+        ]
+      });
+    }
+
+    return markers;
+  }
+});
+
 export function lint(): Extension {
   return [
     underlineField,
+    markerField,
+    gutter({
+      initialSpacer(): GutterMarker {
+        return errorMark;
+      },
+
+      markers(view: EditorView): RangeSet<GutterMarker> {
+        return view.state.field(markerField);
+      }
+    }),
     EditorView.theme({
       ".nl-underline": {
         backgroundImage: underline(),

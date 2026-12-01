@@ -633,7 +633,8 @@ class AdvancedEditorArea(configuration: EditorConfiguration)
       |  keyword: "${colorString(InterfaceColors.keywordColor())}",
       |  command: "${colorString(InterfaceColors.commandColor())}",
       |  reporter: "${colorString(InterfaceColors.reporterColor())}",
-      |  variable: "${colorString(InterfaceColors.variableColor())}"
+      |  variable: "${colorString(InterfaceColors.variableColor())}",
+      |  errorHighlight: "${colorString(InterfaceColors.errorHighlight())}"
       })""".stripMargin)
   }
 

@@ -21,7 +21,7 @@ import { styleTags, Tag, tags } from "@lezer/highlight";
 
 import { toggleComments } from "./comment.js";
 import { executeIndentations } from "./indent.js";
-import { lint, underlineEffect } from "./lint.js";
+import { gutterEffect, lint, underlineEffect } from "./lint.js";
 import { parser } from "./netlogo.js";
 import { End, ExtensionIdentifier, IncludeString, ModuleIdentifier, To, ToReport } from "./netlogo.terms.js";
 
@@ -42,6 +42,7 @@ interface ColorTheme {
   command: string;
   reporter: string;
   variable: string;
+  errorHighlight: string;
 }
 
 interface FoldRange {
@@ -301,7 +302,8 @@ window.onload = () => {
     keyword: "",
     command: "",
     reporter: "",
-    variable: ""
+    variable: "",
+    errorHighlight: ""
   };
 
   window.view = new EditorView({
@@ -341,7 +343,6 @@ window.onload = () => {
       hoverTooltip(window.hoverTooltip, {
         hideOnChange: true
       }),
-      lint(),
       new LanguageSupport(LRLanguage.define({
         parser: parser.configure({
           props: [
@@ -446,7 +447,8 @@ window.onload = () => {
       window.fontConfig.of(EditorView.theme({})),
       window.editableConfig.of(EditorView.editable.of(true)),
       window.readOnlyConfig.of(EditorState.readOnly.of(false)),
-      window.lineNumbersConfig.of([])
+      window.lineNumbersConfig.of([]),
+      lint()
     ]
   });
 };
@@ -738,11 +740,16 @@ window.setFont = (family: string) => {
 
 window.setError = (from: number, to: number) => {
   if (to > from) {
+    window.clearError();
+
     window.view.dispatch({
-      effects: underlineEffect.of({
-        from,
-        to
-      })
+      effects: [
+        underlineEffect.of({
+          from,
+          to
+        }),
+        gutterEffect.of(window.view.state.doc.lineAt(from).from)
+      ]
     });
   }
 };
@@ -1115,6 +1122,11 @@ window.syncTheme = (theme: ColorTheme) => {
         ".nl-fold-marker": {
           fill: "none",
           stroke: theme.default
+        },
+        ".nl-gutter-error": {
+          width: "3px",
+          marginLeft: "2px",
+          backgroundColor: theme.errorHighlight
         }
       })),
       window.highlightConfig.reconfigure(EditorView.theme({
