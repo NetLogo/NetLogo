@@ -307,7 +307,21 @@ window.onload = () => {
   window.view = new EditorView({
     parent: document.body,
     extensions: [
-      foldGutter(),
+      foldGutter({
+        markerDOM(open: boolean) {
+          const marker: HTMLSpanElement = document.createElement("span");
+
+          marker.className = "nl-fold-area";
+
+          if (open) {
+            marker.innerHTML = `<svg width="8px" height="5px"><path d="M 0 0 4 4 8 0" class="nl-fold-marker" /></svg>`;
+          } else {
+            marker.innerHTML = `<svg width="5px" height="8px"><path d="M 0 0 4 4 0 8" class="nl-fold-marker" /></svg>`;
+          }
+
+          return marker;
+        },
+      }),
       drawSelection(),
       EditorState.allowMultipleSelections.of(true),
       bracketMatching(),
@@ -1089,6 +1103,18 @@ window.syncTheme = (theme: ColorTheme) => {
           borderStyle: "solid",
           borderColor: "red",
           transitionDelay: "0.5s"
+        },
+        ".nl-fold-area": {
+          width: "8px",
+          height: "100%",
+          marginLeft: "4px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center"
+        },
+        ".nl-fold-marker": {
+          fill: "none",
+          stroke: theme.default
         }
       })),
       window.highlightConfig.reconfigure(EditorView.theme({
