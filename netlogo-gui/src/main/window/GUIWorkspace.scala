@@ -692,21 +692,25 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
 
     try {
       val procedure: Procedure = compileCommands("without-interruption [ startup ]")
+      var isDecided = false
 
-      if (NetLogoPreferences.getBoolean("confirmStartup", true)) {
+      while (NetLogoPreferences.getBoolean("confirmStartup", true) && !isDecided) {
         val choice: Int = new OptionPane(frame, I18N.gui.get("common.messages.warning"),
                                          I18N.gui.get("warning.confirmStartup"),
                                          Seq(I18N.gui.get("common.buttons.yes"),
-                                             I18N.gui.get("warning.confirmStartup.learnMore"),
-                                             I18N.gui.get("common.buttons.no")),
+                                             I18N.gui.get("common.buttons.no"),
+                                             I18N.gui.get("warning.confirmStartup.learnMore")),
                                          OptionPane.Icons.warning).getSelectedIndex
 
-        if (choice == 0) {
-          runCompiledCommandsNoWait(new SimpleJobOwner("startup", world.mainRNG, AgentKind.Observer), procedure)
-        } else if (choice == 1) {
-          val section = "why-am-i-being-asked-if-i-want-to-run-the-startup-procedure-in-some-models"
-
-          BrowserLauncher.openURI(new URI(s"https://docs.netlogo.org/faq#$section"))
+        choice match {
+          case -1 | 1 =>
+            isDecided = true
+          case 0 =>
+            isDecided = true
+            runCompiledCommandsNoWait(new SimpleJobOwner("startup", world.mainRNG, AgentKind.Observer), procedure)
+          case 2 =>
+            val section = "why-might-i-want-to-avoid-running-a-models-startup-procedure"
+            BrowserLauncher.openURI(new URI(s"https://docs.netlogo.org/faq#$section"))
         }
       }
     } catch {
