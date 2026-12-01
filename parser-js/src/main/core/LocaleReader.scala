@@ -8,6 +8,7 @@ object LocaleReader {
   private val available: Map[String, Seq[String]] = {
     Map(
       ("en", Resource.lines("/i18n/en.po"))
+      // ("de", Resource.lines("/i18n/de.po"))
     )
   }
 

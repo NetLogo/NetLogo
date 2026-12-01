@@ -11,7 +11,7 @@ import java.awt.event.{ ActionListener, ActionEvent }
 import java.io.File
 import java.lang.ProcessHandle
 import java.net.{ ConnectException, URI }
-import java.util.{ List => JList }
+import java.util.{ List => JList, Locale }
 import java.util.concurrent.TimeoutException
 import javax.swing.{ JFrame, JMenu, ToolTipManager }
 
@@ -33,7 +33,7 @@ import org.nlogo.app.interfacetab.{ CommandCenter, InterfaceTab, WidgetPanel }
 import org.nlogo.app.tools.{ AgentMonitorManager, GraphicsPreview, LibraryManagerErrorDialog, PreviewCommandsEditor }
 import org.nlogo.awt.UserCancelException
 import org.nlogo.compile.Compiler
-import org.nlogo.core.{ AgentKind, CompilerException, CompilerUtilitiesInterface, ExternalResource, LocaleContext,
+import org.nlogo.core.{ AgentKind, CompilerException, CompilerUtilitiesInterface, ExternalResource, I18N, LocaleContext,
                         Model, ModelSettings, NetLogoPreferences, Shape, Widget => CoreWidget },
   Shape.{ LinkShape, VectorShape }
 import org.nlogo.fileformat.FileFormat
@@ -140,6 +140,13 @@ object App {
       FileDialog.setAutomated(cmdArgs.automated)
       PrinterManager.setAutomated(cmdArgs.automated)
       BrowserLauncher.setAutomated(cmdArgs.automated)
+
+      // if the users locale from the preferences is available, use it.
+      LocaleContext.setLocale(I18N.localeFromPreferences.getOrElse {
+        // if not, see if the default (from the OS or JVM) is available. if so, use it.
+        // otherwise, fall back.
+        I18N.localeIfAvailable(Locale.getDefault).getOrElse(Locale.US)
+      })
 
       Splash.beginSplash() // also initializes AWT
 
