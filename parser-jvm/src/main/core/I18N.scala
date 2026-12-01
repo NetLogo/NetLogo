@@ -5,14 +5,6 @@ package org.nlogo.core
 import java.util.Locale
 
 object I18N {
-
-  // if the users locale from the preferences is available, use it.
-  LocaleContext.setLocale(localeFromPreferences.getOrElse {
-    // if not, see if the default (from the OS or JVM) is available. if so, use it.
-    // otherwise, fall back.
-    localeIfAvailable(Locale.getDefault).getOrElse(Locale.US)
-  })
-
   def availableLocales: Array[Locale] =
     Locale.getAvailableLocales.filter(LocaleReader.isAvailable)
 
@@ -37,5 +29,4 @@ object I18N {
       case _ => None
     }
   }
-
 }
