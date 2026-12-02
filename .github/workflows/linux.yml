@@ -33,7 +33,10 @@ jobs:
 
       - uses: sbt/setup-sbt@v1
 
-      - uses: mfinelli/setup-imagemagick@v8
+      - name: Install ImageMagick
+        run: |
+          sudo apt update
+          sudo apt install -y imagemagick
 
       - uses: actions/setup-node@v6
         with:

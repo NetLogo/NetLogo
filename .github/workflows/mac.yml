@@ -33,7 +33,8 @@ jobs:
 
       - uses: sbt/setup-sbt@v1
 
-      - uses: mfinelli/setup-imagemagick@v8
+      - name: Install ImageMagick
+        run: brew install imagemagick
 
       - uses: actions/setup-node@v6
         with:
@@ -143,7 +144,8 @@ jobs:
 
       - uses: sbt/setup-sbt@v1
 
-      - uses: mfinelli/setup-imagemagick@v8
+      - name: Install ImageMagick
+        run: brew install imagemagick
 
       - uses: actions/setup-node@v6
         with:
