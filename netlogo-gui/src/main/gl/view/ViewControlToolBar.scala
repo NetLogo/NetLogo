@@ -15,7 +15,7 @@ import MouseMotionHandler.{ Mode, OrbitMode, ZoomMode, TranslateMode, InterfaceM
 
 class ViewControlToolBar(view: GLViewInterface, inputHandler: MouseMotionHandler) extends BoxRow(6) with ThemeSync {
   private val orbitButton = new ModeButton(loc"Orbit", OrbitMode)
-  private val zoomButton = new ModeButton(loc"Zoom", ZoomMode)
+  private val zoomButton = new ModeButton(locuq"Zoom (2)", ZoomMode)
   private val moveButton = new ModeButton(loc"Move", TranslateMode)
   private val interactButton = new ModeButton(loc"Interact", InterfaceMode)
 

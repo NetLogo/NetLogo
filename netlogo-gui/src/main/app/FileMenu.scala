@@ -22,7 +22,7 @@ class FileMenu extends Menu(loc"File", Menu.model(sortOrder)) {
 
   val subcategoryNamesAndGroups = Map(
     FileExportSubcategory -> (loc"Export" -> ExportImportGroup),
-    FileImportSubcategory -> (loc"Import" -> ExportImportGroup),
+    FileImportSubcategory -> (locuq"Import (1)" -> ExportImportGroup),
     FileRecentSubcategory -> (loc"Recent Files" -> FileOpenGroup))
 
   override def subcategoryNameAndGroup(key: String): (String, String) = {

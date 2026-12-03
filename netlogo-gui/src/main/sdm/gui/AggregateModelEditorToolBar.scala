@@ -46,7 +46,7 @@ class AggregateModelEditorToolBar(editor: AggregateModelEditor, model: Model)
     }
   })
 
-  private val compileAction = new MyAction(loc"Check", "/images/check.png", enableMe = true) {
+  private val compileAction = new MyAction(locuq"Check (2)", "/images/check.png", enableMe = true) {
     def actionPerformed(e: ActionEvent): Unit = {new org.nlogo.window.Events.CompileAllEvent().raise(editor)}
   }
   private val editAction = new MyAction(loc"Edit", "/images/edit.png", enableMe = false) {

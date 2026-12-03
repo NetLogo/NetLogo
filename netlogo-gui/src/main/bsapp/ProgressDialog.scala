@@ -48,8 +48,8 @@ class ProgressDialog(app: BehaviorSpaceApp, workspace: SemiHeadlessWorkspace, la
 
   private val timer = new Timer(1000, RichAction(_ => updateProgressArea()))
 
-  private val updateViewCheckbox = new CheckBox(loc"Update view", workspace.setUpdateView)
-  private val plotsAndMonitorsSwitch = new CheckBox(loc"Update plots and monitors", checked => {
+  private val updateViewCheckbox = new CheckBox(locuq"Update view (1)", workspace.setUpdateView)
+  private val plotsAndMonitorsSwitch = new CheckBox(locuq"Update plots and monitors (1)", checked => {
     workspace.setUpdatePlotsAndMonitors(checked)
 
     if (!checked)

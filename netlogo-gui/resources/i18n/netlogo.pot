@@ -6,8 +6,8 @@ msgstr ""
 msgid "'{}' joined from: {}.\n"
 msgstr ""
 
-#: netlogo-gui/src/main/window/ButtonWidget.scala:36
 #: netlogo-gui/src/main/window/ButtonWidget.scala:349
+#: netlogo-gui/src/main/window/ButtonWidget.scala:36
 msgid "(button)"
 msgstr ""
 
@@ -16,16 +16,16 @@ msgstr ""
 msgid "(chooser)"
 msgstr ""
 
-#: netlogo-gui/src/main/window/InputBox.scala:81
 #: netlogo-gui/src/main/window/InputBox.scala:155
+#: netlogo-gui/src/main/window/InputBox.scala:81
 #: netlogo-gui/src/main/window/InputBoxWidget.scala:27
 msgid "(input)"
 msgstr ""
 
 #: netlogo-gui/src/main/window/DummyMonitorWidget.scala:17
 #: netlogo-gui/src/main/window/DummyMonitorWidget.scala:46
-#: netlogo-gui/src/main/window/MonitorWidget.scala:75
 #: netlogo-gui/src/main/window/MonitorWidget.scala:168
+#: netlogo-gui/src/main/window/MonitorWidget.scala:75
 msgid "(monitor)"
 msgstr ""
 
@@ -351,7 +351,7 @@ msgstr ""
 msgid "Are you sure you want to delete this shape?"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:674
+#: netlogo-gui/src/main/app/App.scala:681
 msgid "As of NetLogo 7, the application will collect usage statistics while it is running. This data is entirely anonymized and can be turned off in the application preferences at any time.\n\nThe data is analyzed by the NetLogo team to understand which features are important to NetLogo users, so as to inform development priorities and measure growth in the NetLogo community.\n\nDo you wish to send the NetLogo team this information?"
 msgstr ""
 
@@ -473,10 +473,10 @@ msgstr ""
 msgid "Broacast Message"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:704
 #: netlogo-gui/src/main/window/ButtonWidget.scala:244
 #: netlogo-gui/src/main/window/DummyButtonWidget.scala:57
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:18
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:704
 msgid "Button"
 msgstr ""
 
@@ -492,19 +492,19 @@ msgstr ""
 msgid "Can't export to empty pathname."
 msgstr ""
 
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:22
 #: netlogo-gui/src/main/prim/etc/_item.java:33
 #: netlogo-gui/src/main/prim/etc/_item.java:41
 #: netlogo-gui/src/main/prim/etc/_item.java:59
 #: netlogo-gui/src/main/prim/etc/_item.java:73
 #: netlogo-gui/src/main/prim/etc/_removeitem.java:29
 #: netlogo-gui/src/main/prim/etc/_replaceitem.java:30
-#: netlogo-gui/src/main/prim/etc/_insertitem.scala:22
 msgid "Can't find element {} of the list {}, which is only of length {}."
 msgstr ""
 
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:31
 #: netlogo-gui/src/main/prim/etc/_removeitem.java:37
 #: netlogo-gui/src/main/prim/etc/_replaceitem.java:41
-#: netlogo-gui/src/main/prim/etc/_insertitem.scala:31
 msgid "Can't find element {} of the string {}, which is only of length {}."
 msgstr ""
 
@@ -542,26 +542,26 @@ msgstr ""
 msgid "Can't take logarithm of {}."
 msgstr ""
 
+#: netlogo-gui/src/main/app/ToolActions.scala:144
+#: netlogo-gui/src/main/app/common/Dialogs.scala:15
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:261
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:75
+#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:47
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:24
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:130
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:359
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:19
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:62
 #: netlogo-gui/src/main/swing/FileDialog.scala:50
 #: netlogo-gui/src/main/swing/OptionPane.scala:18
 #: netlogo-gui/src/main/swing/Popup.scala:27
-#: netlogo-gui/src/main/app/ToolActions.scala:144
 #: netlogo-gui/src/main/window/EditDialog.scala:48
 #: netlogo-gui/src/main/window/ErrorDialogManager.scala:272
 #: netlogo-gui/src/main/window/FileController.scala:165
 #: netlogo-gui/src/main/window/FileController.scala:177
 #: netlogo-gui/src/main/window/InputBox.scala:477
 #: netlogo-gui/src/main/window/ReportNotHelpfulDialog.scala:51
-#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:24
-#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:359
-#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:19
-#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
-#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:62
-#: netlogo-gui/src/main/app/common/Dialogs.scala:15
-#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:261
-#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:75
-#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:47
-#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:130
 msgid "Cancel"
 msgstr ""
 
@@ -569,8 +569,8 @@ msgstr ""
 msgid "Cannot advance the tick counter by a negative amount."
 msgstr ""
 
-#: netlogo-core/src/main/agent/Turtle2D.java:61
 #: netlogo-core/src/main/agent/Patch.java:315
+#: netlogo-core/src/main/agent/Turtle2D.java:61
 msgid "Cannot get patch beyond limits of current world."
 msgstr ""
 
@@ -589,6 +589,7 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:357
 #: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:889
 msgid "Center Horizontally"
 msgstr ""
@@ -598,9 +599,12 @@ msgstr ""
 msgid "Center Vertically"
 msgstr ""
 
-#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:49
 #: netlogo-gui/src/main/app/codetab/CodeTab.scala:36
-msgid "Check"
+msgid "Check (1)"
+msgstr ""
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:49
+msgid "Check (2)"
 msgstr ""
 
 #: netlogo-gui/src/main/window/PlotPensEditor.scala:95
@@ -620,10 +624,10 @@ msgstr ""
 msgid "Choose Export Source"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:707
 #: netlogo-gui/src/main/window/ChooserWidget.scala:13
 #: netlogo-gui/src/main/window/DummyChooserWidget.scala:16
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:21
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:707
 msgid "Chooser"
 msgstr ""
 
@@ -631,11 +635,11 @@ msgstr ""
 msgid "Classic"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:60
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:290
 #: netlogo-gui/src/main/bsapp/OutputPanel.scala:19
 #: netlogo-gui/src/main/window/OutputWidget.scala:61
 #: netlogo-gui/src/main/window/PlotWidget.scala:73
-#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:60
-#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:290
 msgid "Clear"
 msgstr ""
 
@@ -668,8 +672,8 @@ msgid "Close Window"
 msgstr ""
 
 #: netlogo-gui/src/main/app/TabManager.scala:83
-#: netlogo-gui/src/main/sdm/gui/AggregateTabs.scala:24
 #: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:99
+#: netlogo-gui/src/main/sdm/gui/AggregateTabs.scala:24
 msgid "Code"
 msgstr ""
 
@@ -712,8 +716,8 @@ msgstr ""
 msgid "Color that changes:"
 msgstr ""
 
-#: netlogo-gui/src/main/bsapp/OutputPanel.scala:17
 #: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:55
+#: netlogo-gui/src/main/bsapp/OutputPanel.scala:17
 msgid "Command Center"
 msgstr ""
 
@@ -753,7 +757,7 @@ msgstr ""
 msgid "Confirm Quit"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:810
+#: netlogo-gui/src/main/app/App.scala:817
 msgid "Connection Failed"
 msgstr ""
 
@@ -766,11 +770,11 @@ msgstr ""
 msgid "Contact Us"
 msgstr ""
 
-#: netlogo-gui/src/main/window/FileController.scala:126
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:713
-#: netlogo-gui/src/main/window/WorkspaceActions.scala:86
 #: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:24
 #: netlogo-gui/src/main/gl/view/ViewManager.scala:55
+#: netlogo-gui/src/main/window/FileController.scala:126
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:729
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:86
 msgid "Continue"
 msgstr ""
 
@@ -816,8 +820,8 @@ msgstr ""
 msgid "Copy Text"
 msgstr ""
 
-#: netlogo-gui/src/main/window/View.java:443
 #: netlogo-gui/src/main/gl/view/Picker.scala:31
+#: netlogo-gui/src/main/window/View.java:443
 msgid "Copy View"
 msgstr ""
 
@@ -829,13 +833,13 @@ msgstr ""
 msgid "Corner"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureParser.scala:92
 #: parser-core/src/main/parse/StructureParser.scala:135
 #: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:807
+#: netlogo-gui/src/main/app/App.scala:814
 msgid "Could not obtain NetLogo model from URL '{}'.\n NetLogo will instead start without any model loaded."
 msgstr ""
 
@@ -868,7 +872,7 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:680
+#: netlogo-gui/src/main/app/App.scala:687
 msgid "Data Consent"
 msgstr ""
 
@@ -893,16 +897,16 @@ msgstr ""
 msgid "Definition order"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:1016
 #: netlogo-gui/src/main/editor/Actions.scala:39
 #: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:118
-#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:54
 #: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:271
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:54
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:55
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:57
 #: netlogo-gui/src/main/shape/editor/DrawableList.scala:108
 #: netlogo-gui/src/main/shape/editor/EditorDialog.scala:95
 #: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:48
-#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:1016
 msgid "Delete"
 msgstr ""
 
@@ -1056,6 +1060,8 @@ msgid "Edge"
 msgstr ""
 
 #: netlogo-gui/src/main/app/EditMenu.scala:21
+#: netlogo-gui/src/main/app/infotab/InfoTab.scala:52
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:853
 #: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:52
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:109
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:31
@@ -1063,8 +1069,6 @@ msgstr ""
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:52
 #: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:68
 #: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:46
-#: netlogo-gui/src/main/app/infotab/InfoTab.scala:52
-#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:853
 msgid "Edit"
 msgstr ""
 
@@ -1107,28 +1111,17 @@ msgstr ""
 msgid "Enter Resource Name"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:1427
+#: netlogo-gui/src/main/app/App.scala:1433
 msgid "Enter your name:"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/BrowserLauncher.scala:41
-#: netlogo-gui/src/main/swing/BrowserLauncher.scala:43
-#: netlogo-gui/src/main/swing/BrowserLauncher.scala:45
-#: netlogo-gui/src/main/swing/BrowserLauncher.scala:79
-#: netlogo-gui/src/main/app/App.scala:1218
+#: netlogo-gui/src/main/app/App.scala:1225
 #: netlogo-gui/src/main/app/RecentFilesMenu.scala:69
 #: netlogo-gui/src/main/app/RecentFilesMenu.scala:72
-#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:119
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:157
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:174
-#: netlogo-gui/src/main/window/ExportControls.scala:12
-#: netlogo-gui/src/main/window/FileController.scala:27
-#: netlogo-gui/src/main/window/FileController.scala:116
-#: netlogo-gui/src/main/window/FileController.scala:165
-#: netlogo-gui/src/main/lab/gui/Supervisor.scala:138
-#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:41
-#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:43
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
 #: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:82
 #: netlogo-gui/src/main/app/common/Actions.scala:108
 #: netlogo-gui/src/main/app/tools/AgentMonitorEditor.scala:206
@@ -1139,6 +1132,17 @@ msgstr ""
 #: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:202
 #: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:146
 #: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:150
+#: netlogo-gui/src/main/lab/gui/Supervisor.scala:138
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:41
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:43
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:41
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:43
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:45
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:79
+#: netlogo-gui/src/main/window/ExportControls.scala:12
+#: netlogo-gui/src/main/window/FileController.scala:116
+#: netlogo-gui/src/main/window/FileController.scala:165
+#: netlogo-gui/src/main/window/FileController.scala:27
 msgid "Error"
 msgstr ""
 
@@ -1154,10 +1158,10 @@ msgstr ""
 msgid "Error behavior"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:247
-#: netlogo-gui/src/main/app/App.scala:261
+#: netlogo-gui/src/main/app/App.scala:254
 #: netlogo-gui/src/main/app/App.scala:268
-#: netlogo-gui/src/main/app/App.scala:308
+#: netlogo-gui/src/main/app/App.scala:275
+#: netlogo-gui/src/main/app/App.scala:315
 msgid "Error parsing command line arguments: you can only specify one model to open at startup."
 msgstr ""
 
@@ -1165,7 +1169,7 @@ msgstr ""
 msgid "Error while saving file: {}"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:575
+#: netlogo-gui/src/main/app/App.scala:582
 msgid "Error writing to the specified log directory. Logs will not be written for this NetLogo session."
 msgstr ""
 
@@ -1201,8 +1205,8 @@ msgstr ""
 msgid "Expected a turtle or a patch but got a link."
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:70
 #: netlogo-core/src/main/api/LabVariableParser.scala:130
+#: netlogo-core/src/main/api/LabVariableParser.scala:70
 msgid "Expected a value for variable \"{}"
 msgstr ""
 
@@ -1241,9 +1245,9 @@ msgstr ""
 
 #: netlogo-gui/src/main/app/FileMenu.scala:24
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:132
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:893
-#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:57
 #: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:141
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:57
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:909
 msgid "Export"
 msgstr ""
 
@@ -1259,7 +1263,7 @@ msgstr ""
 msgid "Export Experiment"
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:916
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:932
 msgid "Export Failed"
 msgstr ""
 
@@ -1271,9 +1275,9 @@ msgstr ""
 msgid "Export Output"
 msgstr ""
 
+#: netlogo-gui/src/main/app/common/FileActions.scala:72
 #: netlogo-gui/src/main/window/PlotExportControls.scala:21
 #: netlogo-gui/src/main/window/PlotExportControls.scala:40
-#: netlogo-gui/src/main/app/common/FileActions.scala:72
 msgid "Export Plot"
 msgstr ""
 
@@ -1282,13 +1286,13 @@ msgstr ""
 msgid "Export Plot Failed"
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:1002
 #: netlogo-gui/src/main/app/common/FileActions.scala:46
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1018
 msgid "Export View"
 msgstr ""
 
-#: netlogo-gui/src/main/window/View.java:449
 #: netlogo-gui/src/main/gl/view/Picker.scala:38
+#: netlogo-gui/src/main/window/View.java:449
 msgid "Export View..."
 msgstr ""
 
@@ -1296,7 +1300,7 @@ msgstr ""
 msgid "Export World"
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:917
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:933
 msgid "Export failed. Error:\n{}"
 msgstr ""
 
@@ -1324,11 +1328,11 @@ msgstr ""
 msgid "Exporting"
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:1021
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:1082
 #: netlogo-gui/src/main/app/common/Actions.scala:54
 #: netlogo-gui/src/main/app/common/Actions.scala:90
 #: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:147
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1037
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1098
 msgid "Exporting..."
 msgstr ""
 
@@ -1375,8 +1379,8 @@ msgid "Filename must end with \".nls\" or \".nlm\"."
 msgstr ""
 
 #: netlogo-gui/src/main/app/common/FindDialog.scala:19
-#: netlogo-gui/src/main/app/common/FindDialog.scala:66
 #: netlogo-gui/src/main/app/common/FindDialog.scala:193
+#: netlogo-gui/src/main/app/common/FindDialog.scala:66
 msgid "Find"
 msgstr ""
 
@@ -1408,8 +1412,8 @@ msgstr ""
 msgid "Flow"
 msgstr ""
 
-#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:344
 #: netlogo-gui/src/main/app/EditMenu.scala:37
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:344
 msgid "Folding"
 msgstr ""
 
@@ -1496,10 +1500,10 @@ msgstr ""
 msgid "Go to the Community Models web page"
 msgstr ""
 
-#: netlogo-gui/src/main/window/WorkspaceActions.scala:62
 #: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
 #: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
 #: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:62
 msgid "Halt"
 msgstr ""
 
@@ -1508,13 +1512,13 @@ msgid "Height (pixels)"
 msgstr ""
 
 #: netlogo-gui/src/main/app/HelpMenu.scala:16
-#: netlogo-gui/src/main/window/EditDialog.scala:52
 #: netlogo-gui/src/main/app/infotab/InfoTab.scala:66
+#: netlogo-gui/src/main/window/EditDialog.scala:52
 msgid "Help"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/SplitPane.scala:231
 #: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:381
+#: netlogo-gui/src/main/swing/SplitPane.scala:231
 msgid "Hide Command Center"
 msgstr ""
 
@@ -1536,8 +1540,8 @@ msgstr ""
 msgid "HubNet Client Editor"
 msgstr ""
 
-#: netlogo-gui/src/main/window/WorkspaceActions.scala:94
 #: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:33
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:94
 msgid "HubNet Control Center"
 msgstr ""
 
@@ -1554,12 +1558,27 @@ msgid "Ignore errors"
 msgstr ""
 
 #: netlogo-gui/src/main/app/FileMenu.scala:25
+msgid "Import (1)"
+msgstr ""
+
 #: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:56
+msgid "Import (2)"
+msgstr ""
+
 #: netlogo-gui/src/main/shape/editor/ImportDialog.scala:18
+msgid "Import (3)"
+msgstr ""
+
 #: netlogo-gui/src/main/shape/editor/ImportDialog.scala:82
+msgid "Import (4)"
+msgstr ""
+
 #: netlogo-gui/src/main/shape/editor/ImportDialog.scala:114
+msgid "Import (5)"
+msgstr ""
+
 #: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:144
-msgid "Import"
+msgid "Import (6)"
 msgstr ""
 
 #: netlogo-gui/src/main/app/common/FileActions.scala:178
@@ -1654,9 +1673,9 @@ msgstr ""
 msgid "Initializing experiment..."
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:708
 #: netlogo-gui/src/main/window/InputBox.scala:80
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:22
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:708
 msgid "Input"
 msgstr ""
 
@@ -1751,8 +1770,8 @@ msgstr ""
 msgid "Invalid format in {}"
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:64
 #: netlogo-core/src/main/api/LabVariableParser.scala:124
+#: netlogo-core/src/main/api/LabVariableParser.scala:64
 msgid "Invalid increment notation for \"{}\", the increment list must have exactly 3 number values."
 msgstr ""
 
@@ -1760,10 +1779,10 @@ msgstr ""
 msgid "Invalid input for a {}"
 msgstr ""
 
-#: netlogo-gui/src/main/prim/etc/_atpoints.java:38
 #: netlogo-gui/src/main/prim/etc/_atpoints.java:132
 #: netlogo-gui/src/main/prim/etc/_atpoints.java:139
 #: netlogo-gui/src/main/prim/etc/_atpoints.java:145
+#: netlogo-gui/src/main/prim/etc/_atpoints.java:38
 msgid "Invalid list of points: {}"
 msgstr ""
 
@@ -1816,6 +1835,10 @@ msgstr ""
 msgid "Latest Version: "
 msgstr ""
 
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
+msgid "Learn More"
+msgstr ""
+
 #: netlogo-gui/src/main/window/WorldViewSettings2D.scala:38
 msgid "Left"
 msgstr ""
@@ -1844,7 +1867,7 @@ msgstr ""
 msgid "Link Shape"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:859
+#: netlogo-gui/src/main/app/App.scala:866
 msgid "Link Shapes Editor"
 msgstr ""
 
@@ -1934,7 +1957,7 @@ msgstr ""
 msgid "Look Up Selected Text In Dictionary"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:922
+#: netlogo-gui/src/main/app/App.scala:929
 msgid "Magic Model Matcher"
 msgstr ""
 
@@ -2009,8 +2032,8 @@ msgid "Model Too Large"
 msgstr ""
 
 #: netlogo-core/src/main/api/ModelLoader.scala:147
-#: netlogo-gui/src/main/app/App.scala:254
-#: netlogo-gui/src/main/app/App.scala:314
+#: netlogo-gui/src/main/app/App.scala:261
+#: netlogo-gui/src/main/app/App.scala:321
 msgid "Model file was not found at \"{}\". Double check the path given; the model may have been moved or deleted."
 msgstr ""
 
@@ -2024,10 +2047,10 @@ msgstr ""
 msgid "Models Library"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:709
 #: netlogo-gui/src/main/window/DummyMonitorWidget.scala:60
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:23
 #: netlogo-gui/src/main/window/MonitorWidget.scala:130
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:709
 msgid "Monitor"
 msgstr ""
 
@@ -2039,13 +2062,13 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:13
-#: netlogo-gui/src/main/window/PlotEditPanel.scala:21
 #: netlogo-gui/src/main/sdm/gui/ConverterEditPanel.scala:19
 #: netlogo-gui/src/main/sdm/gui/RateEditPanel.scala:19
 #: netlogo-gui/src/main/sdm/gui/StockEditPanel.scala:19
 #: netlogo-gui/src/main/shape/editor/EditorDialog.scala:365
 #: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:65
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:13
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:21
 msgid "Name"
 msgstr ""
 
@@ -2058,11 +2081,11 @@ msgstr ""
 msgid "Name:"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/FileDialog.scala:49
-#: netlogo-gui/src/main/swing/QuickHelp.scala:79
 #: netlogo-gui/src/main/app/FileManager.scala:510
 #: netlogo-gui/src/main/app/OfferSaveExternalsDialog.scala:87
 #: netlogo-gui/src/main/app/common/Dialogs.scala:14
+#: netlogo-gui/src/main/swing/FileDialog.scala:49
+#: netlogo-gui/src/main/swing/QuickHelp.scala:79
 msgid "NetLogo"
 msgstr ""
 
@@ -2139,7 +2162,7 @@ msgstr ""
 msgid "New Source File"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:505
+#: netlogo-gui/src/main/app/App.scala:512
 #: netlogo-gui/src/main/app/FileManager.scala:50
 msgid "New Window"
 msgstr ""
@@ -2148,8 +2171,9 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/OptionPane.scala:19
 #: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/swing/OptionPane.scala:19
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
 msgid "No"
 msgstr ""
 
@@ -2185,20 +2209,20 @@ msgstr ""
 msgid "North"
 msgstr ""
 
-#: netlogo-gui/src/main/window/InterfaceFactory.scala:26
-#: netlogo-gui/src/main/window/NoteWidget.scala:68
 #: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:80
 #: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:711
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:26
+#: netlogo-gui/src/main/window/NoteWidget.scala:68
 msgid "Note"
 msgstr ""
 
-#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:76
 #: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:103
+#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:76
 #: netlogo-gui/src/main/compile/Backifier.scala:131
 #: netlogo-gui/src/main/prim/etc/_reference.scala:24
-#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/ExpressionParser.scala:196
 #: parser-core/src/main/parse/ExpressionParser.scala:531
+#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/StructureChecker.scala:57
 msgid "Nothing named {} has been defined."
 msgstr ""
@@ -2211,17 +2235,17 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:74
+#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:56
+#: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
+#: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:358
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:61
 #: netlogo-gui/src/main/swing/OptionPane.scala:17
 #: netlogo-gui/src/main/swing/OptionPane.scala:18
 #: netlogo-gui/src/main/swing/Popup.scala:24
 #: netlogo-gui/src/main/window/EditDialog.scala:27
 #: netlogo-gui/src/main/window/InputBox.scala:463
-#: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
-#: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
-#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:358
-#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:61
-#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:74
-#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:56
 msgid "OK"
 msgstr ""
 
@@ -2308,10 +2332,10 @@ msgstr ""
 msgid "Orbit"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:74
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:25
 #: netlogo-gui/src/main/window/OutputWidget.scala:17
 #: netlogo-gui/src/main/window/OutputWidget.scala:39
-#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:74
 msgid "Output"
 msgstr ""
 
@@ -2363,10 +2387,10 @@ msgstr ""
 msgid "Pens list contains duplicate names: {}."
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1714
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:702
 #: netlogo-gui/src/main/window/AbstractPlotWidget.scala:119
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:24
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:702
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1714
 msgid "Plot"
 msgstr ""
 
@@ -2403,8 +2427,11 @@ msgid "Pre experiment commands:"
 msgstr ""
 
 #: netlogo-gui/src/main/app/ToolActions.scala:38
+msgid "Preferences (1)"
+msgstr ""
+
 #: netlogo-gui/src/main/app/codetab/CodeTab.scala:57
-msgid "Preferences"
+msgid "Preferences (2)"
 msgstr ""
 
 #: netlogo-gui/src/main/app/tools/PreviewCommandsEditor.scala:16
@@ -2490,9 +2517,9 @@ msgstr ""
 msgid "Removed via Control Center."
 msgstr ""
 
-#: netlogo-gui/src/main/swing/FloatingTabbedPane.scala:211
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:147
 #: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/swing/FloatingTabbedPane.scala:211
 msgid "Rename"
 msgstr ""
 
@@ -2500,9 +2527,9 @@ msgstr ""
 msgid "Repetitions"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/FileDialog.scala:50
-#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
 #: netlogo-gui/src/main/app/common/FindDialog.scala:222
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/swing/FileDialog.scala:50
 msgid "Replace"
 msgstr ""
 
@@ -2565,8 +2592,8 @@ msgstr ""
 msgid "Resizing..."
 msgstr ""
 
-#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:157
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
 msgid "Resource name cannot be empty."
 msgstr ""
 
@@ -2656,8 +2683,8 @@ msgid "STOP is not allowed inside TO-REPORT."
 msgstr ""
 
 #: netlogo-gui/src/main/app/FileManager.scala:579
-#: netlogo-gui/src/main/window/FileController.scala:165
 #: netlogo-gui/src/main/app/common/Dialogs.scala:15
+#: netlogo-gui/src/main/window/FileController.scala:165
 msgid "Save"
 msgstr ""
 
@@ -2693,8 +2720,8 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:247
 #: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:980
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:247
 msgid "Select"
 msgstr ""
 
@@ -2707,8 +2734,8 @@ msgstr ""
 msgid "Select Experiment Files"
 msgstr ""
 
-#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:75
 #: netlogo-gui/src/main/app/ResourceManagerDialog.scala:135
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:75
 msgid "Select File"
 msgstr ""
 
@@ -2800,10 +2827,10 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:705
 #: netlogo-gui/src/main/window/DummySliderWidget.scala:14
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:19
 #: netlogo-gui/src/main/window/SliderWidget.scala:46
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:705
 msgid "Slider"
 msgstr ""
 
@@ -2851,8 +2878,8 @@ msgstr ""
 msgid "Stats output"
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:33
 #: netlogo-core/src/main/api/LabVariableParser.scala:101
+#: netlogo-core/src/main/api/LabVariableParser.scala:33
 msgid "Step value in increment list for variable \"{}\" is 0, this would result in an infinite range."
 msgstr ""
 
@@ -2902,14 +2929,14 @@ msgstr ""
 msgid "String is empty."
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:706
 #: netlogo-gui/src/main/window/DummySwitchWidget.scala:8
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:20
 #: netlogo-gui/src/main/window/SwitchWidget.scala:13
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:706
 msgid "Switch"
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:132
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:133
 #: netlogo-gui/src/main/window/WorkspaceActions.scala:72
 msgid "Switch to 3D View"
 msgstr ""
@@ -2965,40 +2992,40 @@ msgstr ""
 msgid "Text color (light mode)"
 msgstr ""
 
-#: netlogo-core/src/main/prim/_turtleson.java:31
-#: netlogo-gui/src/main/prim/_ask.java:56
-#: netlogo-gui/src/main/prim/_ask.java:86
-#: netlogo-gui/src/main/prim/_of.java:27
-#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:32
-#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:72
-#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:104
-#: netlogo-gui/src/main/prim/_turtlevariableof.java:32
-#: netlogo-gui/src/main/prim/_turtlevariableof.java:75
-#: netlogo-gui/src/main/prim/_turtlevariableof.java:106
-#: netlogo-gui/src/main/prim/etc/_distance.java:28
-#: netlogo-gui/src/main/prim/etc/_distancenowrap.java:28
-#: netlogo-gui/src/main/prim/etc/_face.java:36
-#: netlogo-gui/src/main/prim/etc/_facenowrap.java:27
-#: netlogo-gui/src/main/prim/etc/_moveto.java:28
-#: netlogo-gui/src/main/prim/etc/_ride.java:26
-#: netlogo-gui/src/main/prim/etc/_towards.java:25
-#: netlogo-gui/src/main/prim/etc/_towardsnowrap.java:24
-#: netlogo-gui/src/main/prim/etc/_watch.java:25
 #: netlogo-core/src/main/nvm/Instruction.scala:160
 #: netlogo-core/src/main/prim/_anybreedon.scala:23
 #: netlogo-core/src/main/prim/_anyturtleson.scala:17
-#: netlogo-core/src/main/prim/_breedon.scala:23
 #: netlogo-core/src/main/prim/_breedon.scala:115
 #: netlogo-core/src/main/prim/_breedon.scala:143
+#: netlogo-core/src/main/prim/_breedon.scala:23
+#: netlogo-core/src/main/prim/_turtleson.java:31
+#: netlogo-gui/src/main/prim/_ask.java:56
+#: netlogo-gui/src/main/prim/_ask.java:86
 #: netlogo-gui/src/main/prim/_breedvariableof.scala:19
 #: netlogo-gui/src/main/prim/_linkbreedvariableof.scala:18
 #: netlogo-gui/src/main/prim/_linkvariableof.scala:19
 #: netlogo-gui/src/main/prim/_linkvariableof.scala:43
 #: netlogo-gui/src/main/prim/_linkvariableof.scala:66
+#: netlogo-gui/src/main/prim/_of.java:27
 #: netlogo-gui/src/main/prim/_patchvariableof.scala:19
 #: netlogo-gui/src/main/prim/_patchvariableof.scala:44
 #: netlogo-gui/src/main/prim/_patchvariableof.scala:80
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:104
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:32
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:72
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:106
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:32
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:75
+#: netlogo-gui/src/main/prim/etc/_distance.java:28
+#: netlogo-gui/src/main/prim/etc/_distancenowrap.java:28
+#: netlogo-gui/src/main/prim/etc/_face.java:36
+#: netlogo-gui/src/main/prim/etc/_facenowrap.java:27
 #: netlogo-gui/src/main/prim/etc/_follow.scala:17
+#: netlogo-gui/src/main/prim/etc/_moveto.java:28
+#: netlogo-gui/src/main/prim/etc/_ride.java:26
+#: netlogo-gui/src/main/prim/etc/_towards.java:25
+#: netlogo-gui/src/main/prim/etc/_towardsnowrap.java:24
+#: netlogo-gui/src/main/prim/etc/_watch.java:25
 #: netlogo-gui/src/main/prim/gui/_inspect.scala:13
 #: netlogo-gui/src/main/prim/gui/_inspectwithradius.scala:14
 #: netlogo-gui/src/main/prim/threed/_towardspitch.scala:14
@@ -3075,8 +3102,8 @@ msgstr ""
 msgid "The list of variables names given to SET must contain at least one item."
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:73
 #: netlogo-core/src/main/api/LabVariableParser.scala:133
+#: netlogo-core/src/main/api/LabVariableParser.scala:73
 msgid "The number of variable combinations for \"{}\" exceeds limit"
 msgstr ""
 
@@ -3097,14 +3124,14 @@ msgstr ""
 msgid "The step-size for range must be non-zero."
 msgstr ""
 
-#: netlogo-gui/src/main/prim/etc/_ticks.java:25
 #: netlogo-gui/src/main/prim/etc/_tickadvance.scala:17
+#: netlogo-gui/src/main/prim/etc/_ticks.java:25
 msgid "The tick counter has not been started yet. Use RESET-TICKS."
 msgstr ""
 
+#: netlogo-core/src/main/api/LabVariableParser.scala:152
 #: netlogo-core/src/main/api/LabVariableParser.scala:56
 #: netlogo-core/src/main/api/LabVariableParser.scala:80
-#: netlogo-core/src/main/api/LabVariableParser.scala:152
 msgid "The variable \"{}\" does not have an assigned value in at least one subexperiment. It must be explicitly defined in all subexperiments or defined first as a constant."
 msgstr ""
 
@@ -3171,8 +3198,8 @@ msgstr ""
 msgid "This model contains included files, which are not supported in NetLogo Web. The contents of these files will be merged with the main code."
 msgstr ""
 
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:696
-msgid "This model has a startup procedure. Would you like to run it now?"
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:699
+msgid "This model has a startup procedure. For your security, the NetLogo team recommends that you never run code that you are not certain is safe. Would you like to run the startup procedure right now anyway?"
 msgstr ""
 
 #: netlogo-gui/src/main/window/FileController.scala:121
@@ -3252,7 +3279,7 @@ msgstr ""
 msgid "Turtle Monitor"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:856
+#: netlogo-gui/src/main/app/App.scala:863
 msgid "Turtle Shapes Editor"
 msgstr ""
 
@@ -3306,7 +3333,7 @@ msgstr ""
 msgid "Units (optional)"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:277
+#: netlogo-gui/src/main/app/App.scala:284
 msgid "Unknown color theme \"{}\""
 msgstr ""
 
@@ -3336,13 +3363,19 @@ msgid "Update All"
 msgstr ""
 
 #: netlogo-gui/src/main/bsapp/ProgressDialog.scala:52
+msgid "Update plots and monitors (1)"
+msgstr ""
+
 #: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:71
-msgid "Update plots and monitors"
+msgid "Update plots and monitors (2)"
 msgstr ""
 
 #: netlogo-gui/src/main/bsapp/ProgressDialog.scala:51
+msgid "Update view (1)"
+msgstr ""
+
 #: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:62
-msgid "Update view"
+msgid "Update view (2)"
 msgstr ""
 
 #: netlogo-gui/src/main/bsapp/ProgressDialog.scala:217
@@ -3416,12 +3449,12 @@ msgstr ""
 msgid "Vary variables as follows (note brackets and quotation marks):"
 msgstr ""
 
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1712
+#: netlogo-gui/src/main/app/tools/AgentMonitor.scala:75
 #: netlogo-gui/src/main/window/DummyViewWidget.scala:20
 #: netlogo-gui/src/main/window/InterfaceFactory.scala:27
 #: netlogo-gui/src/main/window/WorldEditPanel2D.scala:159
 #: netlogo-gui/src/main/window/WorldEditPanel3D.scala:203
-#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1712
-#: netlogo-gui/src/main/app/tools/AgentMonitor.scala:75
 msgid "View"
 msgstr ""
 
@@ -3443,19 +3476,19 @@ msgstr ""
 msgid "Waiting for current runs to finish..."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:578
+#: netlogo-gui/src/main/app/App.scala:585
 #: netlogo-gui/src/main/app/FileManager.scala:208
 #: netlogo-gui/src/main/app/FileManager.scala:358
 #: netlogo-gui/src/main/app/FileManager.scala:369
-#: netlogo-gui/src/main/window/FileController.scala:84
-#: netlogo-gui/src/main/window/FileController.scala:95
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:195
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:28
 #: netlogo-gui/src/main/window/FileController.scala:105
 #: netlogo-gui/src/main/window/FileController.scala:125
 #: netlogo-gui/src/main/window/FileController.scala:171
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:348
-#: netlogo-gui/src/main/window/GUIWorkspace.scala:696
-#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:28
-#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:195
+#: netlogo-gui/src/main/window/FileController.scala:84
+#: netlogo-gui/src/main/window/FileController.scala:95
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:349
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:698
 msgid "Warning"
 msgstr ""
 
@@ -3571,8 +3604,9 @@ msgstr ""
 msgid "Y min"
 msgstr ""
 
-#: netlogo-gui/src/main/swing/OptionPane.scala:19
 #: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/swing/OptionPane.scala:19
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
 msgid "Yes"
 msgstr ""
 
@@ -3607,8 +3641,8 @@ msgstr ""
 msgid "You can't import drawing in 3D."
 msgstr ""
 
-#: netlogo-core/src/main/agent/Turtle3D.java:365
 #: netlogo-core/src/main/agent/Turtle.java:454
+#: netlogo-core/src/main/agent/Turtle3D.java:365
 msgid "You can't set BREED to a non-breed agentset."
 msgstr ""
 
@@ -3642,7 +3676,7 @@ msgstr ""
 msgid "You may lose changes made to this shape. Do you want to cancel anyway?"
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:922
+#: netlogo-gui/src/main/app/App.scala:929
 msgid "You must choose!"
 msgstr ""
 
@@ -3650,27 +3684,27 @@ msgstr ""
 msgid "You must include the point (0, 0) in the world."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:271
+#: netlogo-gui/src/main/app/App.scala:278
 msgid "You must specify a URL after the \"--url\" option."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:274
+#: netlogo-gui/src/main/app/App.scala:281
 msgid "You must specify a color theme name after the \"--color-theme\" option."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:287
+#: netlogo-gui/src/main/app/App.scala:294
 msgid "You must specify a directory after the \"--log-directory\" option."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:249
+#: netlogo-gui/src/main/app/App.scala:256
 msgid "You must specify a file after the \"{}\" option."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:264
+#: netlogo-gui/src/main/app/App.scala:271
 msgid "You must specify a model name after the \"--magic\" option."
 msgstr ""
 
-#: netlogo-gui/src/main/app/App.scala:283
+#: netlogo-gui/src/main/app/App.scala:290
 msgid "You must specify at least one event name after the \"--log-events\" option."
 msgstr ""
 
@@ -3679,8 +3713,11 @@ msgid "Your model is too large to run in the amount of memory available to NetLo
 msgstr ""
 
 #: netlogo-gui/src/main/app/ZoomMenu.scala:14
+msgid "Zoom (1)"
+msgstr ""
+
 #: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:18
-msgid "Zoom"
+msgid "Zoom (2)"
 msgstr ""
 
 #: netlogo-gui/src/main/prim/etc/_setdefaultshape.java:46
@@ -3792,8 +3829,8 @@ msgstr ""
 msgid "h:mm:ss"
 msgstr ""
 
-#: netlogo-gui/src/main/window/View.java:459
 #: netlogo-gui/src/main/gl/view/Picker.scala:46
+#: netlogo-gui/src/main/window/View.java:459
 msgid "inspect globals"
 msgstr ""
 
@@ -3801,9 +3838,9 @@ msgstr ""
 msgid "interact with interface items ({}+1)"
 msgstr ""
 
-#: netlogo-gui/src/main/window/ButtonWidget.scala:555
 #: netlogo-gui/src/main/app/common/CommandLine.scala:25
 #: netlogo-gui/src/main/app/common/LinePrompt.scala:34
+#: netlogo-gui/src/main/window/ButtonWidget.scala:555
 msgid "links"
 msgstr ""
 
@@ -3852,9 +3889,9 @@ msgstr ""
 msgid "minimum z coordinate for patches"
 msgstr ""
 
-#: netlogo-gui/src/main/window/ButtonWidget.scala:552
 #: netlogo-gui/src/main/app/common/CommandLine.scala:22
 #: netlogo-gui/src/main/app/common/LinePrompt.scala:31
+#: netlogo-gui/src/main/window/ButtonWidget.scala:552
 msgid "observer"
 msgstr ""
 
@@ -3876,9 +3913,9 @@ msgstr ""
 msgid "or use up and down arrow keys"
 msgstr ""
 
-#: netlogo-gui/src/main/window/ButtonWidget.scala:554
 #: netlogo-gui/src/main/app/common/CommandLine.scala:24
 #: netlogo-gui/src/main/app/common/LinePrompt.scala:33
+#: netlogo-gui/src/main/window/ButtonWidget.scala:554
 msgid "patches"
 msgstr ""
 
@@ -3946,9 +3983,9 @@ msgstr ""
 msgid "ticks"
 msgstr ""
 
-#: netlogo-gui/src/main/window/ButtonWidget.scala:553
 #: netlogo-gui/src/main/app/common/CommandLine.scala:23
 #: netlogo-gui/src/main/app/common/LinePrompt.scala:32
+#: netlogo-gui/src/main/window/ButtonWidget.scala:553
 msgid "turtles"
 msgstr ""
 
@@ -4092,12 +4129,12 @@ msgstr ""
 msgid "{} isn't a valid base for a logarithm."
 msgstr ""
 
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:16
 #: netlogo-gui/src/main/prim/etc/_item.java:27
 #: netlogo-gui/src/main/prim/etc/_item.java:55
 #: netlogo-gui/src/main/prim/etc/_item.java:69
 #: netlogo-gui/src/main/prim/etc/_removeitem.java:23
 #: netlogo-gui/src/main/prim/etc/_replaceitem.java:24
-#: netlogo-gui/src/main/prim/etc/_insertitem.scala:16
 msgid "{} isn't greater than or equal to zero."
 msgstr ""
 

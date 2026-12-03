@@ -354,7 +354,7 @@ class InterfaceWidgetControls(wPanel: WidgetPanel,
     enableHover()
 
     private val leftAction = new AlignMenuItem(loc"Align Left", "align-left.png", _.alignLeft())
-    private val centerHorizontalAction = new AlignMenuItem("alignCenterHorizontal", "align-horizontal-center.png",
+    private val centerHorizontalAction = new AlignMenuItem(loc"Center Horizontally", "align-horizontal-center.png",
                                                            _.alignCenterHorizontal())
     private val rightAction = new AlignMenuItem(loc"Align Right", "align-right.png", _.alignRight())
     private val topAction = new AlignMenuItem(loc"Align Top", "align-top.png", _.alignTop())

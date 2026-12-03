@@ -30,9 +30,9 @@ msgstr ""
 msgid "Breeds cannot be declared in a module"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureParser.scala:92
 #: parser-core/src/main/parse/StructureParser.scala:135
 #: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr ""
 
@@ -68,9 +68,9 @@ msgstr ""
 msgid "Input name conflicts with a constant."
 msgstr ""
 
-#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/ExpressionParser.scala:196
 #: parser-core/src/main/parse/ExpressionParser.scala:531
+#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/StructureChecker.scala:57
 msgid "Nothing named {} has been defined."
 msgstr ""

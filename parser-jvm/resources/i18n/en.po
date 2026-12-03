@@ -30,9 +30,9 @@ msgstr "Attempted to import a non-exported identifier"
 msgid "Breeds cannot be declared in a module"
 msgstr "Breeds cannot be declared in a module"
 
-#: parser-core/src/main/parse/StructureParser.scala:92
 #: parser-core/src/main/parse/StructureParser.scala:135
 #: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr "Could not find {}"
 
@@ -68,9 +68,9 @@ msgstr "Import paths may not contain slash or the system path separator"
 msgid "Input name conflicts with a constant."
 msgstr "Input name conflicts with a constant."
 
-#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/ExpressionParser.scala:196
 #: parser-core/src/main/parse/ExpressionParser.scala:531
+#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/StructureChecker.scala:57
 msgid "Nothing named {} has been defined."
 msgstr "Nothing named {} has been defined."

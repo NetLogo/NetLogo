@@ -46,4 +46,12 @@ implicit class LocaleContext(sc: StringContext) extends AnyVal {
   // spaces unless `\n` is included at the end of the line. (Isaac B 11/17/26)
   def loc(args: Any*): String =
     LocaleContext.format(sc.parts, args.map(_.toString))
+
+  // use this context for strings whose translation in one or more languages is not the same as the translation for
+  // another identical untranslated string. strings in this context must be followed by a unique numeric identifier in
+  // parentheses, which will not appear in the translated string. for example, if locuq"Yippee (1)" appears in one file
+  // and locuq"Yippee (2)" appears in another file, they will be listed separately in the resulting PO files instead of
+  // being merged into one entry. (Isaac B 12/3/26)
+  def locuq(args: Any*): String =
+    LocaleContext.format(sc.parts, args.map(_.toString))
 }

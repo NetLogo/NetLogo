@@ -53,7 +53,7 @@ class ManagerDialog(manager:       LabManager,
   private val newAction = makeAction(loc"New", makeNew)
   private val deleteAction = makeAction(loc"Delete", delete)
   private val duplicateAction = makeAction(loc"Duplicate", duplicate)
-  private val importAction = makeAction(loc"Import", importnl)
+  private val importAction = makeAction(locuq"Import (2)", importnl)
   private val exportAction = makeAction(loc"Export", `export`)
   private val closeAction = makeAction(loc"Close", manager.close)
   private val abortAction = makeAction(loc"Abort", abort)

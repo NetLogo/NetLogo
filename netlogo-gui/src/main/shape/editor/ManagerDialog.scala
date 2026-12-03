@@ -141,7 +141,7 @@ abstract class ManagerDialog[A <: CoreShape](parentFrame: Frame, modelLoader: Ab
             val message = loc"""|NetLogo was unable to read shapes from this file.
                                 |Please ensure it is a valid NetLogo model file."""
 
-            new OptionPane(this, loc"Import", message, OptionPane.Options.Ok, OptionPane.Icons.error)
+            new OptionPane(this, locuq"Import (6)", message, OptionPane.Options.Ok, OptionPane.Icons.error)
           case Success(drawableList) =>
             if (drawableList.shapeList.isEmpty)
               importDialog.foreach(_.sendImportWarning(loc"No shapes found in this file."))

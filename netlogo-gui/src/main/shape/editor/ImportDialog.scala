@@ -15,7 +15,7 @@ class ImportDialog(parent: JDialog, manager: ManagerDialog[? <: Shape], list: Dr
   extends JDialog(parent, loc"Import from Library...", true) with ListSelectionListener {
 
   locally {
-    val importButton = new DialogButton(true, loc"Import", () => importSelectedShapes())
+    val importButton = new DialogButton(true, locuq"Import (3)", () => importSelectedShapes())
     val cancelButton = new DialogButton(false, loc"Cancel", () => dispose)
 
     getContentPane.setLayout(new BorderLayout(0, 10))
@@ -79,7 +79,7 @@ class ImportDialog(parent: JDialog, manager: ManagerDialog[? <: Shape], list: Dr
           val message = loc"""|A shape with the name "${shape.name}" already exists in this model.\n
                               |Do you want to replace the existing shape or rename the imported one?"""
 
-          choice = new OptionPane(this, loc"Import", message, choices, OptionPane.Icons.warning).getSelectedIndex
+          choice = new OptionPane(this, locuq"Import (4)", message, choices, OptionPane.Icons.warning).getSelectedIndex
 
           if (choice == 1) { // rename
             val name = new InputOptionPane(this, loc"Import Shapes", loc"Import Shape As").getInput
@@ -111,7 +111,7 @@ class ImportDialog(parent: JDialog, manager: ManagerDialog[? <: Shape], list: Dr
 
   // Show a warning dialog to indicate something went wrong when importing
   def sendImportWarning(message: String): Unit = {
-    new OptionPane(this, loc"Import", message, OptionPane.Options.Ok,
+    new OptionPane(this, locuq"Import (5)", message, OptionPane.Options.Ok,
                    OptionPane.Icons.warning)
   }
 

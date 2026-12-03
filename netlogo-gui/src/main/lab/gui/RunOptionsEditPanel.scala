@@ -59,7 +59,7 @@ class RunOptionsEditPanel(target: RunOptionsDialog#EditableRunOptions, currentDi
     new BooleanEditor(
       new PropertyAccessor(
         target,
-        loc"Update view",
+        locuq"Update view (2)",
         () => target.updateView,
         _.foreach(target.setUpdateView),
         () => apply()))
@@ -68,7 +68,7 @@ class RunOptionsEditPanel(target: RunOptionsDialog#EditableRunOptions, currentDi
     new BooleanEditor(
       new PropertyAccessor(
         target,
-        loc"Update plots and monitors",
+        locuq"Update plots and monitors (2)",
         () => target.updatePlotsAndMonitors,
         _.foreach(target.setUpdatePlotsAndMonitors),
         () => apply()))

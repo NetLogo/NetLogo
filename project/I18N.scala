@@ -28,13 +28,14 @@ object I18N {
         val result = StaticJavaParser.parse(file)
 
         result.findAll(classOf[MethodCallExpr]).asScala.collect {
-          case expr: MethodCallExpr if expr.getName.asString == "loc" =>
+          case expr: MethodCallExpr if expr.getName.asString == "loc" || expr.getName.asString == "locuq" =>
             expr.getArguments.getFirst.get match {
               case arg: StringLiteralExpr =>
-                Entry(relative, expr.getBegin.get.line, arg.asString.replace("\"", "\\\""))
+                Entry(relative, expr.getBegin.get.line, arg.asString.replace("\"", "\\\""),
+                      expr.getName.asString == "locuq")
 
               case arg: TextBlockLiteralExpr =>
-                Entry(relative, expr.getBegin.get.line, formatMessage(arg.asString))
+                Entry(relative, expr.getBegin.get.line, formatMessage(arg.asString), expr.getName.asString == "locuq")
             }
         }
       }
@@ -46,13 +47,13 @@ object I18N {
         val source: Source = Scala37(input).parse[Source].get
 
         source.collect {
-          case term @ Term.Interpolate(Term.Name("loc"), parts, args) =>
+          case term @ Term.Interpolate(Term.Name(name), parts, args) if name.startsWith("loc") =>
             val message: String = parts.zip(args.map(_ => s"{}") :+ "").map {
               case (part, arg) =>
                 part.syntax + arg
             }.mkString
 
-            Entry(relative, term.pos.startLine + 1, formatMessage(message))
+            Entry(relative, term.pos.startLine + 1, formatMessage(message), name == "locuq")
         }
       }
 
@@ -75,13 +76,17 @@ object I18N {
     entries.groupBy(_.msgid).toSeq.sortBy(_._1).map {
       case (msgid, entries) =>
         val header: String = entries.map {
-          case Entry(path, line, _) =>
+          case Entry(path, line, _, _) =>
             s"#: $path:$line"
-        }.mkString("\n")
+        }.sorted.mkString("\n")
 
         val msgstr: String = {
           if (copyStr) {
-            msgid
+            if (entries.exists(_.unique)) {
+              "\\s*\\(\\d+\\)$".r.replaceFirstIn(msgid, "")
+            } else {
+              msgid
+            }
           } else {
             ""
           }
@@ -91,5 +96,5 @@ object I18N {
     }.mkString("", "\n\n", "\n")
   }
 
-  private case class Entry(path: String, line: Int, msgid: String)
+  private case class Entry(path: String, line: Int, msgid: String, unique: Boolean)
 }

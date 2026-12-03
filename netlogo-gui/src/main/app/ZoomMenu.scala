@@ -11,7 +11,7 @@ import org.nlogo.swing.{ Menu, UserAction }, UserAction.{ KeyBindings, MenuActio
 
 // note that multiple instances of this class may exist as there are now multiple frames that each
 // have their own menu bar and menus  ev 8/25/05
-class ZoomMenu(root: ZoomRoot) extends Menu(loc"Zoom") {
+class ZoomMenu(root: ZoomRoot) extends Menu(locuq"Zoom (1)") {
   setMnemonic('Z')
 
   addMenuItem(new AbstractAction(loc"Larger") with MenuAction {

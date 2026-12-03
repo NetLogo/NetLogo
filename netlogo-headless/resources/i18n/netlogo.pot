@@ -93,17 +93,17 @@ msgstr ""
 msgid "Can't export to empty pathname."
 msgstr ""
 
+#: netlogo-headless/src/main/prim/etc/_insertitem.scala:22
 #: netlogo-headless/src/main/prim/etc/_item.java:29
 #: netlogo-headless/src/main/prim/etc/_item.java:37
 #: netlogo-headless/src/main/prim/etc/_removeitem.java:29
 #: netlogo-headless/src/main/prim/etc/_replaceitem.java:30
-#: netlogo-headless/src/main/prim/etc/_insertitem.scala:22
 msgid "Can't find element {} of the list {}, which is only of length {}."
 msgstr ""
 
+#: netlogo-headless/src/main/prim/etc/_insertitem.scala:31
 #: netlogo-headless/src/main/prim/etc/_removeitem.java:37
 #: netlogo-headless/src/main/prim/etc/_replaceitem.java:41
-#: netlogo-headless/src/main/prim/etc/_insertitem.scala:31
 msgid "Can't find element {} of the string {}, which is only of length {}."
 msgstr ""
 
@@ -145,8 +145,8 @@ msgstr ""
 msgid "Cannot advance the tick counter by a negative amount."
 msgstr ""
 
-#: netlogo-core/src/main/agent/Turtle2D.java:61
 #: netlogo-core/src/main/agent/Patch.java:315
+#: netlogo-core/src/main/agent/Turtle2D.java:61
 msgid "Cannot get patch beyond limits of current world."
 msgstr ""
 
@@ -170,9 +170,9 @@ msgstr ""
 msgid "Constant \"{}\" defined twice"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureParser.scala:92
 #: parser-core/src/main/parse/StructureParser.scala:135
 #: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr ""
 
@@ -200,16 +200,16 @@ msgstr ""
 msgid "Enable plot updating to use export-plot, export-all-plots, export-world, or export-interface."
 msgstr ""
 
+#: netlogo-headless/src/main/prim/_inradius.scala:18
 #: netlogo-headless/src/main/prim/etc/_distance.java:20
+#: netlogo-headless/src/main/prim/etc/_face.scala:17
 #: netlogo-headless/src/main/prim/etc/_incone.java:30
 #: netlogo-headless/src/main/prim/etc/_towards.java:18
-#: netlogo-headless/src/main/prim/_inradius.scala:18
-#: netlogo-headless/src/main/prim/etc/_face.scala:17
 msgid "Expected a turtle or a patch but got a link."
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:70
 #: netlogo-core/src/main/api/LabVariableParser.scala:130
+#: netlogo-core/src/main/api/LabVariableParser.scala:70
 msgid "Expected a value for variable \"{}"
 msgstr ""
 
@@ -274,14 +274,14 @@ msgstr ""
 msgid "Invalid format"
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:64
 #: netlogo-core/src/main/api/LabVariableParser.scala:124
+#: netlogo-core/src/main/api/LabVariableParser.scala:64
 msgid "Invalid increment notation for \"{}\", the increment list must have exactly 3 number values."
 msgstr ""
 
-#: netlogo-headless/src/main/prim/etc/_atpoints.java:31
 #: netlogo-headless/src/main/prim/etc/_atpoints.java:120
 #: netlogo-headless/src/main/prim/etc/_atpoints.java:126
+#: netlogo-headless/src/main/prim/etc/_atpoints.java:31
 msgid "Invalid list of points: {}"
 msgstr ""
 
@@ -343,12 +343,12 @@ msgstr ""
 msgid "No heading is defined from an agent to itself."
 msgstr ""
 
-#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:76
 #: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:103
+#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:76
 #: netlogo-headless/src/main/prim/etc/_reference.scala:24
-#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/ExpressionParser.scala:196
 #: parser-core/src/main/parse/ExpressionParser.scala:531
+#: parser-core/src/main/parse/LetVerifier.scala:32
 #: parser-core/src/main/parse/StructureChecker.scala:57
 msgid "Nothing named {} has been defined."
 msgstr ""
@@ -437,8 +437,8 @@ msgstr ""
 msgid "Statistics output selected with no spreadsheet or table output."
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:33
 #: netlogo-core/src/main/api/LabVariableParser.scala:101
+#: netlogo-core/src/main/api/LabVariableParser.scala:33
 msgid "Step value in increment list for variable \"{}\" is 0, this would result in an infinite range."
 msgstr ""
 
@@ -452,18 +452,15 @@ msgstr ""
 msgid "Table output file has been moved or deleted."
 msgstr ""
 
-#: netlogo-core/src/main/prim/_turtleson.java:31
-#: netlogo-headless/src/main/prim/etc/_distance.java:24
-#: netlogo-headless/src/main/prim/etc/_moveto.java:24
-#: netlogo-headless/src/main/prim/etc/_ride.java:23
-#: netlogo-headless/src/main/prim/etc/_towards.java:22
-#: netlogo-headless/src/main/prim/etc/_watch.java:22
 #: netlogo-core/src/main/nvm/Instruction.scala:160
 #: netlogo-core/src/main/prim/_anybreedon.scala:23
 #: netlogo-core/src/main/prim/_anyturtleson.scala:17
-#: netlogo-core/src/main/prim/_breedon.scala:23
 #: netlogo-core/src/main/prim/_breedon.scala:115
 #: netlogo-core/src/main/prim/_breedon.scala:143
+#: netlogo-core/src/main/prim/_breedon.scala:23
+#: netlogo-core/src/main/prim/_turtleson.java:31
+#: netlogo-headless/src/main/prim/_ask.scala:36
+#: netlogo-headless/src/main/prim/_ask.scala:59
 #: netlogo-headless/src/main/prim/_breedvariableof.scala:20
 #: netlogo-headless/src/main/prim/_linkbreedvariableof.scala:20
 #: netlogo-headless/src/main/prim/_linkvariableof.scala:28
@@ -475,11 +472,14 @@ msgstr ""
 #: netlogo-headless/src/main/prim/_turtleorlinkvariableof.scala:47
 #: netlogo-headless/src/main/prim/_turtlevariableof.scala:29
 #: netlogo-headless/src/main/prim/_turtlevariableof.scala:49
-#: netlogo-headless/src/main/prim/_ask.scala:36
-#: netlogo-headless/src/main/prim/_ask.scala:59
-#: netlogo-headless/src/main/prim/etc/_follow.scala:15
+#: netlogo-headless/src/main/prim/etc/_distance.java:24
 #: netlogo-headless/src/main/prim/etc/_face.scala:19
+#: netlogo-headless/src/main/prim/etc/_follow.scala:15
 #: netlogo-headless/src/main/prim/etc/_inspect.scala:13
+#: netlogo-headless/src/main/prim/etc/_moveto.java:24
+#: netlogo-headless/src/main/prim/etc/_ride.java:23
+#: netlogo-headless/src/main/prim/etc/_towards.java:22
+#: netlogo-headless/src/main/prim/etc/_watch.java:22
 msgid "That {} is dead."
 msgstr ""
 
@@ -526,8 +526,8 @@ msgstr ""
 msgid "The list of variables names given to SET must contain at least one item."
 msgstr ""
 
-#: netlogo-core/src/main/api/LabVariableParser.scala:73
 #: netlogo-core/src/main/api/LabVariableParser.scala:133
+#: netlogo-core/src/main/api/LabVariableParser.scala:73
 msgid "The number of variable combinations for \"{}\" exceeds limit"
 msgstr ""
 
@@ -544,14 +544,14 @@ msgstr ""
 msgid "The step-size for range must be non-zero."
 msgstr ""
 
-#: netlogo-headless/src/main/prim/etc/_ticks.java:23
 #: netlogo-headless/src/main/prim/etc/_tickadvance.scala:17
+#: netlogo-headless/src/main/prim/etc/_ticks.java:23
 msgid "The tick counter has not been started yet. Use RESET-TICKS."
 msgstr ""
 
+#: netlogo-core/src/main/api/LabVariableParser.scala:152
 #: netlogo-core/src/main/api/LabVariableParser.scala:56
 #: netlogo-core/src/main/api/LabVariableParser.scala:80
-#: netlogo-core/src/main/api/LabVariableParser.scala:152
 msgid "The variable \"{}\" does not have an assigned value in at least one subexperiment. It must be explicitly defined in all subexperiments or defined first as a constant."
 msgstr ""
 
@@ -640,8 +640,8 @@ msgstr ""
 msgid "You can't change a turtle's ID number."
 msgstr ""
 
-#: netlogo-core/src/main/agent/Turtle3D.java:365
 #: netlogo-core/src/main/agent/Turtle.java:454
+#: netlogo-core/src/main/agent/Turtle3D.java:365
 msgid "You can't set BREED to a non-breed agentset."
 msgstr ""
 
@@ -748,8 +748,8 @@ msgstr ""
 msgid "{} cannot take a negative number."
 msgstr ""
 
-#: netlogo-headless/src/main/prim/etc/_incone.java:34
 #: netlogo-headless/src/main/prim/_inradius.scala:21
+#: netlogo-headless/src/main/prim/etc/_incone.java:34
 msgid "{} cannot take a negative radius."
 msgstr ""
 
@@ -757,21 +757,21 @@ msgstr ""
 msgid "{} cannot take an angle greater than 360."
 msgstr ""
 
-#: netlogo-headless/src/main/prim/etc/_all.java:32
 #: netlogo-headless/src/main/prim/_anyotherwith.scala:28
 #: netlogo-headless/src/main/prim/_countotherwith.scala:30
 #: netlogo-headless/src/main/prim/_countwith.scala:29
 #: netlogo-headless/src/main/prim/_otherwith.scala:29
 #: netlogo-headless/src/main/prim/_with.scala:28
+#: netlogo-headless/src/main/prim/etc/_all.java:32
 msgid "{} expected a true/false value from {}, but got {} instead."
 msgstr ""
 
+#: netlogo-headless/src/main/prim/_oneof.scala:26
+#: netlogo-headless/src/main/prim/_oneof.scala:41
 #: netlogo-headless/src/main/prim/etc/_butfirst.java:26
 #: netlogo-headless/src/main/prim/etc/_butfirst.java:53
 #: netlogo-headless/src/main/prim/etc/_butlast.java:26
 #: netlogo-headless/src/main/prim/etc/_butlast.java:53
-#: netlogo-headless/src/main/prim/_oneof.scala:26
-#: netlogo-headless/src/main/prim/_oneof.scala:41
 msgid "{} got an empty list as input."
 msgstr ""
 
@@ -829,10 +829,10 @@ msgstr ""
 msgid "{} isn't a valid base for a logarithm."
 msgstr ""
 
+#: netlogo-headless/src/main/prim/etc/_insertitem.scala:16
 #: netlogo-headless/src/main/prim/etc/_item.java:23
 #: netlogo-headless/src/main/prim/etc/_removeitem.java:23
 #: netlogo-headless/src/main/prim/etc/_replaceitem.java:24
-#: netlogo-headless/src/main/prim/etc/_insertitem.scala:16
 msgid "{} isn't greater than or equal to zero."
 msgstr ""
 

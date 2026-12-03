@@ -33,7 +33,7 @@ abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
   with FocusRoot
   with ThemeSync {
 
-  protected val compileButton = new ToolBarActionButton(new AbstractAction(loc"Check") {
+  protected val compileButton = new ToolBarActionButton(new AbstractAction(locuq"Check (1)") {
     override def actionPerformed(e: ActionEvent): Unit = {
       compile()
 
@@ -54,7 +54,7 @@ abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
     tabs.switchWindow(selected, true)
   })
 
-  private val prefsButton = new Button(loc"Preferences", () => {
+  private val prefsButton = new Button(locuq"Preferences (2)", () => {
     tabs.showCodeTabPreferences()
   })
 

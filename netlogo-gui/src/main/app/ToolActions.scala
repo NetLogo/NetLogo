@@ -35,7 +35,7 @@ abstract class ShowDialogAction(name: String) extends AbstractAction(name) with 
 }
 
 class ShowPreferencesDialog(frame: Frame & ThemeSync, tabs: AppTabsInterface, widgetPanel: AbstractWidgetPanel)
-extends AbstractAction(loc"Preferences") with ThemeSync
+extends AbstractAction(locuq"Preferences (1)") with ThemeSync
 with MenuAction {
   category = ToolsCategory
   group    = ToolsSettingsGroup
