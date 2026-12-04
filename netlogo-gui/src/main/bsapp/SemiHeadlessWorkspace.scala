@@ -12,8 +12,8 @@ import org.nlogo.headless.HeadlessWorkspace
 import org.nlogo.hubnet.server.HeadlessHubNetManagerFactory
 import org.nlogo.render.Renderer
 import org.nlogo.sdm.AggregateManagerLite
-import org.nlogo.window.{ CompilerManager, Event, Events, JobWidget, PeriodicUpdater, ProceduresInterface, ThreadUtils,
-                          UpdateManager, ViewWidgetInterface, WorkspaceWithSpeed }
+import org.nlogo.window.{ CompilerManager, Event, Events, InteractionManager, JobWidget, PeriodicUpdater,
+                          ProceduresInterface, ThreadUtils, UpdateManager, ViewWidgetInterface, WorkspaceWithSpeed }
 
 // this extension of HeadlessWorkspace enables a model to be displayed
 // in the interface without all the baggage carried by the GUIWorkspace
@@ -77,6 +77,8 @@ class SemiHeadlessWorkspace(frame: BehaviorSpaceFrame, world: World & Compilatio
   private val periodicUpdater = new PeriodicUpdater(jobManager) {
     createActionListener()
   }
+
+  override val interactionManager: InteractionManager = new InteractionManager(this)
 
   private val lifeguard = new Thread {
     override def run(): Unit = {

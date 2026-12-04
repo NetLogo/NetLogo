@@ -21,6 +21,8 @@ import org.nlogo.api.Options;
 import org.nlogo.sdm.Converter;
 import org.nlogo.theme.InterfaceColors;
 
+import scala.Option;
+
 public class ConverterFigure extends DiamondFigure
     implements
     ModelElementFigure,
@@ -61,11 +63,11 @@ public class ConverterFigure extends DiamondFigure
     return false;
   }
 
-  public void error(Object o, Exception e) {
+  public void error(String key, Option<Exception> e) {
   }
 
-  public scala.Option<Exception> error(Object o) {
-    return scala.Option.apply(null);
+  public Option<Exception> error(String key) {
+    return Option.apply(null);
   }
 
   public int sourceOffset() {

@@ -4,8 +4,6 @@ package org.nlogo.swing
 
 import java.awt.{ Color, Graphics }
 
-import org.nlogo.theme.InterfaceColors
-
 trait RoundedBorderPanel extends Transparent with MouseUtils with Zoomable {
   private var backgroundColor = Color.WHITE
   private var backgroundHoverColor = Color.WHITE
@@ -53,7 +51,7 @@ trait RoundedBorderPanel extends Transparent with MouseUtils with Zoomable {
     val g2d = Utils.initGraphics2D(g)
 
     if (!isEnabled) {
-      g2d.setColor(InterfaceColors.Transparent)
+      g2d.setColor(Utils.grayscale(backgroundColor))
     } else if (pressedEnabled && isPressed) {
       g2d.setColor(backgroundPressedColor)
     } else if (hoverEnabled && isHover) {
@@ -65,7 +63,13 @@ trait RoundedBorderPanel extends Transparent with MouseUtils with Zoomable {
     val diam: Int = getDiameter
 
     g2d.fillRoundRect(1, 1, getWidth - 2, getHeight - 2, diam, diam)
-    g2d.setColor(borderColor)
+
+    if (isEnabled) {
+      g2d.setColor(borderColor)
+    } else {
+      g2d.setColor(Utils.grayscale(borderColor))
+    }
+
     g2d.drawRoundRect(0, 0, getWidth - 1, getHeight - 1, diam, diam)
 
     super.paintComponent(g)

@@ -121,14 +121,22 @@ trait AbstractSliderWidget extends MultiErrorWidget with ThemeSync {
 
     override def paintComponent(g: Graphics): Unit = {
       val g2d = Utils.initGraphics2D(g)
+
       if (vertical) {
         g2d.setClip(null) // this does not feel right but it's the only thing that works for now (Isaac B 8/11/24)
         g2d.rotate(-Pi / 2)
       }
-      g2d.setColor(InterfaceColors.inputBorder())
+
+      if (isEnabled) {
+        g2d.setColor(InterfaceColors.inputBorder())
+      } else {
+        g2d.setColor(Utils.grayscale(InterfaceColors.inputBorder()))
+      }
+
       g2d.fillRoundRect(0, 0, getWidth, getHeight, zoom(6), zoom(6))
       g2d.setColor(InterfaceColors.displayAreaBackground())
       g2d.fillRoundRect(1, 1, getWidth - 2, getHeight - 2, zoom(6), zoom(6))
+
       super.paintComponent(g)
     }
   }

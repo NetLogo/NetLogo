@@ -25,7 +25,7 @@ class Slider(private var minimum: Double, private var increment: Double, private
 
   addMouseListener(new MouseAdapter {
     override def mousePressed(e: MouseEvent): Unit = {
-      if (e.getButton == MouseEvent.BUTTON1 && !pressed) {
+      if (e.getButton == MouseEvent.BUTTON1 && !pressed && isEnabled) {
         pressed = onThumb(e.getPoint)
 
         if (widget.jumpOnClick) {
@@ -80,7 +80,7 @@ class Slider(private var minimum: Double, private var increment: Double, private
     }
 
     override def mouseDragged(e: MouseEvent): Unit = {
-      if (pressed) {
+      if (pressed && isEnabled) {
         hover = onThumb(e.getPoint)
 
         if (orientation == SwingConstants.HORIZONTAL) {
@@ -195,14 +195,24 @@ class Slider(private var minimum: Double, private var increment: Double, private
     if (orientation == SwingConstants.HORIZONTAL) {
       val startY = getHeight - radius * 2
 
-      g2d.setColor(InterfaceColors.sliderBarBackgroundFilled())
+      if (isEnabled) {
+        g2d.setColor(InterfaceColors.sliderBarBackgroundFilled())
+      } else {
+        g2d.setColor(Utils.grayscale(InterfaceColors.sliderBarBackgroundFilled()))
+      }
+
       g2d.fillRoundRect(0, startY, thumb.x, thickness, thickness, thickness)
       g2d.setColor(InterfaceColors.sliderBarBackground())
       g2d.fillRoundRect(thumb.x, startY, getWidth - thumb.x, thickness, thickness, thickness)
     } else {
       val startX = getWidth - radius * 2
 
-      g2d.setColor(InterfaceColors.sliderBarBackgroundFilled())
+      if (isEnabled) {
+        g2d.setColor(InterfaceColors.sliderBarBackgroundFilled())
+      } else {
+        g2d.setColor(Utils.grayscale(InterfaceColors.sliderBarBackgroundFilled()))
+      }
+
       g2d.fillRoundRect(startX, thumb.y, thickness, getHeight - thumb.y, thickness, thickness)
       g2d.setColor(InterfaceColors.sliderBarBackground())
       g2d.fillRoundRect(startX, 0, thickness, thumb.y, thickness, thickness)
@@ -226,10 +236,17 @@ class Slider(private var minimum: Double, private var increment: Double, private
 
     // thumb
 
-    g2d.setColor(InterfaceColors.sliderThumbBorder())
+    if (isEnabled) {
+      g2d.setColor(InterfaceColors.sliderThumbBorder())
+    } else {
+      g2d.setColor(Utils.grayscale(InterfaceColors.sliderThumbBorder()))
+    }
+
     g2d.fillOval(thumb.x - radius, thumb.y - radius, diameter, diameter)
 
-    if (pressed) {
+    if (!isEnabled) {
+      g2d.setColor(Utils.darken(InterfaceColors.sliderThumbBackground(), 0.5))
+    } else if (pressed) {
       g2d.setColor(InterfaceColors.sliderThumbBackgroundPressed())
     } else {
       g2d.setColor(InterfaceColors.sliderThumbBackground())

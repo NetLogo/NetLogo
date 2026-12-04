@@ -306,22 +306,22 @@ abstract class WorldViewSettings(val workspace: GUIWorkspace, protected val gWid
     workspace.world.clearTurtles()
   }
 
-  def anyErrors: Boolean = _error.isDefined
+  override def anyErrors: Boolean = _error.isDefined
 
-  def error(e: Exception): Unit = {
-    e match {
+  def error(e: Option[Exception]): Unit = {
+    e.foreach {
       case e: CompilerException => _error = Some(e)
-      case _ => throw new IllegalStateException(e)
+      case e => throw new IllegalStateException(e)
     }
   }
 
-  def error(o: AnyRef, e: Exception): Unit = {
+  override def error(key: String, e: Option[Exception]): Unit = {
     error(e)
   }
 
   def error(): Option[Exception] = _error
 
-  def error(a: AnyRef): Option[Exception] = _error
+  override def error(key: String): Option[Exception] = _error
 
   def setSize(x: Int, y: Int): Unit = {
     gWidget.setSize(x, y)

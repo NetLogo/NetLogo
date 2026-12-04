@@ -24,30 +24,24 @@ object Widget {
 }
 
 abstract class SingleErrorWidget extends Widget with SingleErrorHandler {
-  override def error(e: Exception): Unit = {
+  override def error(e: Option[Exception]): Unit = {
     super.error(e)
 
-    new WidgetErrorEvent(this, Option(e)).raise(this)
+    new WidgetErrorEvent(this, e).raise(this)
   }
 
-  override def error(key: Object, e: Exception): Unit = {
+  override def error(key: String, e: Option[Exception]): Unit = {
     super.error(key, e)
 
-    new WidgetErrorEvent(this, Option(e)).raise(this)
+    new WidgetErrorEvent(this, e).raise(this)
   }
 }
 
 abstract class MultiErrorWidget extends Widget with MultiErrorHandler {
-  override def removeAllErrors(): Unit = {
-    super.removeAllErrors()
-
-    new WidgetErrorEvent(this, None).raise(this)
-  }
-
-  override def error(key: Object, e: Exception): Unit = {
+  override def error(key: String, e: Option[Exception]): Unit = {
     super.error(key, e)
 
-    new WidgetErrorEvent(this, Option(e)).raise(this)
+    new WidgetErrorEvent(this, e).raise(this)
   }
 }
 

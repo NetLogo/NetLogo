@@ -10,9 +10,10 @@ import java.nio.file.Paths
 // here and document it here.  The overriding method can simply call super(). - ST 6/1/05, 7/28/11
 
 import org.nlogo.agent.{ CompilationManagement, OutputObject, World, World2D, World3D }
-import org.nlogo.api.{ ComponentSerialization, Version, RendererInterface, AggregateManagerInterface, FileIO,
-                       LogoException, ModelReader, ModelType, NetLogoLegacyDialect, NetLogoThreeDDialect,
-                       CommandRunnable, ReporterRunnable, WorkspaceContext }, ModelReader.modelSuffix
+import org.nlogo.api.{ ComponentSerialization, DummyInteractionManager, InteractionManagerInterface, Version,
+                       RendererInterface, AggregateManagerInterface, FileIO, LogoException, ModelReader, ModelType,
+                       NetLogoLegacyDialect, NetLogoThreeDDialect, CommandRunnable, ReporterRunnable,
+                       WorkspaceContext }, ModelReader.modelSuffix
 import org.nlogo.compile.Compiler
 import org.nlogo.core.{ AgentKind, CompilerException, CompilerUtilitiesInterface, Dialect, Femto, Model, Output,
                         Program, UpdateMode, WorldDimensions, WorldDimensions3D }
@@ -122,6 +123,8 @@ with org.nlogo.api.ViewSettings with PrimaryWorkspace {
   override val utilities: CompilerUtilitiesInterface = compiler.utilities
 
   override val workspaceContext: WorkspaceContext = new WorkspaceContext(true, false)
+
+  override val interactionManager: InteractionManagerInterface = new DummyInteractionManager
 
   private var primaryWorkspace: PrimaryWorkspace = this
 

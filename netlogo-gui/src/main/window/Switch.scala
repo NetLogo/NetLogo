@@ -2,7 +2,7 @@
 
 package org.nlogo.window
 
-import java.awt.{ Component, Dimension, Graphics, Insets, RadialGradientPaint }
+import java.awt.{ Color, Component, Dimension, Graphics, Insets, RadialGradientPaint }
 import java.awt.event.{ MouseEvent, MouseAdapter }
 import javax.swing.{ Box, BoxLayout, JLabel, JPanel }
 
@@ -25,10 +25,12 @@ abstract class Switch extends MultiErrorWidget with Events.AfterLoadEvent.Handle
   locally {
     val mouseListener = new MouseAdapter {
       override def mousePressed(e: MouseEvent): Unit = {
-        new Events.InputBoxLoseFocusEvent().raise(Switch.this)
+        if (isEnabled) {
+          new Events.InputBoxLoseFocusEvent().raise(Switch.this)
 
-        if (e.getButton == MouseEvent.BUTTON1)
-          isOn = !isOn
+          if (e.getButton == MouseEvent.BUTTON1)
+            isOn = !isOn
+        }
       }
     }
 
@@ -149,23 +151,47 @@ abstract class Switch extends MultiErrorWidget with Events.AfterLoadEvent.Handle
 
     override def paintComponent(g: Graphics): Unit = {
       val g2d = Utils.initGraphics2D(g)
-      if (isOn) {
-        g2d.setColor(InterfaceColors.switchToggleBackgroundOn())
-      } else {
-        g2d.setColor(InterfaceColors.switchToggleBackgroundOff())
+
+      val base: Color = {
+        if (isOn) {
+          InterfaceColors.switchToggleBackgroundOn()
+        } else {
+          InterfaceColors.switchToggleBackgroundOff()
+        }
       }
+
+      if (isEnabled) {
+        g2d.setColor(base)
+      } else {
+        g2d.setColor(Utils.grayscale(base))
+      }
+
       g2d.fillRoundRect(0, 0, getWidth, getHeight, getWidth, getWidth)
+
       val y = if (isOn) 0 else getHeight - getWidth
       val d = if (isOn) 3 else -3
+
       if (hover) {
         g2d.setPaint(new RadialGradientPaint(getWidth / 2f, y + getWidth / 2f + d, getWidth / 2f, Array(0f, 1f),
                                              Array(InterfaceColors.widgetHoverShadow(),
                                                    InterfaceColors.Transparent)))
         g2d.fillOval(0, y + d, getWidth, getWidth)
       }
-      g2d.setColor(InterfaceColors.switchToggleBackgroundOn())
+
+      if (isEnabled) {
+        g2d.setColor(InterfaceColors.switchToggleBackgroundOn())
+      } else {
+        g2d.setColor(Utils.grayscale(InterfaceColors.switchToggleBackgroundOn()))
+      }
+
       g2d.fillOval(0, y, getWidth, getWidth)
-      g2d.setColor(InterfaceColors.switchToggle())
+
+      if (isEnabled) {
+        g2d.setColor(InterfaceColors.switchToggle())
+      } else {
+        g2d.setColor(Utils.grayscale(InterfaceColors.switchToggle()))
+      }
+
       g2d.fillOval(1, y + 1, getWidth - 2, getWidth - 2)
     }
 

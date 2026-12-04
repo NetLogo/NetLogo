@@ -18,6 +18,7 @@ import org.nlogo.api.ExportPlotWarningAction;
 import org.nlogo.api.ExportPlotWarningActionJ;
 import org.nlogo.api.ExternalResourceManager;
 import org.nlogo.api.GlobalsIdentifier;
+import org.nlogo.api.InteractionManagerInterface;
 import org.nlogo.api.LogoException;
 import org.nlogo.api.PreviewCommands;
 import org.nlogo.api.WorldDimensionException;
@@ -67,6 +68,8 @@ public abstract class AbstractWorkspace
   public Evaluator evaluator;
   public ExtensionManager extensionManager;
   protected ExternalResourceManager resourceManager;
+
+  public abstract InteractionManagerInterface interactionManager();
 
   public abstract WeakHashMap<Job, WeakHashMap<Agent, WeakHashMap<Command, MutableLong>>> lastRunTimes();
 

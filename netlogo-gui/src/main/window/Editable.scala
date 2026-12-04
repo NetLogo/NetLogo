@@ -11,8 +11,8 @@ trait Editable {
   def editPanel: EditPanel
 
   def anyErrors: Boolean
-  def error(key: Object): Option[Exception]
-  def error(key: Object, e: Exception): Unit
+  def error(key: String): Option[Exception]
+  def error(key: String, e: Option[Exception]): Unit
   def errorString: Option[String] = None
 
   // it's kind of lame to put this here but it'll require a bunch of changes all over the properties
@@ -29,24 +29,31 @@ class DummyEditable extends Editable with DummyErrorHandler {
 }
 
 trait DummyErrorHandler {
-  def error(key: Object): Option[Exception] = None
-  def error(key: Object, e: Exception): Unit = {}
+  def error(key: String): Option[Exception] = None
+  def error(key: String, e: Option[Exception]): Unit = {}
   def anyErrors = false
 }
 
 trait MultiErrorHandler {
-  private val errors = scala.collection.mutable.Map[Object, Exception]()
+  private val errors = scala.collection.mutable.Map[String, Exception]()
   def anyErrors: Boolean = errors.nonEmpty
-  def removeAllErrors(): Unit = { errors.clear() }
-  def error(key: Object): Option[Exception] = Option(errors.get(key)).flatten
-  def error(key: Object, e: Exception): Unit = { errors(key) = e }
+  def error(key: String): Option[Exception] = Option(errors.get(key)).flatten
+  def error(key: String, e: Option[Exception]): Unit = {
+    e match {
+      case Some(err) =>
+        errors(key) = err
+
+      case _ =>
+        errors -= key
+    }
+  }
 }
 
 trait SingleErrorHandler {
   private var _error: Option[Exception] = None
   def anyErrors: Boolean = _error.isDefined
-  def error(key: Object): Option[Exception] = _error
-  def error(key: Object, e: Exception): Unit = { _error = Option(e) }
+  def error(key: String): Option[Exception] = _error
+  def error(key: String, e: Option[Exception]): Unit = { _error = e }
   def error(): Option[Exception] = _error
-  def error(e: Exception): Unit = { _error = Option(e) }
+  def error(e: Option[Exception]): Unit = { _error = e }
 }

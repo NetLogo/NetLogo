@@ -31,9 +31,10 @@ import org.nlogo.window.Event.LinkChild
 import org.nlogo.window.Events.{ AboutToQuitEvent, AddBooleanConstraintEvent, AddChooserConstraintEvent,
                                  AddInputBoxConstraintEvent, AddJobEvent, AddSliderConstraintEvent, AfterLoadEvent,
                                  AppEvent, BeforeLoadEvent, CompiledEvent, Enable2DEvent, ExportPlotEvent,
-                                 ExportWidgetEvent, JobRemovedEvent, JobStoppingEvent, LoadModelEvent, OpenModelEvent,
-                                 OutputEvent,  PatchesCreatedEvent, PeriodicUpdateEvent, RemoveConstraintEvent,
-                                 RemoveAllJobsEvent, RemoveJobEvent, RuntimeErrorEvent, TickStateChangeEvent }
+                                 ExportWidgetEvent, InterfaceGlobalEvent, JobRemovedEvent, JobStoppingEvent,
+                                 LoadModelEvent, OpenModelEvent, OutputEvent,  PatchesCreatedEvent, PeriodicUpdateEvent,
+                                 RemoveConstraintEvent, RemoveAllJobsEvent, RemoveJobEvent, RuntimeErrorEvent,
+                                 TickStateChangeEvent }
 import org.nlogo.workspace.{ AbstractWorkspaceScala, ExportOutput, HubNetManagerFactory }
 
 import scala.collection.immutable.ListMap
@@ -58,10 +59,10 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
   with LinkChild with AboutToQuitEvent.Handler with AddJobEvent.Handler with AfterLoadEvent.Handler
   with BeforeLoadEvent.Handler with JobStoppingEvent.Handler with RemoveAllJobsEvent.Handler
   with RemoveJobEvent.Handler with AddSliderConstraintEvent.Handler with RemoveConstraintEvent.Handler
-  with AddBooleanConstraintEvent.Handler with AddChooserConstraintEvent.Handler with AddInputBoxConstraintEvent.Handler
-  with CompiledEvent.Handler with ExportPlotEvent.Handler with ExportWidgetEvent.Handler with LoadModelEvent.Handler
-  with TrailDrawerInterface with DrawingInterface with ModelSections.ModelSaveable with PrimaryWorkspace
-  with WorkspaceWithSpeed {
+  with InterfaceGlobalEvent.Handler with AddBooleanConstraintEvent.Handler with AddChooserConstraintEvent.Handler
+  with AddInputBoxConstraintEvent.Handler with CompiledEvent.Handler with ExportPlotEvent.Handler
+  with ExportWidgetEvent.Handler with LoadModelEvent.Handler with TrailDrawerInterface with DrawingInterface
+  with ModelSections.ModelSaveable with PrimaryWorkspace with WorkspaceWithSpeed {
 
   val viewManager = new ViewManager
 
@@ -87,6 +88,8 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
         viewManager.paintImmediately(world.observer.updatePosition())
     }
   })
+
+  override val interactionManager: InteractionManager = new InteractionManager(this)
 
   // Lifeguard ensures the engine comes up for air every so often.
   // we use a separate thread and not a Swing timer because Swing
@@ -861,7 +864,7 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
       val con = SliderConstraint.makeSliderConstraint(world.observer, e.minSpec, e.maxSpec, e.incSpec, e.value,
                                                       e.slider.name, this, this)
 
-      e.slider.removeAllErrors()
+      e.slider.removeConstraintErrors()
       e.slider.setSliderConstraint(con)
 
       // now we set the constraint in the observer, so that it is enforced.
@@ -872,10 +875,10 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
     } catch {
       case err: SliderConstraint.ConstraintExceptionHolder =>
         for (cce <- err.getErrors)
-          e.slider.error(cce.spec.fieldName, cce)
+          e.slider.error(cce.spec.fieldName, Option(cce))
 
       case err: SliderConstraint.ConstraintRuntimeException =>
-        e.slider.error(err.spec.fieldName, err)
+        e.slider.error(err.spec.fieldName, Option(err))
     }
   }
 
@@ -884,6 +887,14 @@ abstract class GUIWorkspace(app: Option[AppInterface], world: World, kioskLevel:
 
     if (index != -1)
       world.observer.setConstraint(index, null)
+  }
+
+  def handle(e: InterfaceGlobalEvent): Unit = {
+    if (e.valueChanged) {
+      EventQueue.invokeLater(() => {
+        interactionManager.update()
+      })
+    }
   }
 
   def handle(e: CompiledEvent): Unit =

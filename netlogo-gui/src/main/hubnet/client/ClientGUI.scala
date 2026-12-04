@@ -11,17 +11,17 @@ import org.nlogo.awt.Hierarchy
 import org.nlogo.plot.PlotManager
 import org.nlogo.swing.{ BoxRow, ScrollPane, TextArea, Transparent, Zoomable, ZoomableBorder }
 import org.nlogo.theme.{ InterfaceColors, ThemeSync }
-import org.nlogo.window.{ ButtonWidget, ChooserWidget, EditorFactory, InterfacePanelLite }
+import org.nlogo.window.{ ButtonWidget, ChooserWidget, EditorFactory, InteractionManager, InterfacePanelLite }
 
 // The layout for the hubnet client. Holds the interface panel and the message text field.
 class ClientGUI(editorFactory: EditorFactory, clientView: ClientView, plotManager: PlotManager,
-                compiler: CompilerServices, extensionManager: ExtensionManager)
+                compiler: CompilerServices, extensionManager: ExtensionManager, interactionManager: InteractionManager)
   extends JPanel(new BorderLayout) with Transparent with ThemeSync {
 
   private val statusPanel = new StatusPanel()
   private val messagePanel = new MessagePanel(new TextArea(4, 3))
   private val interfacePanel = new InterfacePanelLite(clientView, compiler, new DummyRandomServices(), plotManager,
-                                                      editorFactory, extensionManager) {
+                                                      editorFactory, extensionManager, interactionManager) {
     sliderEventOnReleaseOnly(true)
 
     class ClientGUIButtonKeyAdapter extends ButtonKeyAdapter {
