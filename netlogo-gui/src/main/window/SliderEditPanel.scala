@@ -89,6 +89,19 @@ class SliderEditPanel(target: SliderWidget, compiler: CompilerServices, colorize
         _.foreach(target.oldSize),
         () => apply(vertical.get.toOption.exists(_ != vertical.originalValue))))
 
+  private val disableWhen =
+    new ReporterLineEditor(
+      new PropertyAccessor(
+        target,
+        loc"Disable when",
+        () => target.getDisableWhen,
+        _.foreach(target.setDisableWhen),
+        () => apply()),
+      compiler, colorizer, true, () => target.error(DisablingWidget.ErrorKey))
+
+  private val disableWhenLabeled =
+    new LabeledEditor(disableWhen, loc"Disable interaction with the widget when this reporter is true")
+
   add(nameWrapper)
   add(new BoxRow(Seq(
     minimumLabeled,
@@ -98,12 +111,14 @@ class SliderEditPanel(target: SliderWidget, compiler: CompilerServices, colorize
   add(new BoxRow(Seq(value, units), 6))
   add(new BoxRow(vertical, BoxAlign.Start))
   add(new BoxRow(oldSize, BoxAlign.Start))
+  add(new BoxRow(disableWhenLabeled, BoxAlign.Start))
 
   override def propertyEditors: Seq[PropertyEditor[?]] =
-    Seq(nameWrapper, minimumCode, incrementCode, maximumCode, value, units, vertical, oldSize)
+    Seq(nameWrapper, minimumCode, incrementCode, maximumCode, value, units, vertical, oldSize, disableWhen)
 
   override def syncExtraComponents(): Unit = {
     minimumLabeled.syncTheme()
+    disableWhenLabeled.syncTheme()
   }
 
   override def requestFocus(): Unit = {

@@ -20,7 +20,8 @@ import org.nlogo.util.SysInfo
 import scala.collection.mutable.{ Map => MutableMap }
 
 class InterfacePanelLite(viewWidget: Option[ViewWidgetInterface], compiler: CompilerServices,
-  random: RandomServices, plotManager: PlotManager, editorFactory: EditorFactory, extensionManager: ExtensionManager)
+                         random: RandomServices, plotManager: PlotManager, editorFactory: EditorFactory,
+                         extensionManager: ExtensionManager, interactionManager: InteractionManager)
   extends JLayeredPane
   with WidgetContainer
   with FocusListener
@@ -30,8 +31,9 @@ class InterfacePanelLite(viewWidget: Option[ViewWidgetInterface], compiler: Comp
   with ThemeSync {
 
   def this(viewWidget: ViewWidgetInterface, compiler: CompilerServices, random: RandomServices,
-           plotManager: PlotManager, editorFactory: EditorFactory, extensionManager: ExtensionManager) =
-    this(Option(viewWidget), compiler, random, plotManager, editorFactory, extensionManager)
+           plotManager: PlotManager, editorFactory: EditorFactory, extensionManager: ExtensionManager,
+           interactionManager: InteractionManager) =
+    this(Option(viewWidget), compiler, random, plotManager, editorFactory, extensionManager, interactionManager)
 
   // widget name -> Widget
   private val widgets: MutableMap[String, Widget] = MutableMap[String, Widget]()
@@ -221,8 +223,8 @@ class InterfacePanelLite(viewWidget: Option[ViewWidgetInterface], compiler: Comp
     "Monitor"  -> (() => new MonitorWidget(random.auxRNG, compiler, editorFactory.colorizer)),
     "Plot"     -> (() => PlotWidget.apply(plotManager, compiler, editorFactory.colorizer)),
     "Slider"   -> (() => new SliderWidget(sliderEventOnReleaseOnly, random.auxRNG, compiler, editorFactory.colorizer,
-                                          extensionManager)),
-    "Switch"   -> (() => new SwitchWidget(compiler, extensionManager)),
+                                          extensionManager, interactionManager)),
+    "Switch"   -> (() => new SwitchWidget(compiler, editorFactory.colorizer, extensionManager, interactionManager)),
     "Chooser"  -> (() => new ChooserWidget(compiler, editorFactory.colorizer, extensionManager)),
     "InputBox" -> { () =>
       val singleLineConfig = editorFactory.defaultConfiguration(1, 10)
@@ -231,7 +233,7 @@ class InterfacePanelLite(viewWidget: Option[ViewWidgetInterface], compiler: Comp
       new InputBoxWidget(editorFactory.newEditor(singleLineConfig),
        editorFactory.newEditor(multiLineConfig), compiler, extensionManager, this)
     },
-    "Button"   -> (() => new ButtonWidget(random.mainRNG, compiler, editorFactory.colorizer)),
+    "Button"   -> (() => new ButtonWidget(random.mainRNG, compiler, editorFactory.colorizer, interactionManager)),
     "Output"   -> (() => new OutputWidget()))
 
   override def allWidgets: Seq[CoreWidget] =

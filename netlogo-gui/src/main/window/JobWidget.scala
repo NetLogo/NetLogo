@@ -52,7 +52,7 @@ abstract class JobWidget(val random: MersenneTwisterFast)
     if (e.sourceOwner eq this) {
       // use setter method, so subclasses can catch
       procedure = e.procedure
-      error(e.error)
+      error(Option(e.error))
     }
 
     if (error().isEmpty) {
