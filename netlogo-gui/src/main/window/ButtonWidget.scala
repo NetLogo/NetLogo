@@ -14,9 +14,10 @@ import org.nlogo.nvm.Procedure
 import org.nlogo.swing.{ BoxColumn, HorizontalStrut, Utils, Zoomable, ZoomableBorder }
 import org.nlogo.theme.InterfaceColors
 
-class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colorizer: Colorizer)
-  extends JobWidget(random) with Editable with MouseListener with MouseMotionListener
-  with Events.JobRemovedEvent.Handler with Events.TickStateChangeEvent.Handler {
+class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colorizer: Colorizer,
+                   interactionManager: InteractionManager)
+  extends JobWidget(random) with DisablingWidget(interactionManager) with Editable with MouseListener
+  with MouseMotionListener with Events.JobRemovedEvent.Handler with Events.TickStateChangeEvent.Handler {
 
   private val foreverIcon = Utils.iconScaledWithColor(this, "/images/forever.png", 15, 15,
                                                       () => InterfaceColors.buttonText())
@@ -47,6 +48,8 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
     setFocusable(false)
     setVisible(false)
   }
+
+  private var disablingError: Option[Exception] = None
 
   keyLabel.addMouseListener(this)
   nameLabel.addMouseListener(this)
@@ -160,10 +163,19 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
   }
 
   def keyTriggered(): Unit = {
-    if (error().isEmpty){
+    if (error().isEmpty && isEnabled){
       buttonUp = false
       respondToClick(true)
     }
+  }
+
+  def getDisablingError: Option[Exception] =
+    disablingError
+
+  override def setDisablingError(error: Option[Exception]): Unit = {
+    disablingError = error
+
+    new Events.WidgetErrorEvent(this, error).raiseLater(this)
   }
 
   private var hover = false
@@ -236,7 +248,7 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
 
   def mouseMoved(e: MouseEvent): Unit = {}
   def mouseClicked(e: MouseEvent): Unit = {
-    if (!e.isPopupTrigger() && error().isDefined && !lastMousePressedWasPopupTrigger && hasButton1(e))
+    if (!e.isPopupTrigger() && error().isDefined && isEnabled && !lastMousePressedWasPopupTrigger && hasButton1(e))
       widgetContainer.foreach(_.editWidget(this))
   }
 
@@ -426,7 +438,7 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
       }
     } else if (drawAsUp) {
       setBackgroundColor(
-        if (error().isDefined) {
+        if (error().isDefined || disablingError.isDefined) {
           InterfaceColors.widgetTextError()
         } else if (hover) {
           InterfaceColors.buttonBackgroundHover()
@@ -442,7 +454,7 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
       foreverLabel.setIcon(foreverIcon)
     } else {
       setBackgroundColor(
-        if (error().isDefined) {
+        if (error().isDefined || disablingError.isDefined) {
           InterfaceColors.widgetTextError()
         } else if (hover) {
           InterfaceColors.buttonBackgroundPressedHover()
@@ -454,7 +466,7 @@ class ButtonWidget(random: MersenneTwisterFast, compiler: CompilerServices, colo
       setFocusColor(InterfaceColors.focusAlternate())
 
       keyLabel.setForeground(InterfaceColors.buttonTextPressed())
-      if (error().isEmpty)
+      if (error().isEmpty && disablingError.isEmpty)
         nameLabel.setForeground(InterfaceColors.buttonTextPressed())
       foreverLabel.setIcon(foreverIconPressed)
     }

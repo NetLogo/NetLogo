@@ -2,22 +2,24 @@
 
 package org.nlogo.window
 
+import java.awt.EventQueue
 import java.lang.{ Double => JDouble }
 
 import org.nlogo.agent.SliderConstraint
 import org.nlogo.api.{ CompilerServices, ExtensionManager, MersenneTwisterFast }
 import org.nlogo.core.{ Horizontal, LocaleContext, Slider => CoreSlider, Vertical, Widget => CoreWidget }
 import org.nlogo.editor.Colorizer
-import org.nlogo.window.Events.{ InterfaceGlobalEvent, AfterLoadEvent, PeriodicUpdateEvent, AddSliderConstraintEvent }
+import org.nlogo.window.Events.{ AddSliderConstraintEvent, AfterLoadEvent, InterfaceGlobalEvent, PeriodicUpdateEvent,
+                                 WidgetErrorEvent }
 
-class SliderWidget(eventOnReleaseOnly: Boolean, random: MersenneTwisterFast,
-                   compiler: CompilerServices, colorizer: Colorizer, extensionManager: ExtensionManager)
-  extends MultiErrorWidget with AbstractSliderWidget with InterfaceGlobalWidget with Editable
-  with PeriodicUpdateEvent.Handler with AfterLoadEvent.Handler {
+class SliderWidget(eventOnReleaseOnly: Boolean, random: MersenneTwisterFast, compiler: CompilerServices,
+                   colorizer: Colorizer, extensionManager: ExtensionManager, interactionManager: InteractionManager)
+  extends MultiErrorWidget with AbstractSliderWidget with InterfaceGlobalWidget
+  with DisablingWidget(interactionManager) with Editable with PeriodicUpdateEvent.Handler with AfterLoadEvent.Handler {
 
   def this(random: MersenneTwisterFast, compiler: CompilerServices, colorizer: Colorizer,
-           extensionManager: ExtensionManager) =
-    this(false, random, compiler, colorizer, extensionManager)
+           extensionManager: ExtensionManager, interactionManager: InteractionManager) =
+    this(false, random, compiler, colorizer, extensionManager, interactionManager)
 
   private var _minimumCode: String = "0"
   private var _maximumCode: String = "100"
@@ -103,7 +105,7 @@ class SliderWidget(eventOnReleaseOnly: Boolean, random: MersenneTwisterFast,
   // EDITING, CONSTRAINTS, AND ERROR HANDLING
   override def editFinished(): Boolean = {
     super.editFinished()
-    removeAllErrors()
+    removeConstraintErrors()
     setName(name, nameChanged)
     nameChanged = false
     updateConstraints()
@@ -123,6 +125,20 @@ class SliderWidget(eventOnReleaseOnly: Boolean, random: MersenneTwisterFast,
 
   override def updateConstraints(): Unit = {
     new AddSliderConstraintEvent(this, name, minimumCode, maximumCode, incrementCode, defaultValue).raise(this)
+  }
+
+  def removeConstraintErrors(): Unit = {
+    error(SliderConstraint.Min.fieldName, None)
+    error(SliderConstraint.Max.fieldName, None)
+    error(SliderConstraint.Inc.fieldName, None)
+
+    new WidgetErrorEvent(this, None).raise(this)
+  }
+
+  override def setDisablingError(error: Option[Exception]): Unit = {
+    EventQueue.invokeLater(() => {
+      this.error(DisablingWidget.ErrorKey, error)
+    })
   }
 
   override def errorString: Option[String] = {

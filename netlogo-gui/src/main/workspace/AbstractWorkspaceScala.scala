@@ -63,6 +63,7 @@ abstract class AbstractWorkspaceScala(app: Option[AppInterface], val world: Worl
         "The tick counter has not been started yet. Use RESET-TICKS.")
     world.tickCounter.tick()
     if (shouldUpdatePlots) updatePlots(context)
+    interactionManager.update()
     requestDisplayUpdate(true)
   }
 
@@ -70,11 +71,13 @@ abstract class AbstractWorkspaceScala(app: Option[AppInterface], val world: Worl
     world.tickCounter.reset()
     setupPlots(context)
     updatePlots(context)
+    interactionManager.update()
     requestDisplayUpdate(true)
   }
 
   def clearTicks(): Unit = {
     world.tickCounter.clear()
+    interactionManager.update()
   }
 
   def clearAll: Unit = {

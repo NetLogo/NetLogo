@@ -122,15 +122,18 @@ class InterfacePanel(val viewWidget: ViewWidgetInterface, workspace: GUIWorkspac
       fromRegistry
     else coreWidget match {
       case c: CoreChooser  => new ChooserWidget(workspace, dialogFactory.colorizer, workspace.getExtensionManager)
-      case b: CoreButton   => new ButtonWidget(workspace.world.mainRNG, workspace, dialogFactory.colorizer)
+      case b: CoreButton   => new ButtonWidget(workspace.world.mainRNG, workspace, dialogFactory.colorizer,
+                                               workspace.interactionManager)
       case p: CorePlot     => PlotWidget(workspace.plotManager, workspace, dialogFactory.colorizer)
       case m: CoreMonitor  => new MonitorWidget(workspace.world.auxRNG, workspace, dialogFactory.colorizer)
       case s: CoreSlider =>
-        new SliderWidget(workspace.world.auxRNG, workspace, dialogFactory.colorizer, workspace.getExtensionManager) {
+        new SliderWidget(workspace.world.auxRNG, workspace, dialogFactory.colorizer, workspace.getExtensionManager,
+                         workspace.interactionManager) {
           override def sourceOffset: Int =
             Evaluator.sourceOffset(AgentKind.Observer, false)
         }
-      case s: CoreSwitch => new SwitchWidget(workspace, workspace.getExtensionManager)
+      case s: CoreSwitch => new SwitchWidget(workspace, dialogFactory.colorizer, workspace.getExtensionManager,
+                                             workspace.interactionManager)
       case i: CoreInputBox =>
         val textArea       = new EditorArea(textEditorConfiguration) with AutoIndentHandler
         val dialogTextArea = new EditorArea(dialogEditorConfiguration) with AutoIndentHandler

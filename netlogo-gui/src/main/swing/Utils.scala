@@ -41,6 +41,17 @@ object Utils {
     new OptionPane(null, title, s"$message\n\n$details", Seq(continueText), OptionPane.Icons.info)
   }
 
+  def grayscale(color: Color): Color = {
+    val avg: Int = (color.getRed + color.getGreen + color.getBlue) / 3
+
+    new Color(avg, avg, avg, color.getAlpha)
+  }
+
+  def darken(color: Color, factor: Float): Color = {
+    new Color((color.getRed * factor).toInt, (color.getGreen * factor).toInt, (color.getBlue * factor).toInt,
+              color.getAlpha)
+  }
+
   /// Esc key handling in dialogs
 
   def addEscKeyAction(dialog: JDialog, action: Action): Unit =

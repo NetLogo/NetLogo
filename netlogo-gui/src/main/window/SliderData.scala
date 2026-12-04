@@ -47,7 +47,7 @@ class SliderData(errorHandler: MultiErrorHandler, var minimum:Double = 0, var ma
     def setError(e: Throwable): Unit =
       e match {
         case ex: SliderConstraint.ConstraintRuntimeException =>
-          errorHandler.error(ex.spec.fieldName, ex)
+          errorHandler.error(ex.spec.fieldName, Option(ex))
         case otherEx =>
           // If there's a non-constraint error, don't blow up.
           // Typically, this error is generated when a slider reporter depends on the value

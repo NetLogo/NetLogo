@@ -11,7 +11,8 @@ import org.nlogo.window.{ DefaultEditorFactory, Event, InterfacePanelLite }
 
 class BlockedInterfacePanel(frame: BehaviorSpaceFrame, workspace: SemiHeadlessWorkspace)
   extends InterfacePanelLite(workspace.viewWidget, workspace, workspace, workspace.plotManager,
-                             new DefaultEditorFactory(workspace), workspace.extensionManager) with Event.LinkChild {
+                             new DefaultEditorFactory(workspace), workspace.extensionManager,
+                             workspace.interactionManager) with Event.LinkChild {
 
   private val interceptPanel = new JPanel with PreferredSize with Transparent {
     setFocusable(true)

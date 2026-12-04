@@ -20,8 +20,8 @@ import org.nlogo.awt.EventQueue.invokeLater
 import org.nlogo.awt.Hierarchy.getFrame
 import org.nlogo.swing.{ OptionPane, Transparent }
 import org.nlogo.theme.ThemeSync
-import org.nlogo.window.{ PlotWidgetExport, MonitorWidget, InterfaceGlobalWidget, Widget, ButtonWidget, PlotWidget,
-                          NetLogoExecutionContext }
+import org.nlogo.window.{ InteractionManager, PlotWidgetExport, MonitorWidget, InterfaceGlobalWidget, Widget,
+                          ButtonWidget, PlotWidget, NetLogoExecutionContext }
 import org.nlogo.window.Events.{ AddJobEvent, AddSliderConstraintEvent, AfterLoadEvent, ExportPlotEvent,
                                  InterfaceGlobalEvent, LoadWidgetsEvent }
 
@@ -42,6 +42,7 @@ class ClientPanel(editorFactory:org.nlogo.window.EditorFactory,
   protected var viewWidget: Option[ClientView] = None
 
   private val plotManager = new PlotManager(new DummyLogoThunkFactory(), new MersenneTwisterFast())
+  private val interactionManager = new InteractionManager(new DummyLogoThunkFactory)
 
   def setDisplayOn(on: Boolean): Unit = { viewWidget.foreach(_.setDisplayOn(on)) }
 
@@ -255,7 +256,7 @@ class ClientPanel(editorFactory:org.nlogo.window.EditorFactory,
     plotManager.forgetAll()
     val view = new ClientView(this)
     viewWidget = Some(view)
-    val gui = new ClientGUI(editorFactory, view, plotManager, compiler, extensionManager)
+    val gui = new ClientGUI(editorFactory, view, plotManager, compiler, extensionManager, interactionManager)
     clientGUI = Some(gui)
     add(gui, java.awt.BorderLayout.CENTER)
     gui.setStatus(userid, activityName, hostip, port)

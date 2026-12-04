@@ -74,15 +74,33 @@ class ButtonEditPanel(target: ButtonWidget, compiler: CompilerServices, colorize
         _.foreach(target.oldSize),
         () => apply()))
 
+  private val disableWhen =
+    new ReporterLineEditor(
+      new PropertyAccessor(
+        target,
+        loc"Disable when",
+        () => target.getDisableWhen,
+        _.foreach(target.setDisableWhen),
+        () => apply()),
+      compiler, colorizer, true, () => target.getDisablingError)
+
+  private val disableWhenLabeled =
+    new LabeledEditor(disableWhen, loc"Disable interaction with the widget when this reporter is true")
+
   add(new BoxRow(Seq(agentOptions, forever), 6, BoxAlign.Start) with MaximumHeight)
   add(new BoxRow(goTime, BoxAlign.Start))
   add(wrapSource)
   add(name)
   add(new BoxRow(actionKey, BoxAlign.Start))
   add(new BoxRow(oldSize, BoxAlign.Start))
+  add(new BoxRow(disableWhen, BoxAlign.Start))
 
   override def propertyEditors: Seq[PropertyEditor[?]] =
-    Seq(agentOptions, forever, goTime, wrapSource, name, actionKey, oldSize)
+    Seq(agentOptions, forever, goTime, wrapSource, name, actionKey, oldSize, disableWhen)
+
+  override def syncExtraComponents(): Unit = {
+    disableWhenLabeled.syncTheme()
+  }
 
   override def isResizable: Boolean = true
 

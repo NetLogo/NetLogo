@@ -303,9 +303,8 @@ abstract class AbstractPlotWidget(val plot: Plot, val plotManager: PlotManagerIn
   }
 
   // error handling
-  def anyErrors: Boolean = plotManager.hasErrors(plot)
-  def removeAllErrors() = throw new UnsupportedOperationException
-  def error(key: Object): Option[Exception] = {
+  override def anyErrors: Boolean = plotManager.hasErrors(plot)
+  override def error(key: String): Option[Exception] = {
     if (key == "setupCode") {
       plotManager.getPlotSetupError(plot)
     } else if (key == "updateCode") {
@@ -315,7 +314,7 @@ abstract class AbstractPlotWidget(val plot: Plot, val plotManager: PlotManagerIn
     }
   }
 
-  def error(key: Object, e: Exception): Unit = { throw new UnsupportedOperationException }
+  override def error(key: String, e: Option[Exception]): Unit = { throw new UnsupportedOperationException }
 
   override def errorString: Option[String] = {
     val hasDuplicatedName =

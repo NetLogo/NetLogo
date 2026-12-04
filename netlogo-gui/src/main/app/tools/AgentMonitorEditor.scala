@@ -201,7 +201,7 @@ with ThemeSync {
   override def handle(e: WindowEvents.CompiledEvent): Unit = {
     super.handle(e)
     if(e.sourceOwner == this) {
-      error(e.error)
+      error(Option(e.error))
       error().foreach { e =>
         new OptionPane(workspace.getFrame, loc"Error", e.getMessage, OptionPane.Options.Ok, OptionPane.Icons.error)
         setEnabled(true)

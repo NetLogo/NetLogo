@@ -22,6 +22,7 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.List;
 
+import scala.Option;
 import scala.collection.immutable.Seq;
 
 public class RateConnection
@@ -76,10 +77,10 @@ public class RateConnection
     return false;
   }
 
-  public void error(Object o, Exception e) {
+  public void error(String key, Option<Exception> e) {
   }
 
-  public scala.Option<Exception> error(Object key) {
+  public Option<Exception> error(String key) {
     return scala.Option.apply(null);
   }
 

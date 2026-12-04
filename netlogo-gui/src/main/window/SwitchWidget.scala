@@ -6,13 +6,18 @@ import java.lang.{ Boolean => JBoolean }
 
 import org.nlogo.api.{ CompilerServices, ExtensionManager }
 import org.nlogo.core.{ LocaleContext, Switch => CoreSwitch, Widget => CoreWidget }
+import org.nlogo.editor.Colorizer
 
-class SwitchWidget(compiler: CompilerServices, extensionManager: ExtensionManager)
-  extends Switch with Editable with InterfaceGlobalWidget with Events.PeriodicUpdateEvent.Handler {
+class SwitchWidget(compiler: CompilerServices, colorizer: Colorizer, extensionManager: ExtensionManager,
+                   interactionManager: InteractionManager)
+  extends Switch with Editable with InterfaceGlobalWidget with DisablingWidget(interactionManager)
+  with Events.PeriodicUpdateEvent.Handler {
+
+  private var disablingError: Option[Exception] = None
 
   override def classDisplayName = loc"Switch"
 
-  override def editPanel: EditPanel = new SwitchEditPanel(this, compiler, extensionManager)
+  override def editPanel: EditPanel = new SwitchEditPanel(this, compiler, colorizer, extensionManager)
 
   override def getEditable: Option[Editable] = Some(this)
 
@@ -52,6 +57,15 @@ class SwitchWidget(compiler: CompilerServices, extensionManager: ExtensionManage
       super.isOn = on
       new Events.InterfaceGlobalEvent(this, false, false, true, false).raise(this)
     }
+  }
+
+  def getDisablingError: Option[Exception] =
+    disablingError
+
+  override def setDisablingError(error: Option[Exception]): Unit = {
+    disablingError = error
+
+    new Events.WidgetErrorEvent(this, error).raiseLater(this)
   }
 
   def handle(e: Events.PeriodicUpdateEvent): Unit = {
