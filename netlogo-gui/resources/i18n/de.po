@@ -1,0 +1,4332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NetLogo 1\n"
+"Report-Msgid-Bugs-To: bugs@ccl.northwestern.edu\n"
+"POT-Creation-Date: 2026-12-07 03:39+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:92
+msgid "'{}' disconnected.\n"
+msgstr ""
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:87
+msgid "'{}' joined from: {}.\n"
+msgstr ""
+
+#: netlogo-gui/src/main/window/ButtonWidget.scala:349
+#: netlogo-gui/src/main/window/ButtonWidget.scala:36
+msgid "(button)"
+msgstr "(Taste)"
+
+#: netlogo-gui/src/main/window/Chooser.scala:25
+#: netlogo-gui/src/main/window/Chooser.scala:54
+msgid "(chooser)"
+msgstr "(Auswahlliste)"
+
+#: netlogo-gui/src/main/window/InputBox.scala:155
+#: netlogo-gui/src/main/window/InputBox.scala:81
+#: netlogo-gui/src/main/window/InputBoxWidget.scala:27
+msgid "(input)"
+msgstr "(input)"
+
+#: netlogo-gui/src/main/window/DummyMonitorWidget.scala:17
+#: netlogo-gui/src/main/window/DummyMonitorWidget.scala:46
+#: netlogo-gui/src/main/window/MonitorWidget.scala:168
+#: netlogo-gui/src/main/window/MonitorWidget.scala:75
+msgid "(monitor)"
+msgstr "(Monitor)"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:107
+msgid "(no link)"
+msgstr "(keine Verbindung)"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:112
+msgid "(no patch)"
+msgstr "(keine Zelle)"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:102
+msgid "(no turtle)"
+msgstr "(keine Schildkröte)"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorEditor.scala:21
+msgid "(no variables defined)"
+msgstr "(keine Variablen definiert)"
+
+#: netlogo-gui/src/main/app/tools/Preference.scala:15
+msgid "(restart required)"
+msgstr "(Neustart erforderlich)"
+
+#: netlogo-gui/src/main/window/AbstractSliderWidget.scala:141
+#: netlogo-gui/src/main/window/AbstractSliderWidget.scala:261
+msgid "(slider)"
+msgstr "(Schieberegler)"
+
+#: netlogo-gui/src/main/window/Switch.scala:17
+#: netlogo-gui/src/main/window/Switch.scala:69
+msgid "(switch)"
+msgstr "(Schalter)"
+
+#: netlogo-core/src/main/workspace/ModelsLibrary.scala:114
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:103
+msgid "(unverified)"
+msgstr "(nicht bestätigt)"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:466
+msgid "** In Progress ** {}"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:468
+msgid "** Paused ** {} ({}/{} runs)"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureChecker.scala:307
+msgid "-> can only be used to create arrow procedures"
+msgstr "-> kann nur zur Erstellung Pfeilprozeduren verwendet werden"
+
+#: netlogo-gui/src/main/app/FileManager.scala:302
+msgid ".nls file"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:104
+msgid "0 = no limit"
+msgstr "0 = kein Limit"
+
+#: netlogo-gui/src/main/bsapp/View3D.scala:22
+msgid "3D View"
+msgstr "3D-Ansicht"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:108
+msgid "<detect language>"
+msgstr "<Sprache erkennen>"
+
+#: netlogo-gui/src/main/app/RecentFilesMenu.scala:172
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:52
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:59
+msgid "<empty>"
+msgstr "<leer>"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:39
+msgid ""
+"<html>Either list values to use, for example:<br>"
+"[\"my-slider\" 1 2 7 8]<br>"
+"or specify start, increment, and end, for example:<br>"
+"[\"my-slider\" [0 1 10]] (note additional brackets)<br>"
+"to go from 0, 1 at a time, to 10.<br>"
+"In addition, subexperiments may be specified to create<br>"
+"specific parameter combinations. For example:<br>"
+"[[\"my-slider\" 1 2][\"my-slider-2\" 3]] (note doubly-nested brackets)<br>"
+"You may also vary max-pxcor, min-pxcor, max-pycor, min-pycor, random-seed.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:71
+msgid ""
+"<html>For example, having [\"var\" 1 2 3] with 2 repetitions,"
+"the experiments'' \"var\" values will be:<br>"
+"sequential order: 1, 1, 2, 2, 3, 3<br>"
+"alternating order: 1, 2, 3, 1, 2, 3</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:91
+msgid ""
+"<html>If more than one, some runs happen invisibly in the background."
+"Default: {} runs. Recommended maximum: {}"
+"runs.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:357
+msgid "<html>Jump sliders to click location<br>(instead of incrementing)</html>"
+msgstr "<html>Der Regler des Schieberegler-Widgets springt beim Klicken zur Mausposition<br> (anstatt den Wert zu erhöhen)</html>"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:255
+msgid ""
+"<html>Please include any extra information needed to replicate the error,<br>"
+"especially what you did in NetLogo right before it occurred. You do not need to provide"
+"any<br>personal information unless you would like to be contacted by the NetLogo team."
+"<br>This model will not be sent automatically with the report.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/window/ReportNotHelpfulDialog.scala:27
+msgid ""
+"<html>Please tell us how you think this error message could be improved."
+"Note that this will automatically send<br>the NetLogo team information about"
+"the error message, but not about your model or its code.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:60
+msgid ""
+"<html>The following global preferences apply to the main Code tab<br>as well as any included file"
+"tabs and LevelSpace code tabs.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:67
+msgid ""
+"<html>The following preferences can be used for logging user interactions with a NetLogo<br>"
+"model. This can be particularly helpful when using NetLogo for education research.<br>A"
+"fuller explanation of NetLogo's logging functionality can be found in the User Manual.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/ThemesPanel.scala:15
+msgid ""
+"<html>These themes control the colors of the entire application,<br>"
+"including toolbars, menus, dialogs, and widgets.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:77
+msgid ""
+"<html>When unchecked performance will be better. However, no plot"
+"data can be exported,<br> and you will not be able to toggle plots"
+"in the \"Running Experiment\" window.</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/window/ChooserEditPanel.scala:34
+#: netlogo-gui/src/main/window/DummyChooserEditPanel.scala:33
+msgid "<html>example: &quot;a&quot; &quot;b&quot; &quot;c&quot; 3 4 5</html>"
+msgstr "<html>Beispiel: &quot;a&quot; &quot;b&quot; &quot;c&quot; 3 4 5</html>"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:87
+msgid "<html>one reporter per line; you may not split a reporter<br>across multiple lines</html>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/ProceduresMenu.scala:125
+msgid "<none>"
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:359
+msgid "A BehaviorSpace experiment is currently running. Do you want to abort it?"
+msgstr "Derzeit läuft ein BehaviorSpace-Experiment. Möchten Sie es abbrechen?"
+
+#: parser-core/src/main/parse/StructureChecker.scala:164
+msgid "A breed cannot have the same plural and singular name"
+msgstr "Eine Sorte darf nicht denselben Namen im Singular und Plural haben."
+
+#: netlogo-gui/src/main/swing/FileDialog.scala:49
+msgid "A file named \"{}\" already exists. Do you want to replace it?"
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:149
+#: netlogo-core/src/main/agent/Patch.java:162
+#: netlogo-core/src/main/agent/Patch.java:205
+#: netlogo-core/src/main/agent/Patch.java:211
+#: netlogo-core/src/main/agent/Patch.java:224
+msgid "A patch can't access a link variable without specifying which link."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:156
+#: netlogo-core/src/main/agent/Patch.java:218
+msgid "A patch can't access a turtle or link variable without specifying which agent."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:142
+#: netlogo-core/src/main/agent/Patch.java:169
+msgid "A patch can't access a turtle variable without specifying which turtle."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:185
+#: netlogo-core/src/main/agent/Patch.java:192
+#: netlogo-core/src/main/agent/Patch.java:199
+msgid "A patch can't set a turtle variable without specifying which turtle."
+msgstr ""
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:120
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:175
+msgid "A resource with the name \"{}\" already exists in this model."
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:79
+msgid ""
+"A shape with the name \"{}\" already exists in this model.\n"
+"Do you want to replace the existing shape or rename the imported one?"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:508
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:132
+msgid "A shape with this name already exists. Do you want to replace it?"
+msgstr "Eine Form mit diesem Namen existiert bereits. Möchten Sie sie ersetzen?"
+
+#: parser-core/src/main/parse/StructureChecker.scala:107
+msgid "A string/number cannot be used as a global variable name."
+msgstr "Der Name der globalen Variable kann keine Zeichenkette/keine Zahl sein."
+
+#: netlogo-core/src/main/agent/Turtle.java:300
+#: netlogo-core/src/main/agent/Turtle.java:341
+msgid "A turtle can't access a link variable without specifying which link."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/linkcreation.scala:51
+msgid "A turtle cannot link to itself."
+msgstr "Eine Schildkröte kann sich nicht mit sich selbst verbinden."
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:60
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:59
+msgid "Abort"
+msgstr "Abbrechen"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsDialog.scala:101
+msgid "Abort current run"
+msgstr "Aktuellen Lauf abbrechen"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsDialog.scala:102
+msgid "Abort experiment"
+msgstr "Experiment abbrechen"
+
+#: netlogo-gui/src/main/app/AboutWindow.scala:21
+msgid "About NetLogo"
+msgstr "Über NetLogo"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:66
+msgid "About {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:63
+#: netlogo-gui/src/main/window/DummyButtonEditPanel.scala:22
+msgid "Action key"
+msgstr "Aktionstaste"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:330
+msgid "Activity:"
+msgstr "Aktivität:"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:73
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:94
+msgid "Add Pen"
+msgstr "Stift hinzufügen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:241
+msgid "Add Widget"
+msgstr "Widget hinzufügen"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:170
+msgid "Add to Code Tab"
+msgstr "Zur Registerkarte Code hinzufügen"
+
+#: netlogo-gui/src/main/window/SpeedSliderPanel.scala:159
+msgid "Adjust speed of model"
+msgstr "Geschwindigkeit des Modells anpassen"
+
+#: parser-core/src/main/parse/StructureChecker.scala:71
+msgid "Agent variables cannot be declared in a module"
+msgstr "Agentenvariablen können in einem Modul nicht deklariert werden"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:17
+msgid "Agent(s)"
+msgstr "Agent(en)/Akteur(e)"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:363
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:929
+msgid "Align Bottom"
+msgstr "Unten ausrichten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:356
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:879
+msgid "Align Left"
+msgstr "Linksbündig ausrichten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:359
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:899
+msgid "Align Right"
+msgstr "Rechtsbündig ausrichten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:360
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:909
+msgid "Align Top"
+msgstr "Oben ausrichten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:339
+msgid "Align Widgets"
+msgstr "Widgets ausrichten"
+
+#: parser-core/src/main/parse/StructureChecker.scala:94
+msgid "All declarations must come before procedures."
+msgstr "Alle Deklarationen müssen vor den Prozeduren stehen."
+
+#: netlogo-gui/src/main/prim/etc/_foreach.scala:24
+msgid "All the list arguments to FOREACH must be the same length."
+msgstr "Alle Listenargumente für FOREACH müssen die gleiche Länge haben."
+
+#: netlogo-gui/src/main/sdm/gui/StockEditPanel.scala:39
+msgid "Allow negative values"
+msgstr "Negative Werte zulassen"
+
+#: netlogo-gui/src/main/app/codetab/ProceduresMenu.scala:27
+#: netlogo-gui/src/main/app/tools/Preferences.scala:283
+msgid "Alphabetical order"
+msgstr "Alphabetische Reihenfolge"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:273
+msgid "Always show \"Included Files\" menu"
+msgstr "Menü „Eingeschlossene Dateien“ immer anzeigen"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:130
+msgid "An experiment with the name \"{}\" already exists"
+msgstr ""
+
+#: netlogo-core/src/main/agent/AgentColors.scala:31
+#: netlogo-core/src/main/api/Color.scala:217
+msgid "An rgb list must contain 3 numbers 0-255"
+msgstr "Eine RGB-Liste muss 3 Zahlen zwischen 0 und 255 enthalten."
+
+#: netlogo-core/src/main/agent/AgentColors.scala:29
+#: netlogo-core/src/main/api/Color.scala:215
+msgid "An rgb list must contain 3 or 4 numbers 0-255"
+msgstr "Eine RGB-Liste muss 3 oder 4 Zahlen zwischen 0 und 255 enthalten."
+
+#: netlogo-gui/src/main/window/EditDialog.scala:40
+msgid "Apply"
+msgstr "Anwenden"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:269
+msgid "Are you sure you want to delete \"{}\"?"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:267
+msgid "Are you sure you want to delete these {} experiments?"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/DrawableList.scala:101
+msgid "Are you sure you want to delete these {} shapes?"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/DrawableList.scala:103
+msgid "Are you sure you want to delete this shape?"
+msgstr "Sind Sie sicher, dass Sie diese Form löschen wollen?"
+
+#: netlogo-gui/src/main/app/App.scala:681
+msgid ""
+"As of NetLogo 7, the application will collect usage statistics while it is running. This"
+"data is entirely anonymized and can be turned off in the application preferences at any"
+"time.\n\nThe data is analyzed by the NetLogo team to understand which features are"
+"important to NetLogo users, so as to inform development priorities and measure growth in"
+"the NetLogo community.\n\nDo you wish to send the NetLogo team this information?"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:366
+msgid "Ask for confirmation before running startup procedure"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureParser.scala:63
+msgid "Attempted to import a module multiple times"
+msgstr "Es wurde versucht, ein Modul mehrfach zu importieren"
+
+#: parser-core/src/main/parse/StructureParser.scala:151
+msgid "Attempted to import a non-exported identifier"
+msgstr "Es wurde versucht, einen nicht exportierten Bezeichner zu importieren"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:76
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:88
+msgid "Auto scale x-axis?"
+msgstr "X-Achse automatisch skalieren?"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:85
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:97
+msgid "Auto scale y-axis?"
+msgstr "Y-Achse automatisch skalieren?"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:333
+msgid "Auto-indent"
+msgstr "Automatisches Einrücken"
+
+#: netlogo-gui/src/main/app/tools/ThemesPanel.scala:21
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:319
+msgid "Automatically jump to source of compilation error"
+msgstr "Bei einem Kompilierungsfehler automatisch zur Quelle springen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:119
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:171
+msgid "Background color"
+msgstr "Hintergrundfarbe"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:64
+msgid "Background color (dark mode)"
+msgstr "Hintergrundfarbe (dunkler Modus)"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:54
+msgid "Background color (light mode)"
+msgstr "Hintergrundfarbe (heller Modus)"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:22
+msgid "Bar"
+msgstr "Balken"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:48
+msgid "Beginner's Interactive NetLogo Dictionary"
+msgstr "Interaktiver NetLogo Leitfaden für Anfänger"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:103
+msgid "Behavior"
+msgstr "Verhalten"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:83
+msgid "Behavior Plot"
+msgstr "Aufzeichnung Verhalten"
+
+#: netlogo-gui/src/main/bsapp/BehaviorSpaceFrame.scala:13
+#: netlogo-gui/src/main/lab/gui/LabManager.scala:104
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:71
+msgid "BehaviorSpace"
+msgstr "BehaviorSpace"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:325
+msgid "Bold widget text"
+msgstr "Fettschrift Text Widgets"
+
+#: netlogo-gui/src/main/prim/etc/_randomgamma.java:25
+msgid "Both inputs to {} must be positive."
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:35
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:71
+msgid "Bottom"
+msgstr "Unten"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:26
+msgid "Bottom Left"
+msgstr "Unten links"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:56
+msgid "Bottom Northeast"
+msgstr "Nordost unten"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:55
+msgid "Bottom Northwest"
+msgstr "Nordwest unten"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:29
+msgid "Bottom Right"
+msgstr "Unten rechts"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:57
+msgid "Bottom Southeast"
+msgstr "Südost unten"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:54
+msgid "Bottom Southwest"
+msgstr "Südwest unten"
+
+#: parser-core/src/main/parse/StructureChecker.scala:67
+msgid "Breeds cannot be declared in a module"
+msgstr "Breeds können in einem Modul nicht deklariert werden"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:128
+msgid "Bring to front"
+msgstr "Nach vorne bringen"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:259
+msgid "Broacast Message"
+msgstr ""
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:704
+#: netlogo-gui/src/main/window/ButtonWidget.scala:244
+#: netlogo-gui/src/main/window/DummyButtonWidget.scala:57
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:18
+msgid "Button"
+msgstr "Schaltfläche"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:166
+msgid "CLIENT NAME"
+msgstr "NAME CLIENT"
+
+#: netlogo-gui/src/main/prim/etc/_setdefaultshape.java:33
+msgid "Can only set the default shape of all turtles , all links, or an entire breed."
+msgstr "Es kann nur die Standardform aller Schildkröten, aller Verbindungen oder einer ganzen Sorte gesetzt werden."
+
+#: netlogo-gui/src/main/prim/etc/_exportoutput.java:17
+msgid "Can't export to empty pathname."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:22
+#: netlogo-gui/src/main/prim/etc/_item.java:33
+#: netlogo-gui/src/main/prim/etc/_item.java:41
+#: netlogo-gui/src/main/prim/etc/_item.java:59
+#: netlogo-gui/src/main/prim/etc/_item.java:73
+#: netlogo-gui/src/main/prim/etc/_removeitem.java:29
+#: netlogo-gui/src/main/prim/etc/_replaceitem.java:30
+msgid "Can't find element {} of the list {}, which is only of length {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:31
+#: netlogo-gui/src/main/prim/etc/_removeitem.java:37
+#: netlogo-gui/src/main/prim/etc/_replaceitem.java:41
+msgid "Can't find element {} of the string {}, which is only of length {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_max.java:35
+msgid "Can't find the maximum of a list with no numbers: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_mean.java:39
+msgid "Can't find the mean of a list with no numbers: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_median.java:34
+msgid "Can't find the median of a list with no numbers: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_min.java:38
+msgid "Can't find the minimum of a list with no numbers: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_standarddeviation.java:38
+msgid "Can't find the standard deviation of a list without at least two numbers: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/_nsum.java:51
+#: netlogo-gui/src/main/prim/_nsum4.java:51
+msgid "Can't find the sum of a list that contains non-numbers: {} is a {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_variance.java:38
+msgid "Can't find the variance of a list without at least two numbers: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_ln.java:24
+#: netlogo-gui/src/main/prim/etc/_log.java:27
+msgid "Can't take logarithm of {}."
+msgstr ""
+
+#: netlogo-gui/src/main/app/ToolActions.scala:144
+#: netlogo-gui/src/main/app/common/Dialogs.scala:15
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:261
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:75
+#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:47
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:24
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:130
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:359
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:19
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:62
+#: netlogo-gui/src/main/swing/FileDialog.scala:50
+#: netlogo-gui/src/main/swing/OptionPane.scala:18
+#: netlogo-gui/src/main/swing/Popup.scala:27
+#: netlogo-gui/src/main/window/EditDialog.scala:48
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:272
+#: netlogo-gui/src/main/window/FileController.scala:165
+#: netlogo-gui/src/main/window/FileController.scala:177
+#: netlogo-gui/src/main/window/InputBox.scala:477
+#: netlogo-gui/src/main/window/ReportNotHelpfulDialog.scala:51
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: netlogo-gui/src/main/prim/etc/_tickadvance.scala:14
+msgid "Cannot advance the tick counter by a negative amount."
+msgstr "Der Zähler für die Zeittakte kann nicht um einen negativen Betrag weitergeschaltet werden."
+
+#: netlogo-core/src/main/agent/Patch.java:315
+#: netlogo-core/src/main/agent/Turtle2D.java:61
+msgid "Cannot get patch beyond limits of current world."
+msgstr "Die Zelle kann nicht über die Grenzen der aktuellen Welt hinausgehen."
+
+#: netlogo-core/src/main/agent/Box.scala:14
+#: netlogo-core/src/main/agent/Box.scala:23
+#: netlogo-core/src/main/agent/HorizCylinder.scala:16
+#: netlogo-core/src/main/agent/VertCylinder.scala:19
+msgid "Cannot move turtle beyond the world's edge."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_setdefaultshape.java:24
+msgid "Cannot set the default shape of patches, because patches do not have shapes."
+msgstr "Die Standardform von Zellen kann nicht festgelegt werden, da Zellen keine Form haben."
+
+#: netlogo-gui/src/main/window/OriginConfiguration.scala:13
+msgid "Center"
+msgstr "Zentrum"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:357
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:889
+msgid "Center Horizontally"
+msgstr "Horizontal zentrieren"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:361
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:919
+msgid "Center Vertically"
+msgstr "Vertikal zentrieren"
+
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:95
+msgid "Check Pens"
+msgstr "Stifte überprüfen"
+
+#: netlogo-gui/src/main/app/codetab/CodeTab.scala:36
+msgid "Check [CodeTab]"
+msgstr "Prüfen"
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:49
+msgid "Check [SDM]"
+msgstr "Überprüfen"
+
+#: netlogo-gui/src/main/app/tools/LibrariesDialog.scala:67
+msgid "Checking for updates..."
+msgstr "Prüfe auf Aktualisierungen..."
+
+#: netlogo-gui/src/main/window/ChooserEditPanel.scala:27
+#: netlogo-gui/src/main/window/DummyChooserEditPanel.scala:26
+msgid "Choices"
+msgstr "Auswahlmöglichkeiten"
+
+#: netlogo-gui/src/main/app/FileManager.scala:249
+msgid "Choose Export Source"
+msgstr "Wähle Exportquelle"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:707
+#: netlogo-gui/src/main/window/ChooserWidget.scala:13
+#: netlogo-gui/src/main/window/DummyChooserWidget.scala:16
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:21
+msgid "Chooser"
+msgstr "Auswahl aus Liste"
+
+#: netlogo-gui/src/main/app/tools/ThemesPanel.scala:22
+msgid "Classic"
+msgstr "Klassisch"
+
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:60
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:290
+#: netlogo-gui/src/main/bsapp/OutputPanel.scala:19
+#: netlogo-gui/src/main/window/OutputWidget.scala:61
+#: netlogo-gui/src/main/window/PlotWidget.scala:73
+msgid "Clear"
+msgstr "Leeren"
+
+#: netlogo-gui/src/main/app/common/HistoryPrompt.scala:53
+msgid "Clear History"
+msgstr "Verlauf löschen"
+
+#: netlogo-gui/src/main/app/RecentFilesMenu.scala:182
+msgid "Clear Items"
+msgstr "Einträge löschen"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:170
+msgid "Clients:"
+msgstr "Clients:"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:58
+msgid "Close"
+msgstr "Schließen"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:31
+msgid "Close All Agent Monitors"
+msgstr "Monitore für alle Agenten schließen"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:34
+msgid "Close Monitors for Dead Agents"
+msgstr "Monitore für tote Agenten schließen"
+
+#: netlogo-gui/src/main/app/FileManager.scala:83
+msgid "Close Window"
+msgstr ""
+
+#: netlogo-gui/src/main/app/TabManager.scala:83
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:99
+#: netlogo-gui/src/main/sdm/gui/AggregateTabs.scala:24
+msgid "Code"
+msgstr "Code"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:374
+msgid "Code font"
+msgstr "Schriftart für Code"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:213
+msgid "Collapse All Folds"
+msgstr "Alle Codefaltungen einklappen"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:185
+msgid "Collapse Selected Folds"
+msgstr "Ausgewählte Codefaltungen einklappen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:361
+#: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:376
+msgid "Collapse Toolbar"
+msgstr "Werkzeugleiste einklappen"
+
+#: netlogo-gui/src/main/window/InputBox.scala:652
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:146
+msgid "Color"
+msgstr "Farbe"
+
+#: netlogo-gui/src/main/app/ToolActions.scala:78
+#: netlogo-gui/src/main/window/JFXColorPicker.scala:32
+msgid "Color Picker"
+msgstr "Farbwähler"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:101
+msgid "Color Themes"
+msgstr "Farbschemata"
+
+#: netlogo-gui/src/main/prim/etc/_extractrgb.java:32
+msgid "Color must be a number or a valid RGB/A color list with 3 - 4 numbers that have values between 0 and 255."
+msgstr "Eine Farbe muss eine Zahl oder eine gültige RGB/A-Farbliste mit 3 - 4 Zahlen sein, deren Werte im Bereich zwischen 0 und 255 liegen."
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:377
+msgid "Color that changes:"
+msgstr "Farbe die sich verändert:"
+
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:55
+#: netlogo-gui/src/main/bsapp/OutputPanel.scala:17
+msgid "Command Center"
+msgstr "Kommandozentrale"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:44
+msgid "Commands"
+msgstr "Kommandos"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:144
+#: netlogo-gui/src/main/editor/ToggleComments.scala:56
+msgid "Comment / Uncomment"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:137
+msgid "Compiler error in variable specification: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:197
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:211
+msgid "Compiler error in {}: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:224
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:52
+msgid "Confirm Cancel"
+msgstr "Abbruch bestätigen"
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:173
+msgid "Confirm Exit"
+msgstr "Beenden bestätigen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:507
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:131
+msgid "Confirm Overwrite"
+msgstr "Überschreiben bestätigen"
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:183
+msgid "Confirm Quit"
+msgstr "Verlassen bestätigen"
+
+#: netlogo-gui/src/main/app/App.scala:817
+msgid "Connection Failed"
+msgstr "Verbindung fehlgeschlagen"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:53
+#: netlogo-core/src/main/api/LabVariableParser.scala:77
+msgid "Constant \"{}\" defined twice"
+msgstr ""
+
+#: netlogo-gui/src/main/app/HelpActions.scala:58
+msgid "Contact Us"
+msgstr "Kontaktiere uns"
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:24
+#: netlogo-gui/src/main/gl/view/ViewManager.scala:55
+#: netlogo-gui/src/main/window/FileController.scala:126
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:729
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:86
+msgid "Continue"
+msgstr "Weiter"
+
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:11
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:15
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:26
+msgid "Continuous"
+msgstr "Kontinuierlich"
+
+#: netlogo-gui/src/main/app/FileManager.scala:455
+#: netlogo-gui/src/main/app/ToolActions.scala:132
+#: netlogo-gui/src/main/app/ToolActions.scala:143
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:121
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:129
+msgid "Convert Widgets to New Sizes"
+msgstr "Widgets auf neue Abmessungen umstellen"
+
+#: netlogo-gui/src/main/app/FileManager.scala:289
+msgid "Convert from 5.3.1 to 6.0"
+msgstr "Von Version 5.3.1 auf 6.0 konvertieren"
+
+#: netlogo-gui/src/main/editor/Actions.scala:31
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:79
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:138
+msgid "Copy"
+msgstr "Kopieren"
+
+#: netlogo-gui/src/main/window/PlotWidget.scala:65
+msgid "Copy Image"
+msgstr "Bild kopieren"
+
+#: netlogo-gui/src/main/window/OutputWidget.scala:55
+msgid "Copy Selected Text"
+msgstr "Ausgewählten Text kopieren"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:84
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:720
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:992
+msgid "Copy Selected Widgets"
+msgstr "Ausgewählte Widgets kopieren"
+
+#: netlogo-gui/src/main/window/MonitorWidget.scala:218
+msgid "Copy Text"
+msgstr "Text kopieren"
+
+#: netlogo-gui/src/main/gl/view/Picker.scala:31
+#: netlogo-gui/src/main/window/View.java:443
+msgid "Copy View"
+msgstr "Ansicht kopieren"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:998
+msgid "Copy Widget"
+msgstr "Widget kopieren"
+
+#: netlogo-gui/src/main/window/OriginConfiguration.scala:14
+msgid "Corner"
+msgstr "Ecke"
+
+#: parser-core/src/main/parse/StructureParser.scala:135
+#: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:92
+msgid "Could not find {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/App.scala:814
+msgid ""
+"Could not obtain NetLogo model from URL '{}'.\n"
+"NetLogo will instead start without any model loaded."
+msgstr ""
+
+#: netlogo-gui/src/main/app/AboutWindow.scala:105
+msgid "Credits"
+msgstr "Danksagungen"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:73
+msgid "Curviness"
+msgstr "Krümmung"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:141
+msgid "Curviness must be a valid floating point number."
+msgstr "Die Krümmung muss eine gültige Fließkommazahl sein."
+
+#: netlogo-gui/src/main/window/OriginConfiguration.scala:16
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+#: netlogo-gui/src/main/app/tools/EditorPanel.scala:94
+msgid "Custom preview commands"
+msgstr "Benutzerdefinierte Vorschau-Befehle"
+
+#: netlogo-gui/src/main/editor/Actions.scala:35
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:92
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: netlogo-gui/src/main/app/tools/ThemesPanel.scala:24
+msgid "Dark"
+msgstr "Dunkel"
+
+#: netlogo-gui/src/main/app/App.scala:687
+msgid "Data Consent"
+msgstr "Dateneinwilligung"
+
+#: netlogo-gui/src/main/window/DummyMonitorEditPanel.scala:22
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:36
+msgid "Decimal places"
+msgstr "Dezimalstellen"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:377
+msgid "Default"
+msgstr "Standardschriftart"
+
+#: netlogo-gui/src/main/app/tools/EditorPanel.scala:93
+msgid "Default preview commands"
+msgstr "Standard Vorschau-Befehle"
+
+#: parser-core/src/main/parse/StructureChecker.scala:303
+msgid "Defining a breed [{} {}] redefines {}, a {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:283
+msgid "Definition order"
+msgstr "Reihenfolge der Definitionen"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:1016
+#: netlogo-gui/src/main/editor/Actions.scala:39
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:118
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:271
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:54
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:55
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:57
+#: netlogo-gui/src/main/shape/editor/DrawableList.scala:108
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:95
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:48
+msgid "Delete"
+msgstr "Löschen"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:1008
+msgid "Delete Selected"
+msgstr "Ausgewählte löschen"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:865
+msgid "Deselect"
+msgstr "Auswahl aufheben"
+
+#: netlogo-gui/src/main/sdm/gui/AggregateTabs.scala:23
+msgid "Diagram"
+msgstr "Diagramm"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:68
+msgid "Direction Indicator"
+msgstr "Richtungsanzeiger"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:210
+msgid "Directory to store logs"
+msgstr "Verzeichnis zum Speichern der Protokolldateien"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:35
+msgid "Disable until ticks start"
+msgstr "Deaktivieren, bis Zeittakte einsetzen"
+
+#: netlogo-gui/src/main/app/common/Dialogs.scala:15
+msgid "Discard"
+msgstr "Verwerfen"
+
+#: netlogo-gui/src/main/app/OfferSaveExternalsDialog.scala:87
+msgid "Discard All"
+msgstr "Alle verwerfen"
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:157
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:145
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:154
+#: netlogo-gui/src/main/window/RuntimeErrorPanel.scala:59
+#: netlogo-gui/src/main/window/RuntimeErrorPanel.scala:60
+msgid "Dismiss"
+msgstr "Ablehnen"
+
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:27
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:54
+msgid "Display name"
+msgstr "Anzeigename"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:110
+msgid "Display parallel run output in Command Center"
+msgstr "Parallelausgabe in der Kommandozentrale anzeigen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:364
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:941
+msgid "Distribute Horizontally"
+msgstr "Horizontal verteilen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:367
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:947
+msgid "Distribute Vertically"
+msgstr "Vertikal verteilen"
+
+#: netlogo-gui/src/main/prim/etc/_div.java:26
+#: netlogo-gui/src/main/prim/etc/_mod.java:25
+#: netlogo-gui/src/main/prim/etc/_remainder.java:26
+msgid "Division by zero."
+msgstr "Division durch Null."
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:173
+msgid "Do you really want to exit this activity?"
+msgstr "Wollen Sie diese Tätigkeit wirklich beenden?"
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:183
+msgid "Do you really want to quit HubNet?"
+msgstr "Möchten Sie HubNet wirklich verlassen?"
+
+#: netlogo-gui/src/main/app/common/Dialogs.scala:14
+msgid "Do you want to save the changes you made to {}?"
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:131
+msgid "Don't kick"
+msgstr ""
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:202
+msgid "Don't show again"
+msgstr ""
+
+#: netlogo-gui/src/main/app/HelpActions.scala:59
+msgid "Donate"
+msgstr "Spenden"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:259
+msgid "Draw circle"
+msgstr "Kreis zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:257
+msgid "Draw filled circle"
+msgstr "Ausgefüllten Kreis zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:261
+msgid "Draw filled polygon"
+msgstr "Ausgefülltes Polygon zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:253
+msgid "Draw filled rectangle"
+msgstr "Ausgefülltes Rechteck zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:186
+msgid "Draw in {}"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:252
+msgid "Draw line"
+msgstr "Linie zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:263
+msgid "Draw polygon"
+msgstr "Polygon zeichnen"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:255
+msgid "Draw rectangle"
+msgstr "Rechteck zeichnen"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:55
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:117
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:47
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: parser-core/src/main/parse/StructureChecker.scala:35
+msgid "EXPORT can only be used in a module"
+msgstr "EXPORT kann nur in einem Modul verwendet werden"
+
+#: parser-core/src/main/parse/StructureConverter.scala:45
+msgid "EXPORT may only be used once per file"
+msgstr "EXPORT darf pro Datei nur einmal verwendet werden"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:69
+msgid "East"
+msgstr "Osten"
+
+#: netlogo-gui/src/main/window/OriginConfiguration.scala:15
+msgid "Edge"
+msgstr "Rand"
+
+#: netlogo-gui/src/main/app/EditMenu.scala:21
+#: netlogo-gui/src/main/app/infotab/InfoTab.scala:52
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:853
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:52
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:109
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:31
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:33
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:52
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:68
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:46
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:41
+msgid "Edit Shape"
+msgstr "Form bearbeiten"
+
+#: netlogo-gui/src/main/window/ViewUpdatePanel.scala:79
+msgid "Edit model settings"
+msgstr "Einstellungen des Modells bearbeiten"
+
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:299
+msgid "Editing: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:74
+msgid "Enable Markdown"
+msgstr "Markdown aktivieren"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:207
+msgid "Enable logging"
+msgstr "Protokollierung aktivieren"
+
+#: netlogo-core/src/main/lab/Worker.scala:257
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:218
+msgid "Enable plot updating to use export-plot, export-all-plots, export-world, or export-interface."
+msgstr "Aktivieren Sie die Plot-Aktualisierung, um export-plot, export-all-plots, export-world oder export-interface zu verwenden."
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:199
+msgid "Enable remote commands"
+msgstr "Externe Befehle aktivieren"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:150
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:150
+msgid "Enter New Resource Name"
+msgstr "Neuen Ressourcennamen eingeben"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:88
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:88
+msgid "Enter Resource Name"
+msgstr "Namen der Ressource eingeben"
+
+#: netlogo-gui/src/main/app/App.scala:1433
+msgid "Enter your name:"
+msgstr "Geben Sie ihren Namen ein:"
+
+#: netlogo-gui/src/main/app/App.scala:1225
+#: netlogo-gui/src/main/app/RecentFilesMenu.scala:69
+#: netlogo-gui/src/main/app/RecentFilesMenu.scala:72
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:119
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:157
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:174
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:82
+#: netlogo-gui/src/main/app/common/Actions.scala:108
+#: netlogo-gui/src/main/app/tools/AgentMonitorEditor.scala:206
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:180
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:399
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:674
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:190
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:202
+#: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:146
+#: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:150
+#: netlogo-gui/src/main/lab/gui/Supervisor.scala:138
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:41
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:43
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:41
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:43
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:45
+#: netlogo-gui/src/main/swing/BrowserLauncher.scala:79
+#: netlogo-gui/src/main/window/ExportControls.scala:12
+#: netlogo-gui/src/main/window/FileController.scala:116
+#: netlogo-gui/src/main/window/FileController.scala:165
+#: netlogo-gui/src/main/window/FileController.scala:27
+msgid "Error"
+msgstr "Fehler"
+
+#: netlogo-gui/src/main/window/FileController.scala:222
+msgid "Error Converting {}"
+msgstr ""
+
+#: netlogo-gui/src/main/bsapp/BehaviorSpaceApp.scala:322
+msgid "Error During Experiment"
+msgstr "Fehler während des Experiments"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:119
+msgid "Error behavior"
+msgstr "Fehlerbehandlung"
+
+#: netlogo-gui/src/main/app/App.scala:254
+#: netlogo-gui/src/main/app/App.scala:268
+#: netlogo-gui/src/main/app/App.scala:275
+#: netlogo-gui/src/main/app/App.scala:315
+msgid "Error parsing command line arguments: you can only specify one model to open at startup."
+msgstr "Fehler beim Auswerten der Befehlszeilenargumente: Sie können nur ein Modell angeben, das beim Start geöffnet werden soll."
+
+#: netlogo-gui/src/main/app/FileManager.scala:510
+msgid "Error while saving file: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/App.scala:582
+msgid ""
+"Error writing to the specified log directory."
+"Logs will not be written for this NetLogo session."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:262
+msgid "Events to log"
+msgstr "Zu protokollierende Ereignisse"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:66
+msgid "Execute combinations in sequential order"
+msgstr "Kombinationen nacheinander ausführen"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:228
+msgid "Expand All Folds"
+msgstr "Alle Codefaltungen ausklappen"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:199
+msgid "Expand Selected Folds"
+msgstr "Ausgewählte Codefaltungen ausklappen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:374
+msgid "Expand Toolbar"
+msgstr "Werkzeugleiste ausklappen"
+
+#: netlogo-gui/src/main/prim/etc/_distance.java:24
+#: netlogo-gui/src/main/prim/etc/_distancenowrap.java:24
+#: netlogo-gui/src/main/prim/etc/_face.java:32
+#: netlogo-gui/src/main/prim/etc/_incone.java:35
+#: netlogo-gui/src/main/prim/etc/_inconenowrap.java:33
+#: netlogo-gui/src/main/prim/etc/_inradius.java:29
+#: netlogo-gui/src/main/prim/etc/_inradiusnowrap.java:31
+#: netlogo-gui/src/main/prim/etc/_towards.java:21
+#: netlogo-gui/src/main/prim/etc/_towardsnowrap.java:20
+msgid "Expected a turtle or a patch but got a link."
+msgstr "Schildkröte oder Zelle erwartet, aber eine Verbindung bekommen"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:130
+#: netlogo-core/src/main/api/LabVariableParser.scala:70
+msgid "Expected a value for variable \"{}"
+msgstr ""
+
+#: parser-core/src/main/parse/ScopedIdentifierConsolidator.scala:15
+msgid "Expected identifier between colons"
+msgstr "Zwischen Doppelpunkten wurde ein Bezeichner erwartet."
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:23
+#: netlogo-core/src/main/api/LabVariableParser.scala:91
+msgid "Expected list"
+msgstr "Erwartete Liste"
+
+#: netlogo-gui/src/main/window/InputBox.scala:301
+msgid "Expected reporter."
+msgstr "Reporter erwartet"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:99
+msgid "Experiment memory limit (MB)"
+msgstr "Speicherlimit für Experimente (MB)"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:21
+msgid "Experiment name"
+msgstr "Name des Experiments"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:126
+msgid "Experiment name cannot be empty"
+msgstr "Name des Experiments darf nicht leer sein"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:128
+msgid "Experiment name cannot contain \"/\" or \"\\\""
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:89
+msgid "Experiments:"
+msgstr "Experimente:"
+
+#: netlogo-gui/src/main/app/FileMenu.scala:24
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:132
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:141
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:57
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:909
+msgid "Export"
+msgstr "Exportieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:94
+msgid "Export All Plots"
+msgstr "Alle Zeichnungen exportieren"
+
+#: netlogo-gui/src/main/app/common/CodeToHtml.scala:36
+msgid "Export Code"
+msgstr "Code exportieren"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:337
+msgid "Export Experiment"
+msgstr "Experiment exportieren"
+
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:932
+msgid "Export Failed"
+msgstr "Export fehlgeschlagen"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:116
+msgid "Export Interface"
+msgstr "Oberfläche exportieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:61
+msgid "Export Output"
+msgstr "Ausgabe exportieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:72
+#: netlogo-gui/src/main/window/PlotExportControls.scala:21
+#: netlogo-gui/src/main/window/PlotExportControls.scala:40
+msgid "Export Plot"
+msgstr "Zeichnung exportieren"
+
+#: netlogo-gui/src/main/window/PlotExportControls.scala:31
+#: netlogo-gui/src/main/window/PlotExportControls.scala:36
+msgid "Export Plot Failed"
+msgstr "Export der Zeichnung fehlgeschlagen"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:46
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1018
+msgid "Export View"
+msgstr "Ansicht exportieren"
+
+#: netlogo-gui/src/main/gl/view/Picker.scala:38
+#: netlogo-gui/src/main/window/View.java:449
+msgid "Export View..."
+msgstr "Ansicht exportieren..."
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:37
+msgid "Export World"
+msgstr "Welt exportieren"
+
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:933
+msgid "Export failed. Error:\n{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:245
+msgid "Export model from Models Library or open copy?"
+msgstr "Modell von Modellbibliothek oder von geöffneter Kopie exportieren?"
+
+#: netlogo-gui/src/main/app/FileManager.scala:243
+msgid "Export model from last save or from open copy?"
+msgstr "Modell von letzter Sicherung oder von geöffneter Kopie exportieren?"
+
+#: netlogo-gui/src/main/window/PlotExportControls.scala:31
+msgid "Export of all plots to {} failed: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/PlotExportControls.scala:35
+msgid "Export of {} plot to {} failed: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:1029
+msgid "Export..."
+msgstr "Exportieren..."
+
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:144
+msgid "Exporting"
+msgstr "Exportiere"
+
+#: netlogo-gui/src/main/app/common/Actions.scala:54
+#: netlogo-gui/src/main/app/common/Actions.scala:90
+#: netlogo-gui/src/main/app/interfacetab/CommandCenter.scala:147
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1037
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:1098
+msgid "Exporting..."
+msgstr "Exportieren..."
+
+#: netlogo-gui/src/main/sdm/gui/ConverterEditPanel.scala:38
+#: netlogo-gui/src/main/sdm/gui/RateEditPanel.scala:38
+msgid "Expression"
+msgstr "Ausdruck"
+
+#: netlogo-core/src/main/workspace/ModelsLibrary.scala:115
+msgid "Extension Samples"
+msgstr "Erweiterungsbeispiele"
+
+#: netlogo-gui/src/main/app/ExtensionAssistant.scala:49
+msgid "Extension not found"
+msgstr "Erweiterung nicht gefunden"
+
+#: netlogo-gui/src/main/app/ToolActions.scala:67
+#: netlogo-gui/src/main/app/tools/LibrariesDialog.scala:23
+msgid "Extensions"
+msgstr "Erweiterungen"
+
+#: netlogo-gui/src/main/app/TabManager.scala:235
+msgid "External Change Detected"
+msgstr "Externe Änderung erkannt"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:26
+msgid "External Resource Manager"
+msgstr "Externer Ressourcenmanager"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:177
+msgid ""
+"Failed to add selected extensions to the Code tab. Please ensure that\n"
+"your code is formatted correctly before using this tool."
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileMenu.scala:19
+msgid "File"
+msgstr "Datei"
+
+#: netlogo-gui/src/main/bsapp/BehaviorSpaceApp.scala:146
+msgid "File input or output (I/O) error: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:82
+msgid "Filename must end with \".nls\" or \".nlm\"."
+msgstr "Dateiname muss mit \".nls\" oder \".nlm\" enden."
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:19
+#: netlogo-gui/src/main/app/common/FindDialog.scala:193
+#: netlogo-gui/src/main/app/common/FindDialog.scala:66
+msgid "Find"
+msgstr "Finden"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:50
+#: netlogo-gui/src/main/app/common/FindDialog.scala:98
+msgid "Find Next"
+msgstr "Nächste finden"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:254
+msgid "Find:"
+msgstr "Finden:"
+
+#: netlogo-gui/src/main/prim/etc/_maxnof.java:29
+#: netlogo-gui/src/main/prim/etc/_minnof.java:28
+#: netlogo-gui/src/main/prim/etc/_nof.java:23
+#: netlogo-gui/src/main/prim/etc/_uptonof.scala:11
+msgid "First input to {} can't be negative."
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:322
+msgid "Flip Horizontal"
+msgstr "Horizontal spiegeln"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:340
+msgid "Flip Vertical"
+msgstr "Vertikal spiegeln"
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:100
+msgid "Flow"
+msgstr "Fluss"
+
+#: netlogo-gui/src/main/app/EditMenu.scala:37
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:344
+msgid "Folding"
+msgstr "Codefaltung"
+
+#: netlogo-core/src/main/api/Perspective.scala:32
+msgid "Following {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:56
+#: netlogo-gui/src/main/window/OutputEditPanel.scala:12
+msgid "Font Size"
+msgstr "Schriftgröße"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:25
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:99
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:131
+msgid "Font size"
+msgstr "Schriftgröße"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:26
+msgid "Forever"
+msgstr "Für immer"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:109
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:141
+msgid "Frame rate"
+msgstr "Framerate"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:113
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:145
+msgid "Frames per second at normal speed"
+msgstr "Frames per Sekunde bei normaler Geschwindigkeit"
+
+#: netlogo-gui/src/main/window/DisplaySwitch.scala:11
+msgid "Freeze or unfreeze view"
+msgstr "Ansicht einfrieren oder laufend aktualisieren"
+
+#: netlogo-gui/src/main/app/FileManager.scala:245
+msgid "From Models Library"
+msgstr "Von der Modellbibliothek"
+
+#: netlogo-gui/src/main/app/FileManager.scala:243
+msgid "From last save"
+msgstr "Von der letzten Sicherung"
+
+#: netlogo-gui/src/main/app/FileManager.scala:249
+msgid "From open copy"
+msgstr "Von geöffneter Kopie"
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:23
+msgid "Full Screen"
+msgstr "Vollbild"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:98
+msgid "General"
+msgstr "Allgemein"
+
+#: netlogo-gui/src/main/window/InputEditPanel.scala:16
+#: netlogo-gui/src/main/window/SwitchEditPanel.scala:16
+msgid "Global Variable"
+msgstr "Global Variable"
+
+#: netlogo-gui/src/main/window/ChooserEditPanel.scala:17
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:18
+msgid "Global variable"
+msgstr "Globale Variable"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:101
+msgid "Globals"
+msgstr "Globale Variablen"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:19
+msgid "Globals Monitor"
+msgstr "Monitor Globale Variablen"
+
+#: parser-core/src/main/parse/StructureChecker.scala:69
+msgid "Globals cannot be declared in a module"
+msgstr "Globals können in einem Modul nicht deklariert werden"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:152
+msgid "Go commands:"
+msgstr "Befehle beim Programmablauf:"
+
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:269
+msgid "Go to the Community Models web page"
+msgstr "Durchsuchen Sie die Modelle der NetLogo-Benutzergemeinschaft"
+
+#: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
+#: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
+#: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:62
+msgid "Halt"
+msgstr "Anhalten"
+
+#: netlogo-gui/src/main/window/DummyViewEditPanel.scala:21
+msgid "Height (pixels)"
+msgstr "Höhe (Pixel)"
+
+#: netlogo-gui/src/main/app/HelpMenu.scala:16
+#: netlogo-gui/src/main/app/infotab/InfoTab.scala:66
+#: netlogo-gui/src/main/window/EditDialog.scala:52
+msgid "Help"
+msgstr "Hilfe"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:381
+#: netlogo-gui/src/main/swing/SplitPane.scala:231
+msgid "Hide Command Center"
+msgstr "Kommandozentrale verbergen"
+
+#: netlogo-gui/src/main/app/common/HistoryPrompt.scala:30
+msgid "History"
+msgstr "Verlauf"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:189
+msgid "Homepage"
+msgstr "Startseite"
+
+#: netlogo-gui/src/main/app/FileManager.scala:159
+msgid "HubNet Client"
+msgstr ""
+
+#: netlogo-gui/src/main/app/ToolActions.scala:117
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:89
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:93
+msgid "HubNet Client Editor"
+msgstr "HubNet Client Editor"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:33
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:94
+msgid "HubNet Control Center"
+msgstr "HubNet Kontrollzentrum"
+
+#: parser-core/src/main/parse/StructureCombinators.scala:135
+msgid "Identifier list contains duplicates"
+msgstr "Die Bezeichnerliste enthält doppelte Einträge."
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:265
+msgid "Ignore case"
+msgstr "Groß/Kleinschreibung ignorieren"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsDialog.scala:100
+msgid "Ignore errors"
+msgstr "Fehler ignorieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:178
+msgid "Import Drawing"
+msgstr "Zeichnung importieren"
+
+#: netlogo-gui/src/main/app/FileManager.scala:158
+msgid "Import HubNet Client"
+msgstr "HubNet Client importieren"
+
+#: netlogo-gui/src/main/app/FileManager.scala:155
+msgid "Import HubNet Client Interface"
+msgstr "HubNet Client Interface importieren"
+
+#: netlogo-gui/src/main/app/FileManager.scala:131
+msgid "Import HubNet Client Interface{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:143
+msgid "Import Patch Colors"
+msgstr "Farben der Zellen importieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:161
+msgid "Import Patch Colors RGB"
+msgstr "Farben der Zellen importieren (RGB)"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:85
+msgid "Import Shape As"
+msgstr "Form importieren als"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:85
+msgid "Import Shapes"
+msgstr "Formen importieren"
+
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:135
+msgid "Import Shapes from Model"
+msgstr "Formen von Modell importieren"
+
+#: netlogo-gui/src/main/app/common/FileActions.scala:131
+msgid "Import World"
+msgstr "Welt importieren"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:56
+msgid "Import [BehaviorSpace]"
+msgstr "Importieren"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:18
+msgid "Import [DialogButton]"
+msgstr "Importieren"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:82
+msgid "Import [DialogOption]"
+msgstr "Importieren"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:114
+msgid "Import [DialogWarning]"
+msgstr "Importieren"
+
+#: netlogo-gui/src/main/app/FileMenu.scala:25
+msgid "Import [FileMenu]"
+msgstr "Import"
+
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:144
+msgid "Import [Shape]"
+msgstr "Importieren"
+
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:15
+#: netlogo-gui/src/main/shape/editor/TurtleShapeManagerDialog.scala:20
+msgid "Import from Library..."
+msgstr "Von Bibliothek importieren..."
+
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:44
+msgid "Import from Model..."
+msgstr "Von Modell importieren..."
+
+#: parser-core/src/main/parse/StructureChecker.scala:85
+msgid "Import paths may not contain slash or the system path separator"
+msgstr "Importpfade dürfen keinen Schrägstrich oder das Systemtrennzeichen für Pfade enthalten."
+
+#: netlogo-gui/src/main/app/FileManager.scala:162
+#: netlogo-gui/src/main/app/common/Actions.scala:136
+msgid "Importing..."
+msgstr "Importieren..."
+
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:22
+msgid "Included Files"
+msgstr "Eingeschlossene Dateien"
+
+#: netlogo-core/src/main/agent/SliderConstraint.scala:17
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:31
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:40
+msgid "Increment"
+msgstr "Inkrement"
+
+#: netlogo-gui/src/main/window/SliderWidget.scala:140
+msgid "Increment cannot be greater than the difference of Maximum and Minimum"
+msgstr "Das Inkrement kann nicht größer sein als die Differenz zwischen Maximum und Minimum"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:110
+msgid ""
+"Increment list \"[ {} [ {} {} {} ] ]\" is"
+"unbounded, reverse sign of step value"
+msgstr ""
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:42
+msgid ""
+"Increment list \"[\"variableName\" [ {} {} {} ] ]\" is"
+"unbounded, reverse sign of step value"
+msgstr ""
+
+#: netlogo-gui/src/main/app/TabManager.scala:82
+msgid "Info"
+msgstr "Info"
+
+#: netlogo-gui/src/main/sdm/gui/StockEditPanel.scala:29
+msgid "Initial Value"
+msgstr "Startwert"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:290
+msgid "Initializing experiment..."
+msgstr "Experiment wird initialisiert..."
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:708
+#: netlogo-gui/src/main/window/InputBox.scala:80
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:22
+msgid "Input"
+msgstr "Eingabe"
+
+#: parser-core/src/main/parse/StructureChecker.scala:113
+msgid "Input name conflicts with a constant."
+msgstr "Der Name des Arguments steht im Konflikt mit einer Konstanten."
+
+#: netlogo-gui/src/main/sdm/gui/ConverterEditPanel.scala:29
+#: netlogo-gui/src/main/sdm/gui/RateEditPanel.scala:29
+msgid "Inputs"
+msgstr "Eingaben"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:159
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:368
+msgid "Install"
+msgstr "Installieren"
+
+#: netlogo-gui/src/main/app/ExtensionAssistant.scala:39
+msgid "Install Extension?"
+msgstr "Erweiterung installieren?"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:208
+msgid "Installed Version: "
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:164
+msgid "Installing"
+msgstr ""
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:20
+msgid "Interact"
+msgstr "Wechselwirken"
+
+#: netlogo-gui/src/main/app/TabManager.scala:81
+msgid "Interface"
+msgstr "Oberfläche"
+
+#: netlogo-gui/src/main/app/FileManager.scala:159
+msgid "Interface Tab"
+msgstr "Interface Tab"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:184
+msgid "Internal Error"
+msgstr "Interner Fehler"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:53
+msgid "Interval"
+msgstr "Intervall"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:50
+msgid "Introduction to Agent-Based Modeling"
+msgstr "Einführung in die agentenbasierte Modellierung"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:315
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:109
+msgid "Invalid"
+msgstr "Ungültig"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:91
+msgid "Invalid Entry"
+msgstr "Ungültiger Eintrag"
+
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:138
+msgid "Invalid File Name"
+msgstr "Ungültiger Dateiname"
+
+#: netlogo-core/src/main/fileformat/NLogoFormat.scala:188
+msgid ""
+"Invalid NetLogo file. Expected \"{}\" formatted model to"
+"have version compatible with {}, but this model had version"
+"{}"
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:498
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:123
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:141
+msgid "Invalid Parameters"
+msgstr "Ungültige Parameter"
+
+#: netlogo-gui/src/main/window/EditPanel.scala:48
+#: netlogo-gui/src/main/window/EditPanel.scala:56
+msgid "Invalid Settings"
+msgstr "Ungültige Einstellungen"
+
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:674
+msgid "Invalid URL!"
+msgstr "Ungültige URL!"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:140
+#: netlogo-core/src/main/api/LabVariableParser.scala:145
+msgid "Invalid format"
+msgstr "Ungültiges Format"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:315
+msgid "Invalid format in {}"
+msgstr ""
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:64
+msgid ""
+"Invalid increment notation for \"{}\", the increment list must have"
+"exactly 3 number values."
+msgstr ""
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:124
+msgid ""
+"Invalid increment notation for \"{}\", the increment list must"
+"have exactly 3 number values."
+msgstr ""
+
+#: netlogo-gui/src/main/window/InputBox.scala:302
+msgid "Invalid input for a {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_atpoints.java:132
+#: netlogo-gui/src/main/prim/etc/_atpoints.java:139
+#: netlogo-gui/src/main/prim/etc/_atpoints.java:145
+#: netlogo-gui/src/main/prim/etc/_atpoints.java:38
+msgid "Invalid list of points: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:106
+msgid ""
+"Invalid spec for varying variables. Error:\n"
+"{}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:91
+msgid "Invalid value for the pen interval"
+msgstr "Ungültiger Wert für das Stiftintervall"
+
+#: netlogo-gui/src/main/window/PropertyEditor.scala:15
+msgid "Invalid value for {}"
+msgstr ""
+
+#: netlogo-gui/src/main/workspace/AbstractWorkspace.java:249
+#: netlogo-gui/src/main/workspace/AbstractWorkspace.java:268
+msgid "Invalid value specified for global variable \"{}\""
+msgstr ""
+
+#: netlogo-gui/src/main/editor/JumpToDeclarationAction.scala:12
+msgid "Jump To Declaration"
+msgstr "Zur Deklaration springen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceTab.scala:399
+msgid "Jump to Command Center"
+msgstr "Zur Kommandozentrale springen"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:176
+msgid "Kick"
+msgstr "Kick"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:131
+msgid "Kick clients"
+msgstr "Clients aus dem System werfen"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:131
+msgid "Kick clients?"
+msgstr "Clients aus dem System werfen?"
+
+#: netlogo-gui/src/main/app/ZoomMenu.scala:17
+msgid "Larger"
+msgstr "Größer"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:60
+msgid "Latest NetLogo News"
+msgstr "Neueste NetLogo Nachrichten"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:212
+msgid "Latest Version: "
+msgstr ""
+
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
+msgid "Learn More"
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:38
+msgid "Left"
+msgstr "Links"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:76
+msgid "Left Line"
+msgstr "Linke Linie"
+
+#: netlogo-gui/src/main/app/tools/ThemesPanel.scala:23
+msgid "Light"
+msgstr "Hell"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:22
+msgid "Line"
+msgstr "Linie"
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:102
+msgid "Link"
+msgstr "Verbindung"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:28
+msgid "Link Monitor"
+msgstr "Monitor Verbindungen"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:19
+msgid "Link Shape"
+msgstr "Form Verbindung"
+
+#: netlogo-gui/src/main/app/App.scala:866
+msgid "Link Shapes Editor"
+msgstr "Editor Aussehen Verbindungen"
+
+#: netlogo-gui/src/main/prim/etc/_linkset.java:59
+msgid "List inputs to {} must only contain link, link agentset, or list elements.  The list {} contained a different type agentset: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_linkset.java:70
+msgid "List inputs to {} must only contain link, link agentset, or list elements.  The list {} contained {} which is NOT a link or link agentset."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_patchset.java:65
+msgid "List inputs to {} must only contain patch, patch agentset, or list elements.  The list {} contained a different type agentset: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_patchset.java:77
+msgid "List inputs to {} must only contain patch, patch agentset, or list elements.  The list {} contained {} which is NOT a patch or patch agentset."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_turtleset.java:63
+msgid "List inputs to {} must only contain turtle, turtle agentset, or list elements.  The list {} contained a different type agentset: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_turtleset.java:74
+msgid "List inputs to {} must only contain turtle, turtle agentset, or list elements.  The list {} contained {} which is NOT a turtle or turtle agentset."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_first.java:28
+#: netlogo-gui/src/main/prim/etc/_first.java:46
+#: netlogo-gui/src/main/prim/etc/_last.java:24
+#: netlogo-gui/src/main/prim/gui/_useroneof.scala:21
+msgid "List is empty."
+msgstr "Die Liste ist leer."
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:52
+msgid "Lists output"
+msgstr "Ausgabe in Liste"
+
+#: netlogo-core/src/main/lab/Lab.scala:167
+msgid "Lists output selected with no spreadsheet or table output."
+msgstr "Listenausgabe ohne Tabellenkalkulation oder Tabellenausgabe ausgewählt."
+
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:60
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:82
+msgid "Load Manual Preview Image"
+msgstr "Manuelles Vorschaubild laden"
+
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:65
+msgid "Loading Manual Preview Image"
+msgstr "Manuelles Vorschaubild wird geladen"
+
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:51
+msgid "Loading Models Library..."
+msgstr "Modellbibliothek wird geladen..."
+
+#: netlogo-gui/src/main/app/FileManager.scala:469
+#: netlogo-gui/src/main/app/FileManager.scala:530
+msgid "Loading..."
+msgstr "Laden..."
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:184
+msgid "Local"
+msgstr "Lokal"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:21
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:21
+msgid "Location of origin:"
+msgstr "Ort des Ursprungs:"
+
+#: netlogo-gui/src/main/window/CommentableError.scala:16
+msgid "Log a comment"
+msgstr "Hinterlassen Sie einen Kommentar"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:100
+msgid "Logging"
+msgstr "Protokollierung"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:190
+msgid "Logging was enabled, but no log directory was specified."
+msgstr "Protokollierung wurde aktiviert, aber es wurde kein Verzeichnis für die Protokolldateien angegeben."
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:167
+msgid "Login Failed"
+msgstr "Anmeldung fehlgeschlagen"
+
+#: netlogo-gui/src/main/editor/QuickHelpAction.scala:41
+msgid "Look Up Selected Text In Dictionary"
+msgstr "Ausgewählten Text im Wörterbuch nachschlagen"
+
+#: netlogo-gui/src/main/app/App.scala:929
+msgid "Magic Model Matcher"
+msgstr "Magischer Modellvergleich"
+
+#: netlogo-gui/src/main/app/FileManager.scala:311
+msgid "Manage Bundled Resources"
+msgstr "Gebündelte Ressourcen verwalten"
+
+#: netlogo-gui/src/main/app/tools/EditorPanel.scala:92
+msgid "Manually make preview"
+msgstr "Vorschau manuell erstellen"
+
+#: netlogo-core/src/main/agent/SliderConstraint.scala:16
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:40
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:50
+msgid "Maximum"
+msgstr "Maximum"
+
+#: netlogo-gui/src/main/window/SliderWidget.scala:138
+msgid "Maximum must be strictly greater than Minimum"
+msgstr "Das Maximum muss unbedingt größer sein als das Minimum"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:81
+msgid "Measure runs using these reporters as metrics:"
+msgstr "Messen Sie die Läufe mit diesen Reportern als Messgrößen:"
+
+#: netlogo-gui/src/main/app/tools/LibraryManagerErrorDialog.scala:14
+msgid "Metadata Loading Error"
+msgstr "Fehler beim Laden von Metadaten"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:79
+msgid "Middle Line"
+msgstr "Mittellinie"
+
+#: netlogo-core/src/main/agent/SliderConstraint.scala:15
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:22
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:28
+msgid "Minimum"
+msgstr "Minimum"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:216
+msgid "Minimum NetLogo Version: "
+msgstr ""
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:314
+msgid "Mirror 2D view on clients"
+msgstr "2D-Ansicht auf den Clients spiegeln"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:319
+msgid "Mirror plots on clients (experimental)"
+msgstr "Zechnungen auf den Clients spiegeln (experimentell)"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:46
+msgid "Mode"
+msgstr "Modus"
+
+#: netlogo-gui/src/main/window/FileController.scala:32
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:157
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:201
+msgid "Model"
+msgstr "Modell"
+
+#: netlogo-gui/src/main/window/WorldViewSettings.scala:46
+msgid "Model Settings"
+msgstr "Modelleinstellungen"
+
+#: netlogo-gui/src/main/window/SpeedSliderPanel.scala:62
+msgid "Model Speed"
+msgstr "Geschwindigkeit des Modells"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:232
+msgid "Model Too Large"
+msgstr "Modell zu groß"
+
+#: netlogo-core/src/main/api/ModelLoader.scala:147
+msgid ""
+"Model file was not found at \"{}\". Double check the path given; the model may have been"
+"moved or deleted."
+msgstr ""
+
+#: netlogo-gui/src/main/app/App.scala:261
+#: netlogo-gui/src/main/app/App.scala:321
+msgid ""
+"Model file was not found at \"{}\". Double check the path given; the model may"
+"have been moved or deleted."
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:17
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:17
+msgid "Model title"
+msgstr "Modelltitel"
+
+#: netlogo-gui/src/main/app/FileManager.scala:113
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:166
+msgid "Models Library"
+msgstr "Modellbibliothek"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:709
+#: netlogo-gui/src/main/window/DummyMonitorWidget.scala:60
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:23
+#: netlogo-gui/src/main/window/MonitorWidget.scala:130
+msgid "Monitor"
+msgstr "Monitor"
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:19
+msgid "Move"
+msgstr "Bewegen"
+
+#: netlogo-gui/src/main/window/MonitorWidget.scala:308
+msgid "N/A"
+msgstr "k. A."
+
+#: netlogo-gui/src/main/sdm/gui/ConverterEditPanel.scala:19
+#: netlogo-gui/src/main/sdm/gui/RateEditPanel.scala:19
+#: netlogo-gui/src/main/sdm/gui/StockEditPanel.scala:19
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:365
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:65
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:13
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:21
+msgid "Name"
+msgstr "Name"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:498
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:123
+msgid "Name cannot be empty."
+msgstr "Name darf nicht leer sein."
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:329
+msgid "Name:"
+msgstr "Name:"
+
+#: netlogo-gui/src/main/app/FileManager.scala:510
+#: netlogo-gui/src/main/app/OfferSaveExternalsDialog.scala:87
+#: netlogo-gui/src/main/app/common/Dialogs.scala:14
+#: netlogo-gui/src/main/swing/FileDialog.scala:49
+#: netlogo-gui/src/main/swing/QuickHelp.scala:79
+msgid "NetLogo"
+msgstr "NetLogo"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:45
+msgid "NetLogo Dictionary"
+msgstr "NetLogo Wörterbuch"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:52
+msgid "NetLogo Forum"
+msgstr "NetLogo Forum"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:20
+msgid "NetLogo Preferences"
+msgstr "Einstellungen NetLogo"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:43
+msgid "NetLogo User Manual"
+msgstr "NetLogo Benutzerhandbuch"
+
+#: netlogo-gui/src/main/app/HelpActions.scala:53
+msgid "NetLogo Users Group"
+msgstr "NetLogo Users Group"
+
+#: netlogo-gui/src/main/window/FileController.scala:27
+msgid "NetLogo can't open the model {}:\n\n{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:202
+msgid "NetLogo does not have permission to write to the specified log directory."
+msgstr "NetLogo verfügt über keine Schreibberechtigung für das angegebene Verzeichnis für die Protokolldateien."
+
+#: netlogo-gui/src/main/window/FileController.scala:172
+msgid "NetLogo doesn't know how to save in \".{}\" format, please choose a different format."
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:200
+msgid ""
+"NetLogo encountered the following errors while trying to automatically convert the {} to the current\n"
+"version. Would you like to continue opening it?\n"
+"{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:57
+msgid "NetLogo found an autosave for a file included in this model. Would you like to recover it?"
+msgstr "NetLogo hat eine automatische Sicherung für eine in dieses Modell eingebundene Datei gefunden. Möchten Sie diese wiederherstellen?"
+
+#: netlogo-gui/src/main/app/FileManager.scala:403
+msgid "NetLogo found an autosave for this model. Would you like to recover it?"
+msgstr "NetLogo hat eine automatische Sicherung für dieses Modell gefunden. Möchten Sie diese wiederherstellen?"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:187
+msgid ""
+"NetLogo is unable to supply you with more details about this error."
+"Please report the problem at https://github.com/NetLogo/NetLogo/issues or to"
+"bugs@ccl.northwestern.edu and paste the contents of this window into your report.\n\nPlease also"
+"include the steps necessary to reproduce the problem. If you need to attach a NetLogo model"
+"(i.e. .nlogox file), to ensure it gets through please put it and any accessory files in a zip file."
+"If you cannot reproduce the error then please try to describe what you were doing when it"
+"happened.\n\nWe recommend that you use the latest version of NetLogo, which is available at"
+"https://www.netlogo.org/download"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/Supervisor.scala:135
+msgid ""
+"NetLogo was unable to initialize the experiment. This was most likely caused by"
+"specifying a memory limit that is too small or too large."
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:141
+msgid ""
+"NetLogo was unable to read shapes from this file."
+"Please ensure it is a valid NetLogo model file."
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:53
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:43
+msgid "New"
+msgstr "Neu"
+
+#: netlogo-gui/src/main/app/TabManager.scala:507
+msgid "New File {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:33
+msgid "New Model"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:71
+msgid "New Source File"
+msgstr "Neue Quelldatei"
+
+#: netlogo-gui/src/main/app/App.scala:512
+#: netlogo-gui/src/main/app/FileManager.scala:50
+msgid "New Window"
+msgstr ""
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:200
+msgid "Next"
+msgstr "Nächste"
+
+#: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/swing/OptionPane.scala:19
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
+msgid "No"
+msgstr "Nein"
+
+#: netlogo-gui/src/main/app/common/HistoryPrompt.scala:33
+msgid "No History"
+msgstr "Kein Verlauf"
+
+#: netlogo-gui/src/main/workspace/DefaultFileManager.scala:240
+msgid "No file has been opened."
+msgstr "Es wurde keine Datei geöffnet."
+
+#: netlogo-core/src/main/agent/Protractor.java:275
+msgid "No heading is defined from a point ({},{}) to that same point."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Protractor.java:219
+msgid "No heading is defined from an agent to itself."
+msgstr "Von einem Agenten zu demselben Agenten ist keine Richtung definiert."
+
+#: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:147
+msgid "No shapes found in this file."
+msgstr "Keine Formen in dieser Datei gefunden."
+
+#: netlogo-gui/src/main/editor/ShowUsage.scala:30
+msgid "No usages found"
+msgstr "Keine Verwendungen gefunden"
+
+#: netlogo-gui/src/main/app/ZoomMenu.scala:26
+msgid "Normal Size"
+msgstr "Normalgröße"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:68
+msgid "North"
+msgstr "Norden"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:80
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:711
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:26
+#: netlogo-gui/src/main/window/NoteWidget.scala:68
+msgid "Note"
+msgstr "Notiz"
+
+#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:103
+#: netlogo-core/src/main/compile/middle/LambdaVariableVisitor.scala:76
+#: netlogo-gui/src/main/compile/Backifier.scala:131
+#: netlogo-gui/src/main/prim/etc/_reference.scala:24
+#: parser-core/src/main/parse/ExpressionParser.scala:196
+#: parser-core/src/main/parse/ExpressionParser.scala:531
+#: parser-core/src/main/parse/LetVerifier.scala:32
+#: parser-core/src/main/parse/StructureChecker.scala:57
+msgid "Nothing named {} has been defined."
+msgstr ""
+
+#: netlogo-gui/src/main/swing/Utils.scala:37
+msgid "Notice"
+msgstr "Notiz"
+
+#: netlogo-gui/src/main/window/InputBox.scala:637
+msgid "Number"
+msgstr "Zahl"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:74
+#: netlogo-gui/src/main/app/tools/PreviewCommandsDialog.scala:56
+#: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
+#: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:358
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:61
+#: netlogo-gui/src/main/swing/OptionPane.scala:17
+#: netlogo-gui/src/main/swing/OptionPane.scala:18
+#: netlogo-gui/src/main/swing/Popup.scala:24
+#: netlogo-gui/src/main/window/EditDialog.scala:27
+#: netlogo-gui/src/main/window/InputBox.scala:463
+msgid "OK"
+msgstr "OK"
+
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:11
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:27
+msgid "On Ticks"
+msgstr "Bei jedem Zeittakt"
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:28
+msgid "On some systems, fullscreen mode may cause Windows to lock up."
+msgstr "Auf manchen Systemen kann das Umschalten in den Vollbildmodus dazu führen, dass Windows blockiert wird."
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:163
+msgid ""
+"One or more changed preferences will not take effect until the\n"
+"application is restarted. Would you like to restart now or later?"
+msgstr ""
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:26
+#: netlogo-core/src/main/api/LabVariableParser.scala:94
+msgid "One or more lists do not contain any elements"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_otherend.java:32
+msgid "Only a link can get the OTHER-END from a turtle."
+msgstr "Nur eine Verbindung kann mit OTHER-END von einer Schildkröte die Schildkröte am anderen Ende der Verbindung erfragen."
+
+#: netlogo-gui/src/main/prim/etc/_otherend.java:25
+msgid "Only a turtle can get the OTHER-END of a link."
+msgstr "Nur eine Schildkröte kann mit OTHER-END die Schildkröte am anderen Ende der Verbindung abfragen."
+
+#: netlogo-gui/src/main/prim/_ask.java:49
+#: netlogo-gui/src/main/prim/_ask.java:75
+#: netlogo-gui/src/main/prim/_askconcurrent.java:35
+msgid "Only the observer can ASK the set of all patches."
+msgstr "Nur der Betrachter kann allen Zellen ANWEISUNGEN ERTEILEN."
+
+#: netlogo-gui/src/main/prim/_ask.java:45
+#: netlogo-gui/src/main/prim/_ask.java:71
+#: netlogo-gui/src/main/prim/_askconcurrent.java:31
+msgid "Only the observer can ASK the set of all turtles."
+msgstr "Nur der Betrachter kann allen Schildkröten ANWEISUNGEN ERTEILEN."
+
+#: netlogo-gui/src/main/app/FileManager.scala:536
+#: netlogo-gui/src/main/app/tools/ModelsLibraryDialog.scala:237
+msgid "Open"
+msgstr "Öffnen"
+
+#: netlogo-gui/src/main/window/FileController.scala:126
+msgid "Open Auto-Converter"
+msgstr "Auto-Converter öffnen"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:243
+msgid "Open FAQ"
+msgstr "FAQ öffnen"
+
+#: netlogo-gui/src/main/window/FileController.scala:192
+msgid "Open Partially Converted {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:77
+msgid "Open Source File"
+msgstr "Quelldatei öffnen"
+
+#: netlogo-gui/src/main/app/codetab/IncludedFilesMenu.scala:75
+msgid "Open Source File{}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:126
+msgid "Open Transition Guide"
+msgstr "Hinweise zum Versionsübergang öffnen"
+
+#: netlogo-gui/src/main/window/FileController.scala:193
+msgid "Open Unconverted {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:322
+msgid "Open code tab in separate window on startup"
+msgstr "Registerkarte Code beim Start in einem separaten Fenster öffnen"
+
+#: netlogo-gui/src/main/app/FileManager.scala:66
+msgid "Open{}"
+msgstr ""
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:17
+msgid "Orbit"
+msgstr "Umlaufbahn"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:74
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:25
+#: netlogo-gui/src/main/window/OutputWidget.scala:17
+#: netlogo-gui/src/main/window/OutputWidget.scala:39
+msgid "Output"
+msgstr "Ausgabe"
+
+#: netlogo-gui/src/main/editor/Actions.scala:27
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:105
+msgid "Paste"
+msgstr "Einfügen"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfacePanel.scala:90
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:726
+msgid "Paste Widgets"
+msgstr "Widgets einfügen"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:25
+msgid "Patch Monitor"
+msgstr "Monitor Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:89
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:121
+msgid "Patch size"
+msgstr "Zellengröße"
+
+#: netlogo-gui/src/main/prim/etc/_setpatchsize.java:24
+msgid "Patch size must be greater than zero."
+msgstr "Zellgröße muss größer als null sein."
+
+#: netlogo-gui/src/main/prim/etc/_layoutcircle.java:32
+msgid "Patches are immovable."
+msgstr "Zellen können nicht bewegt werden."
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:59
+msgid "Pause"
+msgstr "Pause"
+
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:145
+msgid "Pen name"
+msgstr "Stiftname"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:28
+msgid "Pen setup commands"
+msgstr "Befehle zur Stifteinrichtung"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:31
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:144
+msgid "Pen update commands"
+msgstr "Befehle zur Stiftaktualisierung"
+
+#: netlogo-gui/src/main/window/PlotPensEditor.scala:122
+msgid "Pens list contains duplicate names: {}."
+msgstr ""
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1714
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:702
+#: netlogo-gui/src/main/window/AbstractPlotWidget.scala:119
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:24
+msgid "Plot"
+msgstr "Zeichnung"
+
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:144
+msgid "Plot pens"
+msgstr "Zeichenstifte"
+
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:124
+msgid "Plot setup commands"
+msgstr "Befehle zur Einrichtung der Zeichnung"
+
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:134
+msgid "Plot update commands"
+msgstr " Befehle zur Aktualisierung der Zeichnung"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:22
+msgid "Point"
+msgstr "Punkt"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:333
+msgid "Port number:"
+msgstr "Portnumner:"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:191
+msgid "Post experiment commands"
+msgstr "Befehle nach dem Experiment"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:178
+msgid "Post run commands:"
+msgstr "Befehle nach dem Programmablauf:"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:126
+msgid "Pre experiment commands:"
+msgstr "Befehle vor dem Experiment:"
+
+#: netlogo-gui/src/main/app/codetab/CodeTab.scala:57
+msgid "Preferences [CodeTab]"
+msgstr "Präferenzen"
+
+#: netlogo-gui/src/main/app/ToolActions.scala:38
+msgid "Preferences [Tools]"
+msgstr "Einstellungen"
+
+#: netlogo-gui/src/main/app/tools/PreviewCommandsEditor.scala:16
+msgid "Preview Commands Editor"
+msgstr "Editor Vorschau-Befehle"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:211
+msgid "Previous"
+msgstr "Vorherige"
+
+#: netlogo-gui/src/main/app/TabManager.scala:266
+msgid "Print..."
+msgstr "Drucken..."
+
+#: netlogo-gui/src/main/app/codetab/ProceduresMenu.scala:14
+msgid "Procedures"
+msgstr "Prozeduren"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitor.scala:76
+msgid "Properties"
+msgstr "Eigenschaften"
+
+#: netlogo-gui/src/main/editor/QuickHelpAction.scala:27
+msgid "Quick Help"
+msgstr "Schnellhilfe"
+
+#: netlogo-gui/src/main/app/FileManager.scala:96
+msgid "Quit"
+msgstr ""
+
+#: parser-core/src/main/parse/ControlFlowVerifier.scala:53
+msgid "REPORT can only be used inside TO-REPORT."
+msgstr ""
+
+#: parser-core/src/main/parse/ControlFlowVerifier.scala:55
+msgid "REPORT must be immediately inside a TO-REPORT."
+msgstr ""
+
+#: netlogo-core/src/main/agent/AgentColors.scala:38
+#: netlogo-core/src/main/api/Color.scala:199
+msgid "RGB values must be 0-255"
+msgstr "RGB-Werte müssen zwischen 0 und 255 liegen."
+
+#: netlogo-gui/src/main/prim/_returnreport.java:27
+msgid "Reached end of reporter procedure without REPORT being called."
+msgstr "Das Ende der Reporter-Prozedur wurde erreicht, ohne dass REPORT aufgerufen wurde."
+
+#: netlogo-gui/src/main/app/FileMenu.scala:26
+msgid "Recent Files"
+msgstr "Zuletzt geöffnete Dateien"
+
+#: netlogo-gui/src/main/app/FileManager.scala:402
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:59
+msgid "Recover Autosave"
+msgstr "Automatische Sicherung wiederherstellen"
+
+#: parser-core/src/main/parse/StructureChecker.scala:311
+msgid "Redeclaration of {}"
+msgstr ""
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:66
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:112
+msgid "Redo"
+msgstr "Wiederherstellen"
+
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:69
+msgid "Reload Manual Preview Image"
+msgstr "Manuelles Vorschaubild erneut geladen"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:191
+msgid "Reload model on external changes"
+msgstr "Modell bei externen Änderungen neu laden"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:188
+msgid "Reload the last used model on startup"
+msgstr "Laden Sie das zuletzt verwendete Modell beim Start neu"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:182
+msgid "Remove"
+msgstr "Entfernen"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:73
+msgid "Removed via Control Center."
+msgstr "Entfernt mittels Kontrollzentrum."
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:147
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/swing/FloatingTabbedPane.scala:211
+msgid "Rename"
+msgstr "Umbenennen"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:54
+msgid "Repetitions"
+msgstr "Wiederholungen"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:222
+#: netlogo-gui/src/main/shape/editor/ImportDialog.scala:65
+#: netlogo-gui/src/main/swing/FileDialog.scala:50
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:226
+msgid "Replace & Find"
+msgstr "Ersetzen & Finden"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:248
+msgid "Replace All"
+msgstr "Alle ersetzen"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:255
+msgid "Replace With:"
+msgstr "Ersetzen mit:"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:150
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:267
+#: netlogo-gui/src/main/window/ReportNotHelpfulDialog.scala:50
+msgid "Report"
+msgstr "Fehler melden"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:252
+msgid "Report Error"
+msgstr "Fehler melden"
+
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:17
+msgid "Reporter"
+msgstr "Reporter"
+
+#: netlogo-gui/src/main/prim/etc/_maxnof.java:35
+#: netlogo-gui/src/main/prim/etc/_minnof.java:34
+#: netlogo-gui/src/main/prim/etc/_nof.java:44
+msgid "Requested {} random agents from a set of only {} agents."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_nof.java:30
+msgid "Requested {} random items from a list of length {}."
+msgstr ""
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:186
+msgid "Reset"
+msgstr "Reset"
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:22
+msgid "Reset Perspective"
+msgstr "Perspektive zurücksetzen"
+
+#: netlogo-gui/src/main/app/FileManager.scala:456
+#: netlogo-gui/src/main/app/ToolActions.scala:144
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:130
+msgid "Resize and adjust positions"
+msgstr "Größe und Position anpassen"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:128
+msgid ""
+"Resizing the world kills all turtles. This may cause HubNet clients to be unresponsive."
+"Consider kicking out all clients before proceeding."
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:145
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:172
+msgid "Resizing..."
+msgstr "Größe ändern..."
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:157
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:94
+msgid "Resource name cannot be empty."
+msgstr "Der Ressourcenname kann nicht leer sein."
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:166
+msgid "Restart Later"
+msgstr "Später neu starten"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:166
+msgid "Restart Now"
+msgstr "Jetzt neu starten"
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:166
+msgid "Restart Required"
+msgstr "Neustart erforderlich"
+
+#: netlogo-core/src/main/api/Perspective.scala:28
+msgid "Riding {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:37
+msgid "Right"
+msgstr "Rechts"
+
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:82
+msgid "Right Line"
+msgstr "Rechte Linie"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:273
+msgid "Rotatable"
+msgstr "Drehbar"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:286
+msgid "Rotate Left"
+msgstr "Drehen nach links"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:304
+msgid "Rotate Right"
+msgstr "Drehen nach rechts"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:60
+msgid "Run"
+msgstr "Ausführen"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:295
+msgid ""
+"Run #{} of {}, step #{}\n"
+"Total elapsed time: {}\n"
+"{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:37
+msgid "Run Preview Commands"
+msgstr "Vorschau-Befehle ausführen"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:94
+msgid "Run metrics every step"
+msgstr "Metriken bei jedem Schritt ausführen"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:110
+msgid "Run metrics when"
+msgstr "Metriken ausführen sobald"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsDialog.scala:97
+msgid "Run options"
+msgstr "Optionen zum Programmablauf"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:28
+msgid "Running Experiment: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreviewPanel.scala:41
+msgid "Running Preview Commands"
+msgstr "Vorschau-Befehle werden ausführen"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:211
+msgid "Runtime Error"
+msgstr "Laufzeitfehler"
+
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:115
+#: netlogo-gui/src/main/window/RuntimeErrorPanel.scala:65
+msgid "Runtime Error:"
+msgstr "Laufzeitfehler:"
+
+#: netlogo-gui/src/main/bsapp/BehaviorSpaceApp.scala:143
+msgid "Runtime error: {}"
+msgstr ""
+
+#: parser-core/src/main/parse/ControlFlowVerifier.scala:51
+msgid "STOP is not allowed inside TO-REPORT."
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:579
+#: netlogo-gui/src/main/app/common/Dialogs.scala:15
+#: netlogo-gui/src/main/window/FileController.scala:165
+msgid "Save"
+msgstr "Speichern"
+
+#: netlogo-gui/src/main/app/TabManager.scala:252
+msgid "Save All"
+msgstr "Alle speichern"
+
+#: netlogo-gui/src/main/window/FileController.scala:142
+msgid "Save As"
+msgstr "Speichern unter"
+
+#: netlogo-gui/src/main/app/FileManager.scala:183
+msgid "Save As NetLogo Web..."
+msgstr "Speichern als NetLogo Web..."
+
+#: netlogo-gui/src/main/app/FileManager.scala:579
+msgid "Save As{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:221
+msgid "Save NetLogo Source File"
+msgstr "NetLogo Quelldatei speichern"
+
+#: netlogo-gui/src/main/app/OfferSaveExternalsDialog.scala:87
+msgid "Save Selected Files"
+msgstr "Ausgewählte Dateien speichern"
+
+#: netlogo-gui/src/main/app/FileManager.scala:195
+msgid "Saving as NetLogo Web HTML Page"
+msgstr "Speichern als NetLogo Web HTML Seite"
+
+#: netlogo-gui/src/main/app/FileManager.scala:503
+msgid "Saving..."
+msgstr "Speichern..."
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:980
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:247
+msgid "Select"
+msgstr "Auswählen"
+
+#: netlogo-gui/src/main/editor/Actions.scala:44
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:131
+msgid "Select All"
+msgstr "Alle auswählen"
+
+#: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:299
+msgid "Select Experiment Files"
+msgstr "Experimentdateien auswählen"
+
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:135
+#: netlogo-gui/src/main/app/ResourceManagerDialog.scala:75
+msgid "Select File"
+msgstr "Datei auswählen"
+
+#: parser-core/src/main/parse/StructureParser.scala:102
+msgid "Selective import only works when importing directly from a module"
+msgstr "Selektiver Import funktioniert nur beim direkten Import aus einem Modul"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:368
+msgid "Send anonymous usage statistics"
+msgstr "Anonyme Nutzungsstatistiken senden"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:139
+msgid "Send to back"
+msgstr "Nach hinten senden"
+
+#: netlogo-gui/src/main/app/codetab/CodeTab.scala:53
+msgid "Separate code window"
+msgstr "Separates Codefenster"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:332
+msgid "Server address:"
+msgstr "Serveraddresse:"
+
+#: netlogo-gui/src/main/window/ViewUpdatePanel.scala:78
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:336
+msgid "Settings:"
+msgstr "Einstellungen:"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:139
+msgid "Setup commands:"
+msgstr "Befehle zur Einrichtung:"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:159
+#: netlogo-gui/src/main/ide/ShiftActions.scala:28
+msgid "Shift Left"
+msgstr "Nach links schieben"
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:172
+#: netlogo-gui/src/main/ide/ShiftActions.scala:15
+msgid "Shift Right"
+msgstr "Nach rechts schieben"
+
+#: netlogo-gui/src/main/swing/SplitPane.scala:232
+msgid "Show Command Center"
+msgstr "Kommandozentrale anzeigen"
+
+#: netlogo-gui/src/main/editor/ShowUsageAction.scala:12
+msgid "Show Usage"
+msgstr "Verwendung anzeigen"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:349
+msgid "Show auto-complete popup while typing"
+msgstr "Autovervollständigung beim Tippen anzeigen"
+
+#: netlogo-gui/src/main/window/PlotPenEditorAdvanced.scala:24
+msgid "Show in legend"
+msgstr "In Legende anzeigen"
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:212
+msgid "Show internal details"
+msgstr "Interne Details anzeigen"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:94
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:106
+msgid "Show legend?"
+msgstr "Legende anzeigen?"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:341
+msgid "Show line numbers"
+msgstr "Zeilennummern anzeigen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:145
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:189
+msgid "Show tick counter"
+msgstr "Zähler Zeittakte anzeigen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:161
+msgid "Show wire frame"
+msgstr "Drahtgitter anzeigen"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:85
+msgid "Simultaneous runs in parallel"
+msgstr "Gleichzeitige, parallele Abläufe"
+
+#: netlogo-gui/src/main/app/FileManager.scala:456
+msgid "Skip"
+msgstr "Überspringen"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:705
+#: netlogo-gui/src/main/window/DummySliderWidget.scala:14
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:19
+#: netlogo-gui/src/main/window/SliderWidget.scala:46
+msgid "Slider"
+msgstr "Schieberegler"
+
+#: netlogo-gui/src/main/app/ZoomMenu.scala:35
+msgid "Smaller"
+msgstr "Kleiner"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:151
+msgid "Smooth edges (slower)"
+msgstr "Glatte Kanten (langsamer)"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:106
+msgid "Snap to Grid"
+msgstr "Am Gitter einrasten"
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:266
+msgid "Snap to grid"
+msgstr "Am Gitter einrasten"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:281
+msgid "Sort \"Procedures\" menu by"
+msgstr "Sortierreihenfolge des Menüs Prozeduren"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:67
+msgid "South"
+msgstr "Süden"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:22
+msgid "Spreadsheet output"
+msgstr "Ausgabe in Tabellenkalkulation"
+
+#: netlogo-core/src/main/lab/Lab.scala:82
+msgid "Spreadsheet output file has been moved or deleted."
+msgstr "Ausgabedatei für Tabellenkalkulation wurde verschoben oder gelöscht."
+
+#: netlogo-gui/src/main/hubnet/server/gui/StartupDialog.scala:18
+msgid "Start HubNet Activity"
+msgstr "Starte HubNet Aktivität"
+
+#: netlogo-core/src/main/lab/Lab.scala:148
+msgid "Statistics output selected with no spreadsheet or table output."
+msgstr "Statistikausgabe ohne Tabellenkalkulation oder Tabellenausgabe ausgewählt."
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:42
+msgid "Stats output"
+msgstr "Ausgabe in Statistik"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:101
+#: netlogo-core/src/main/api/LabVariableParser.scala:33
+msgid ""
+"Step value in increment list for variable \"{}\" is 0,"
+"this would result in an infinite range."
+msgstr ""
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:97
+msgid "Stock"
+msgstr "Bestand"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:165
+msgid "Stop condition:"
+msgstr "Bedingung für Anhalten:"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:372
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:973
+msgid "Stretch Bottom"
+msgstr "Nach unten ausweiten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:369
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:955
+msgid "Stretch Left"
+msgstr "Nach links ausweiten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:370
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:961
+msgid "Stretch Right"
+msgstr "Nach rechts ausweiten"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:371
+#: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:967
+msgid "Stretch Top"
+msgstr "Nach oben ausweiten"
+
+#: netlogo-gui/src/main/window/InputBox.scala:600
+msgid "String"
+msgstr "Zeichenkette"
+
+#: netlogo-gui/src/main/window/InputBox.scala:623
+msgid "String (commands)"
+msgstr "Zeichenkette (Kommandos)"
+
+#: netlogo-gui/src/main/window/InputBox.scala:603
+msgid "String (reporter)"
+msgstr "Zeichenkette (Reporter)"
+
+#: netlogo-gui/src/main/prim/etc/_first.java:34
+#: netlogo-gui/src/main/prim/etc/_first.java:54
+#: netlogo-gui/src/main/prim/etc/_last.java:30
+msgid "String is empty."
+msgstr "Die Zeichenkette ist leer."
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:706
+#: netlogo-gui/src/main/window/DummySwitchWidget.scala:8
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:20
+#: netlogo-gui/src/main/window/SwitchWidget.scala:13
+msgid "Switch"
+msgstr "Schalter"
+
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:133
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:72
+msgid "Switch to 3D View"
+msgstr "Zur 3D-View umschalten"
+
+#: netlogo-gui/src/main/bsapp/BehaviorSpaceApp.scala:140
+msgid "Syntax error: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/AboutWindow.scala:106
+msgid "System"
+msgstr "System"
+
+#: netlogo-gui/src/main/app/ToolActions.scala:104
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:40
+msgid "System Dynamics Modeler"
+msgstr "Modellierer Systemdynamik"
+
+#: netlogo-gui/src/main/ide/ShiftActions.scala:52
+msgid "Tab Left"
+msgstr "Tabulator nach links"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:32
+msgid "Table output"
+msgstr "Ausgabe in Tabelle"
+
+#: netlogo-core/src/main/lab/Lab.scala:66
+msgid "Table output file has been moved or deleted."
+msgstr "Ausgabedatei für Tabelle wurde verschoben oder gelöscht."
+
+#: netlogo-gui/src/main/app/MainMenuBar.scala:15
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:124
+msgid "Tabs"
+msgstr "Registerkarten"
+
+#: netlogo-gui/src/main/window/DummyButtonEditPanel.scala:13
+#: netlogo-gui/src/main/window/DummyChooserEditPanel.scala:17
+#: netlogo-gui/src/main/window/DummyInputEditPanel.scala:13
+#: netlogo-gui/src/main/window/DummyMonitorEditPanel.scala:13
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:13
+#: netlogo-gui/src/main/window/DummySwitchEditPanel.scala:13
+msgid "Tag"
+msgstr "Tag"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:16
+msgid "Text"
+msgstr "Text"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:44
+msgid "Text color (dark mode)"
+msgstr "Textfarbe (dunkler Modus)"
+
+#: netlogo-gui/src/main/window/NoteEditPanel.scala:34
+msgid "Text color (light mode)"
+msgstr "Textfarbe (heller Modus)"
+
+#: netlogo-core/src/main/nvm/Instruction.scala:160
+#: netlogo-core/src/main/prim/_anybreedon.scala:23
+#: netlogo-core/src/main/prim/_anyturtleson.scala:17
+#: netlogo-core/src/main/prim/_breedon.scala:115
+#: netlogo-core/src/main/prim/_breedon.scala:143
+#: netlogo-core/src/main/prim/_breedon.scala:23
+#: netlogo-core/src/main/prim/_turtleson.java:31
+#: netlogo-gui/src/main/prim/_ask.java:56
+#: netlogo-gui/src/main/prim/_ask.java:86
+#: netlogo-gui/src/main/prim/_breedvariableof.scala:19
+#: netlogo-gui/src/main/prim/_linkbreedvariableof.scala:18
+#: netlogo-gui/src/main/prim/_linkvariableof.scala:19
+#: netlogo-gui/src/main/prim/_linkvariableof.scala:43
+#: netlogo-gui/src/main/prim/_linkvariableof.scala:66
+#: netlogo-gui/src/main/prim/_of.java:27
+#: netlogo-gui/src/main/prim/_patchvariableof.scala:19
+#: netlogo-gui/src/main/prim/_patchvariableof.scala:44
+#: netlogo-gui/src/main/prim/_patchvariableof.scala:80
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:104
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:32
+#: netlogo-gui/src/main/prim/_turtleorlinkvariableof.java:72
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:106
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:32
+#: netlogo-gui/src/main/prim/_turtlevariableof.java:75
+#: netlogo-gui/src/main/prim/etc/_distance.java:28
+#: netlogo-gui/src/main/prim/etc/_distancenowrap.java:28
+#: netlogo-gui/src/main/prim/etc/_face.java:36
+#: netlogo-gui/src/main/prim/etc/_facenowrap.java:27
+#: netlogo-gui/src/main/prim/etc/_follow.scala:17
+#: netlogo-gui/src/main/prim/etc/_moveto.java:28
+#: netlogo-gui/src/main/prim/etc/_ride.java:26
+#: netlogo-gui/src/main/prim/etc/_towards.java:25
+#: netlogo-gui/src/main/prim/etc/_towardsnowrap.java:24
+#: netlogo-gui/src/main/prim/etc/_watch.java:25
+#: netlogo-gui/src/main/prim/gui/_inspect.scala:13
+#: netlogo-gui/src/main/prim/gui/_inspectwithradius.scala:14
+#: netlogo-gui/src/main/prim/threed/_towardspitch.scala:14
+#: netlogo-gui/src/main/prim/threed/_towardspitchnowrap.scala:14
+msgid "That {} is dead."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/_lessthan.java:47
+#: netlogo-gui/src/main/prim/_lessthan.java:76
+#: netlogo-gui/src/main/prim/_lessthan.java:87
+msgid "The < operator can only be used on two numbers, two strings, or two agents of the same type, but not on {} and {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_lessorequal.java:47
+#: netlogo-gui/src/main/prim/etc/_lessorequal.java:76
+#: netlogo-gui/src/main/prim/etc/_lessorequal.java:85
+msgid "The <= operator can only be used on two numbers, two strings, or two agents of the same type, but not on {} and {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/_greaterthan.java:47
+#: netlogo-gui/src/main/prim/_greaterthan.java:76
+#: netlogo-gui/src/main/prim/_greaterthan.java:85
+msgid "The > operator can only be used on two numbers, two strings, or two agents of the same type, but not on {} and {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_greaterorequal.java:47
+#: netlogo-gui/src/main/prim/etc/_greaterorequal.java:76
+#: netlogo-gui/src/main/prim/etc/_greaterorequal.java:85
+msgid "The >= operator can only be used on two numbers, two strings, or two agents of the same type, but not on {} and {}."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesDialog.scala:32
+msgid ""
+"The below extensions will override any extension with the same name that is installed through the"
+"Extension Manager.  If you wish to use a version of the extension downloaded through the Extension"
+"Manager instead, you must first remove the files at the specified location.\n\nSee the \"Extensions"
+"Guide\" and the \"Extension Manager\" pages of the NetLogo User Manual for more information.\n\n"
+"{}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/RecentFilesMenu.scala:69
+msgid "The file \"{}\" does not exist."
+msgstr ""
+
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:135
+msgid ""
+"The file name \"{}.nlm\" is invalid. NLS file names must be valid NetLogo identifiers,"
+"and cannot conflict with an existing keyword or primitive name."
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:114
+msgid "The file {} is not a valid NetLogo model file."
+msgstr ""
+
+#: parser-core/src/main/parse/StructureParser.scala:221
+msgid ""
+"The following extensions are referenced by imported modules and must be declared"
+"in the model code: {}"
+msgstr ""
+
+#: netlogo-core/src/main/agent/ImportPatchColors.java:33
+msgid "The following file is not in a supported image format: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/OfferSaveExternalsDialog.scala:31
+msgid "The following files have been modified:"
+msgstr "Die folgenden Dateien wurden geändert:"
+
+#: netlogo-gui/src/main/prim/etc/_reduce.scala:16
+msgid "The list argument to reduce must not be empty."
+msgstr ""
+
+#: netlogo-core/src/main/prim/_multiassign.scala:80
+#: netlogo-core/src/main/prim/_multiassignnest.scala:15
+msgid ""
+"The list of values for {} must be at least as long as the list of names.  We need"
+"{} value(s) but only got {} from the list {}."
+msgstr ""
+
+#: parser-core/src/main/parse/LetScoper.scala:182
+msgid "The list of variables names given to LET must contain at least one item."
+msgstr ""
+
+#: parser-core/src/main/parse/SetSplitter.scala:54
+msgid "The list of variables names given to SET must contain at least one item."
+msgstr ""
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:133
+#: netlogo-core/src/main/api/LabVariableParser.scala:73
+msgid "The number of variable combinations for \"{}\" exceeds limit"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_setxy.java:40
+#: netlogo-gui/src/main/prim/etc/_setxy.java:54
+msgid "The point [ {} , {} ] is outside of the boundaries of the world and wrapping is not permitted in one or both directions."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:196
+msgid "The specified log directory does not exist, would you like to create it?"
+msgstr "Das angegebene Verzeichnis für die Protokolldateien existiert nicht, möchten Sie es erstellen?"
+
+#: netlogo-gui/src/main/prim/etc/_sqrt.java:24
+msgid "The square root of {} is an imaginary number."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_range.scala:17
+msgid "The step-size for range must be non-zero."
+msgstr "Die Schrittweite innerhalb des 'range'-Befehls muss ungleich Null sein."
+
+#: netlogo-gui/src/main/prim/etc/_tickadvance.scala:17
+#: netlogo-gui/src/main/prim/etc/_ticks.java:25
+msgid "The tick counter has not been started yet. Use RESET-TICKS."
+msgstr "Der Zähler für die Zeittakte wurde noch nicht gestartet. Nutzen Sie RESET-TICKS, um den Zähler zu starten."
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:152
+#: netlogo-core/src/main/api/LabVariableParser.scala:56
+#: netlogo-core/src/main/api/LabVariableParser.scala:80
+msgid ""
+"The variable \"{}\" does not have an assigned value in at least one"
+"subexperiment. It must be explicitly defined in all subexperiments or defined"
+"first as a constant."
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:451
+msgid ""
+"The widgets in this model can be converted to the new larger sizes for NetLogo 7. They"
+"can also be repositioned to retain the original spacing between widgets. Either way, you"
+"will likely need to make further adjustments afterward."
+msgstr ""
+
+#: netlogo-gui/src/main/window/PlotExportControls.scala:40
+msgid "There are no plots to export."
+msgstr "Keine Zeichnungen für den Export vorhanden."
+
+#: parser-core/src/main/parse/StructureChecker.scala:317
+msgid "There is already a local variable called {} here"
+msgstr ""
+
+#: netlogo-gui/src/main/window/AbstractPlotWidget.scala:327
+msgid "There is already a plot with the name {}"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureChecker.scala:314
+#: parser-core/src/main/parse/StructureConverter.scala:77
+msgid "There is already a {} called {}"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureParser.scala:272
+msgid "There is already an imported procedure called {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_myself.java:23
+#: netlogo-gui/src/main/prim/etc/_myself.java:32
+msgid "There is no agent for MYSELF to refer to."
+msgstr "Es gibt keinen Agenten für MICH selbst, auf den sich bezogen werden könnte."
+
+#: parser-core/src/main/parse/StructureConverter.scala:164
+msgid "There is no breed \"{}\""
+msgstr ""
+
+#: netlogo-gui/src/main/prim/plot/primitives.scala:22
+msgid "There is no current plot. Please select a current plot using the set-current-plot command."
+msgstr "Es ist keine aktueller Zeichnung vorhanden. Bitte wählen Sie unter Zuhilfenahme des Befehls set-current-plot eine aktuellen Zeichnung aus."
+
+#: netlogo-gui/src/main/workspace/AbstractWorkspace.java:261
+msgid "There is no global variable named \"{}\""
+msgstr ""
+
+#: netlogo-gui/src/main/app/TabManager.scala:233
+msgid "This file has been externally changed. Discard unsaved changes and reload the file?"
+msgstr "Diese Datei wurde von außerhalb geändert. Nicht gespeicherte Änderungen verwerfen und die Datei neu laden?"
+
+#: netlogo-gui/src/main/window/FileController.scala:115
+msgid "This file is not a valid NetLogo model file."
+msgstr "Diese Datei ist keine gültige NetLogo-Modelldatei."
+
+#: netlogo-gui/src/main/app/codetab/TemporaryCodeTab.scala:105
+msgid ""
+"This included file cannot be checked."
+"Make sure that the main Code tab references it and has been checked."
+msgstr ""
+
+#: netlogo-core/src/main/compile/middle/SetVisitor.scala:20
+#: parser-core/src/main/parse/ExpressionParser.scala:111
+msgid "This isn't something you can use \"set\" on."
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:204
+msgid ""
+"This model contains included files, which are not supported in NetLogo Web."
+"The contents of these files will be merged with the main code."
+msgstr ""
+
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:699
+msgid ""
+"This model has a startup procedure. For your security, the NetLogo team"
+"recommends that you never run code that you are not certain is safe."
+"Would you like to run the startup procedure right now anyway?"
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:121
+msgid ""
+"This model was created in {}. You may need to make changes for it to work in"
+"{}. If it does not open, you may be able to update it for {}"
+"using the Auto-Converter service."
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:162
+msgid ""
+"This model was made with {}. If you save it in {} it may not work in"
+"the old version anymore."
+msgstr ""
+
+#: netlogo-gui/src/main/app/ToolActions.scala:139
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:125
+msgid ""
+"This tool converts all widgets in the current model to the new larger sizes"
+"for NetLogo 7 and adjusts their positions to retain the original spacing between widgets."
+"You will likely need to make further adjustments after using the tool."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:323
+msgid ""
+"This version of {} can only be used with NetLogo version"
+"{} or newer.\n\nYou can download the latest version of NetLogo"
+"at https://www.netlogo.org/download\n\n{}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:160
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:204
+msgid "Tick counter"
+msgstr "Zähler Zeittakte"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:153
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:197
+msgid "Tick counter label"
+msgstr "Beschriftung Zähler Zeittakte"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:102
+msgid "Time"
+msgstr "Zeit"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:204
+msgid "Time limit"
+msgstr "Zeitbegrenzung"
+
+#: netlogo-gui/src/main/app/ToolsMenu.scala:21
+#: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:114
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:36
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:72
+msgid "Top"
+msgstr "Oben"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:27
+msgid "Top Left"
+msgstr "Oben rechts"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:60
+msgid "Top Northeast"
+msgstr "Nordost oben"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:59
+msgid "Top Northwest"
+msgstr "Nordwest oben"
+
+#: netlogo-gui/src/main/window/WorldViewSettings2D.scala:28
+msgid "Top Right"
+msgstr "Oben links"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:61
+msgid "Top Southeast"
+msgstr "Südost oben"
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:58
+msgid "Top Southwest"
+msgstr "Südwest oben"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:161
+msgid "Total number of runs exceeds limit"
+msgstr "Gesamtzahl der Läufe überschreitet den Grenzwert"
+
+#: netlogo-gui/src/main/window/WorkspaceActions.scala:22
+msgid "Turtle Monitor"
+msgstr "Monitor Schildkröten"
+
+#: netlogo-gui/src/main/app/App.scala:863
+msgid "Turtle Shapes Editor"
+msgstr "Editor Aussehen Schildkröten"
+
+#: netlogo-gui/src/main/window/DummyInputEditPanel.scala:22
+#: netlogo-gui/src/main/window/InputEditPanel.scala:26
+msgid "Type"
+msgstr "Type"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:360
+msgid "UNKNOWN"
+msgstr "UNBEKANNT"
+
+#: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:144
+msgid "Unable to find a suitable network connection for HubNet, please check your network connection"
+msgstr "Es konnte keine geeignete Netzwerkverbindung für HubNet gefunden werden, bitte überprüfen Sie Ihre Netzwerkverbindung"
+
+#: netlogo-gui/src/main/hubnet/server/gui/GUIHubNetManager.scala:148
+msgid "Unable to find an external network connection, HubNet will be served locally"
+msgstr "Es konnte keine externen Netzwerkverbindung gefunden werden, HubNet wird jetzt lokal ausgeführt"
+
+#: netlogo-core/src/main/lab/Lab.scala:126
+msgid "Unable to read existing spreadsheet output, data is not intact."
+msgstr "Datenausgabe aus vorhandener Tabellenkalkulation kann nicht gelesen werden, Daten sind nicht intakt."
+
+#: netlogo-gui/src/main/editor/AdvancedEditorArea.scala:53
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:111
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:150
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: netlogo-gui/src/main/window/ReportNotHelpfulDialog.scala:24
+msgid "Unhelpful Error Message"
+msgstr "Nicht hilfreiche Fehlermeldung"
+
+#: netlogo-gui/src/main/window/ErrorLabel.scala:30
+msgid "Unhelpful?"
+msgstr "Nicht hilfreich?"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:193
+msgid "Uninstall"
+msgstr "Deinstallation"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:163
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:194
+msgid "Uninstalling"
+msgstr ""
+
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:58
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:45
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:69
+msgid "Units (optional)"
+msgstr "Einheiten (optional)"
+
+#: netlogo-gui/src/main/app/App.scala:284
+msgid "Unknown color theme \"{}\""
+msgstr ""
+
+#: netlogo-gui/src/main/app/ExtensionAssistant.scala:44
+msgid ""
+"Unknown extension: {}\n\nWould you like to look for extensions in the Extension"
+"Manager?\n\n(If your desired extension is not listed in the Extension Manager, you will need"
+"to manually download and install the extension in order to use it. See the \"Extensions Guide\""
+"page of the NetLogo User Manual for more information.)"
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:275
+#: netlogo-core/src/main/agent/Turtle.java:500
+msgid "Unknown variable {}."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:370
+msgid "Update"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:372
+msgid "Update / Install"
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:137
+msgid "Update 2D view"
+msgstr "2D-Ansicht aktualisieren"
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:135
+msgid "Update All"
+msgstr "Alle aktualisieren"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:71
+msgid "Update plots and monitors [BehaviorSpaceOptions]"
+msgstr "Aufzeichnungen und Monitore aktualisieren"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:52
+msgid "Update plots and monitors [BehaviorSpaceProgress]"
+msgstr "Aktualisierung der Aufzeichnungen und Monitore"
+
+#: netlogo-gui/src/main/lab/gui/RunOptionsEditPanel.scala:62
+msgid "Update view [BehaviorSpaceOptions]"
+msgstr "Ansicht aktualisieren"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:51
+msgid "Update view [BehaviorSpaceProgress]"
+msgstr "Aktualisierung der Ansicht"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:217
+msgid "Updating Plots Warning"
+msgstr "Aktualisierung der Warnungen Aufzeichnungen"
+
+#: netlogo-gui/src/main/app/FileManager.scala:169
+msgid "Upload To Modeling Commons"
+msgstr "Hochladen auf Modeling Commons"
+
+#: netlogo-gui/src/main/window/ButtonEditPanel.scala:72
+#: netlogo-gui/src/main/window/ChooserEditPanel.scala:40
+#: netlogo-gui/src/main/window/DummyChooserEditPanel.scala:39
+#: netlogo-gui/src/main/window/DummyInputEditPanel.scala:31
+#: netlogo-gui/src/main/window/DummyMonitorEditPanel.scala:31
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:103
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:76
+#: netlogo-gui/src/main/window/DummySwitchEditPanel.scala:22
+#: netlogo-gui/src/main/window/InputEditPanel.scala:35
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:65
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:154
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:87
+#: netlogo-gui/src/main/window/SwitchEditPanel.scala:26
+msgid "Use old sizing"
+msgstr "Alte Abmessungen benutzen"
+
+#: netlogo-gui/src/main/app/tools/Preferences.scala:104
+msgid "User Interface language"
+msgstr "Sprache der Benutzeroberfläche"
+
+#: netlogo-gui/src/main/hubnet/client/ClientPanel.scala:299
+#: netlogo-gui/src/main/prim/gui/_usermessage.scala:24
+msgid "User Message"
+msgstr "Benutzer Nachricht"
+
+#: netlogo-gui/src/main/prim/gui/_useroneof.scala:28
+msgid "User One Of"
+msgstr "Benutzer Einer von"
+
+#: netlogo-gui/src/main/prim/gui/_useryesorno.scala:22
+msgid "User Yes or No"
+msgstr "Benutzer Ja oder Nein"
+
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:49
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:60
+msgid "Value"
+msgstr "Wert"
+
+#: netlogo-core/src/main/agent/BooleanConstraint.scala:18
+msgid "Value must be a boolean."
+msgstr "Der Wert muss ein Boolescher Wert sein."
+
+#: netlogo-core/src/main/agent/ChooserConstraint.scala:32
+msgid "Value must be one of: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:98
+msgid "Variable"
+msgstr "Variable"
+
+#: netlogo-core/src/main/api/LabVariableParser.scala:121
+#: netlogo-core/src/main/api/LabVariableParser.scala:137
+msgid "Variable \"{}\" defined twice in one subexperiment"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureChecker.scala:105
+msgid "Variable name conflicts with a constant."
+msgstr "Der Name der Variable steht im Konflikt mit einer Konstanten."
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:33
+msgid "Vary variables as follows (note brackets and quotation marks):"
+msgstr "Variieren Sie die Variablen wie folgt (Klammern und Anführungszeichen beachten):"
+
+#: netlogo-gui/src/main/app/interfacetab/WidgetPanel.scala:1712
+#: netlogo-gui/src/main/app/tools/AgentMonitor.scala:75
+#: netlogo-gui/src/main/window/DummyViewWidget.scala:20
+#: netlogo-gui/src/main/window/InterfaceFactory.scala:27
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:159
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:203
+msgid "View"
+msgstr "Ansicht"
+
+#: netlogo-gui/src/main/app/tools/LibrariesDialog.scala:30
+#: netlogo-gui/src/main/app/tools/LibrariesDialog.scala:45
+msgid "View Conflicting Libraries"
+msgstr "Bibliotheken mit Konflikten anzeigen"
+
+#: netlogo-gui/src/main/window/DisplaySwitch.scala:10
+msgid "View Updates"
+msgstr "Aktualisierungen anzeigen"
+
+#: netlogo-gui/src/main/prim/_anywith.java:34
+#: netlogo-gui/src/main/prim/_oneofwith.java:36
+msgid "WITH expected a true/false value from {}, but got {} instead."
+msgstr ""
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:161
+msgid "Waiting for current runs to finish..."
+msgstr "Warten auf die Beendigung der aktuellen Läufe..."
+
+#: netlogo-gui/src/main/app/App.scala:585
+#: netlogo-gui/src/main/app/FileManager.scala:208
+#: netlogo-gui/src/main/app/FileManager.scala:358
+#: netlogo-gui/src/main/app/FileManager.scala:369
+#: netlogo-gui/src/main/app/tools/PreferencesDialog.scala:195
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:28
+#: netlogo-gui/src/main/window/FileController.scala:105
+#: netlogo-gui/src/main/window/FileController.scala:125
+#: netlogo-gui/src/main/window/FileController.scala:171
+#: netlogo-gui/src/main/window/FileController.scala:84
+#: netlogo-gui/src/main/window/FileController.scala:95
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:349
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:698
+msgid "Warning"
+msgstr "Warnung"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorViewPanel.scala:81
+msgid "Watch"
+msgstr "Beobachten"
+
+#: netlogo-core/src/main/api/Perspective.scala:36
+msgid "Watching {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibrariesTab.scala:394
+msgid ""
+"We couldn't download {}.\n"
+"Check your Internet connectivity. If you think the URL is incorrect or unreachable,\n"
+"please report to us at https://github.com/NetLogo/NetLogo/issues, or to"
+"bugs@ccl.northwestern.edu, with details."
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/LibraryManagerErrorDialog.scala:15
+msgid ""
+"We had a problem parsing the libraries metadata.  Please report the problem\n"
+"at https://github.com/NetLogo/NetLogo-Libraries/issues, or to bugs@ccl.northwestern.edu, and paste\n"
+"the contents of this window into your report."
+msgstr ""
+
+#: netlogo-gui/src/main/window/WorldViewSettings3D.scala:70
+msgid "West"
+msgstr "Westen"
+
+#: netlogo-gui/src/main/window/CommentableError.scala:18
+msgid "What is your comment about the error?"
+msgstr "Wie lautet Ihr Kommentar zu dem Fehler?"
+
+#: netlogo-gui/src/main/window/PlotExportControls.scala:21
+msgid "Which plot would you like to export?"
+msgstr "Welchen Plot möchtest Du exportieren?"
+
+#: netlogo-gui/src/main/app/FileManager.scala:158
+msgid "Which section would you like to import from?"
+msgstr "Von welchem Abschnitt möchtest Du importieren?"
+
+#: netlogo-gui/src/main/window/FileController.scala:207
+msgid ""
+"While running conversion \"{}\" on the"
+"{}: {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/SliderWidget.scala:136
+msgid "Widget cannot reference itself"
+msgstr "Widget kann sich nicht selbst referenzieren"
+
+#: netlogo-gui/src/main/window/DummyViewEditPanel.scala:12
+msgid "Width (pixels)"
+msgstr "Breite (Pixel)"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:128
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:180
+msgid "Wire frame color"
+msgstr "Drahtgitterfarbe"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:158
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:202
+msgid "World"
+msgstr "Welt"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:94
+msgid "World wraps X (east/west)"
+msgstr "Weltrand: X-Umschlag (Ost/West)"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:103
+msgid "World wraps Y (north/south)"
+msgstr "Weltrand: Y-Umschlag (Nord/Süd)"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:112
+msgid "World wraps Z (top/bottom)"
+msgstr "Weltrand: Z-Umschlag (Oben/Unten)"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:71
+msgid "World wraps horizontally"
+msgstr "Horizontaler Umschlag am Weltrand"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:80
+msgid "World wraps vertically"
+msgstr "Vertikaler Umschlag am Weltrand"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:269
+msgid "Wrap around"
+msgstr "Neu von vorne beginnen"
+
+#: netlogo-gui/src/main/bsapp/ProgressDialog.scala:167
+msgid "Writing output files..."
+msgstr "Ausgabedateien schreiben..."
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:22
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:31
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:34
+msgid "X axis label"
+msgstr "Beschriftung X Achse"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:40
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:52
+msgid "X max"
+msgstr "X max"
+
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:43
+msgid "X min"
+msgstr "X min"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:49
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:61
+msgid "Y axis label"
+msgstr "Beschriftung Y Achse"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:67
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:79
+msgid "Y max"
+msgstr "Y max"
+
+#: netlogo-gui/src/main/window/DummyPlotEditPanel.scala:58
+#: netlogo-gui/src/main/window/PlotEditPanel.scala:70
+msgid "Y min"
+msgstr "Y min"
+
+#: netlogo-gui/src/main/prim/gui/_useryesorno.scala:23
+#: netlogo-gui/src/main/swing/OptionPane.scala:19
+#: netlogo-gui/src/main/window/GUIWorkspace.scala:702
+msgid "Yes"
+msgstr "Ja"
+
+#: netlogo-gui/src/main/window/FileController.scala:102
+msgid ""
+"You are attempting to open a 2D model in {}. You might need to make changes"
+"before it will work in 3D."
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:91
+msgid ""
+"You are attempting to open a model that was created in a 3D version of NetLogo. (This is"
+"{}; the model was created in {}.) NetLogo can try to open the model,"
+"but it may or may not work."
+msgstr ""
+
+#: netlogo-gui/src/main/window/FileController.scala:80
+msgid ""
+"You are attempting to open a model that was created in a newer version of NetLogo."
+"(This is {}; the model was created in {}.) NetLogo can try to open the"
+"model, but it may or may not work."
+msgstr ""
+
+#: netlogo-gui/src/main/workspace/DefaultFileManager.scala:114
+msgid "You can only delete files."
+msgstr "Sie können nur Dateien löschen."
+
+#: netlogo-core/src/main/agent/Patch.java:272
+#: netlogo-core/src/main/agent/Patch.java:286
+#: netlogo-core/src/main/agent/Patch.java:288
+msgid "You can't change a patch's coordinates."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Turtle.java:378
+#: netlogo-core/src/main/agent/Turtle.java:498
+msgid "You can't change a turtle's ID number."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_importdrawing.java:21
+msgid "You can't import drawing in 3D."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Turtle.java:454
+#: netlogo-core/src/main/agent/Turtle3D.java:365
+msgid "You can't set BREED to a non-breed agentset."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Link.java:302
+msgid "You can't set BREED to a non-link-breed agentset."
+msgstr ""
+
+#: netlogo-gui/src/main/workspace/DefaultFileManager.scala:110
+msgid "You cannot delete a non-existent file."
+msgstr "Sie können eine nicht existierende Datei nicht löschen."
+
+#: netlogo-core/src/main/agent/Link.java:312
+#: netlogo-gui/src/main/prim/etc/linkcreation.scala:47
+msgid "You cannot have both breeded and unbreeded links in the same world."
+msgstr "Sie können nicht sowohl Verbindungen zu Sorten als auch Verbindungen zu Nicht-Sorten in derselben Welt haben."
+
+#: netlogo-gui/src/main/app/ExtensionAssistant.scala:36
+msgid ""
+"You do not have the \"{}\" extension installed, but NetLogo can download it for you.\n"
+"Would you like NetLogo to automatically install \"{}\" version {}?"
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:365
+msgid ""
+"You have a paused BehaviorSpace experiment. Do you want to leave this model and discard the"
+"experiment data?"
+msgstr ""
+
+#: netlogo-gui/src/main/hubnet/client/ClientApp.scala:157
+msgid "You have been disconnected from {}."
+msgstr ""
+
+#: netlogo-gui/src/main/shape/editor/EditorDialog.scala:225
+#: netlogo-gui/src/main/shape/editor/LinkEditorDialog.scala:53
+msgid "You may lose changes made to this shape. Do you want to cancel anyway?"
+msgstr "Änderungen, die sie an dieser Form vorgenommen haben können verloren gehen. Möchten Sie trotzdem abbrechen?"
+
+#: netlogo-gui/src/main/app/App.scala:929
+msgid "You must choose!"
+msgstr "Sie müssen wählen!"
+
+#: netlogo-gui/src/main/prim/etc/_resizeworld.java:34
+msgid "You must include the point (0, 0) in the world."
+msgstr "Der Punkt (0, 0) muss in der Welt enthalten sein."
+
+#: netlogo-gui/src/main/app/App.scala:278
+msgid "You must specify a URL after the \"--url\" option."
+msgstr "Sie müssen nach der Option „--url“ eine URL angeben."
+
+#: netlogo-gui/src/main/app/App.scala:281
+msgid "You must specify a color theme name after the \"--color-theme\" option."
+msgstr "Sie müssen nach der Option „--color-theme“ den Namen eines Farbschemas angeben."
+
+#: netlogo-gui/src/main/app/App.scala:294
+msgid "You must specify a directory after the \"--log-directory\" option."
+msgstr "Sie müssen nach der Option „--log-directory“ ein Verzeichnis angeben."
+
+#: netlogo-gui/src/main/app/App.scala:256
+msgid "You must specify a file after the \"{}\" option."
+msgstr ""
+
+#: netlogo-gui/src/main/app/App.scala:271
+msgid "You must specify a model name after the \"--magic\" option."
+msgstr "Sie müssen nach der Option „--magic“ einen Modellnamen angeben."
+
+#: netlogo-gui/src/main/app/App.scala:290
+msgid "You must specify at least one event name after the \"--log-events\" option."
+msgstr "Sie müssen nach der Option „--log-events“ mindestens einen Ereignisnamen angeben."
+
+#: netlogo-gui/src/main/window/ErrorDialogManager.scala:233
+msgid ""
+"Your model is too large to run in the amount of memory available to NetLogo!\n"
+"For more information consult the \"How big can my model be?\" section of the FAQ in the user manual.\n"
+"Warning: you may see strange results if you continue running the current model without restarting"
+"NetLogo."
+msgstr ""
+
+#: netlogo-gui/src/main/gl/view/ViewControlToolBar.scala:18
+msgid "Zoom [3D]"
+msgstr "Zoomen"
+
+#: netlogo-gui/src/main/app/ZoomMenu.scala:14
+msgid "Zoom [MenuStrip]"
+msgstr "Zoom"
+
+#: netlogo-gui/src/main/prim/etc/_setdefaultshape.java:46
+msgid "\"{}\" is not a currently defined link shape."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Link.java:332
+#: netlogo-core/src/main/agent/Turtle.java:429
+msgid "\"{}\" is not a currently defined shape."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_setdefaultshape.java:39
+msgid "\"{}\" is not a currently defined turtle shape."
+msgstr ""
+
+#: netlogo-core/src/main/nvm/Instruction.scala:17
+msgid "a link"
+msgstr "eine Verbindung"
+
+#: netlogo-core/src/main/nvm/Instruction.scala:16
+msgid "a patch"
+msgstr "eine Zelle"
+
+#: netlogo-core/src/main/nvm/Instruction.scala:15
+msgid "a turtle"
+msgstr "eine Schildkröte"
+
+#: netlogo-core/src/main/nvm/AnonymousProcedure.scala:49
+msgid "arrow procedure expected 1 input, but only got 0"
+msgstr "Die Pfeilprozedur erwartete ein Argument, erhielt aber keines"
+
+#: netlogo-core/src/main/nvm/AnonymousProcedure.scala:51
+msgid "arrow procedure expected {} inputs, but only got {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_atan.java:26
+msgid "atan is undefined when both inputs are zero."
+msgstr "atan ist undefiniert, wenn beide Argumente Null sind."
+
+#: netlogo-core/src/main/agent/Agent.scala:105
+msgid "can't set {} variable {} to non-{} {}"
+msgstr ""
+
+#: netlogo-gui/src/main/window/UpdateModeChooser.scala:9
+msgid "change view update mode"
+msgstr "Aktualisierungsmodus der Ansicht ändern"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:60
+msgid "delete interface items ({}+4)"
+msgstr ""
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:41
+msgid "dt must be a number"
+msgstr "dt muss eine Zahl sein"
+
+#: netlogo-gui/src/main/sdm/gui/AggregateModelEditorToolBar.scala:43
+msgid "dt must be greater than 0"
+msgstr "dt muss größer als 0 sein"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:59
+msgid "edit interface items ({}+3)"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:59
+msgid "execute each combination this many times"
+msgstr "jede Kombination so oft ausführen"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:197
+msgid "executed after the experiment is finished"
+msgstr "ausgeführt nach Beendigung des Experiments"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:158
+msgid "executed at every step"
+msgstr "bei jedem Schritt ausgeführt"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:184
+msgid "executed at the end of each run"
+msgstr "am Ende eines jeden Laufs ausgeführt"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:145
+msgid "executed before each run begins"
+msgstr "ausgeführt, bevor jeder Lauf beginnt"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:132
+msgid "executed before the experiment begins"
+msgstr "werden vor Beginn des Experiments ausgeführt"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorEditor.scala:441
+msgid "expected a link breed"
+msgstr "Sorte der Verbindung erwartet"
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorEditor.scala:430
+msgid "expected a turtle or a who number"
+msgstr "Schildkröte oder eine Zahl aus einer who Abfrage erwartet"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:26
+msgid "experiment names must be unique"
+msgstr "Name des Experiments muss eindeutig sein"
+
+#: netlogo-gui/src/main/window/MonitorEditPanel.scala:50
+msgid "full precision is 17"
+msgstr "volle Genauigkeit: 17"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:222
+msgid "go commands"
+msgstr "Befehle beim Programmablauf"
+
+#: netlogo-gui/src/main/hubnet/server/gui/ControlCenter.scala:257
+msgid "h:mm:ss"
+msgstr "h:mm:ss"
+
+#: netlogo-gui/src/main/gl/view/Picker.scala:46
+#: netlogo-gui/src/main/window/View.java:459
+msgid "inspect globals"
+msgstr "Globale Variablen inspizieren"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:57
+msgid "interact with interface items ({}+1)"
+msgstr ""
+
+#: netlogo-gui/src/main/app/common/CommandLine.scala:25
+#: netlogo-gui/src/main/app/common/LinePrompt.scala:34
+#: netlogo-gui/src/main/window/ButtonWidget.scala:555
+msgid "links"
+msgstr "Verbindungen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:43
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:43
+msgid "maximum x coordinate for patches"
+msgstr "Maximum x-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:65
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:65
+msgid "maximum y coordinate for patches"
+msgstr "Maximum y-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:87
+msgid "maximum z coordinate for patches"
+msgstr "Maximum z-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:93
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:125
+msgid "measured in pixels"
+msgstr "gemessen in Pixeln"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:217
+msgid "metrics"
+msgstr "Metriken"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:116
+msgid ""
+"metrics will run when any of these reporters are true, for example, use the reporter"
+"\"ticks mod 3 = 0\" to run metrics every 3 ticks"
+msgstr ""
+
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:34
+msgid "min, increment, and max may be numbers or reporters"
+msgstr "Mininum, Inkrement und Maximum können Zahlen oder Reporter sein"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:32
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:32
+msgid "minimum x coordinate for patches"
+msgstr "Minimum x-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:54
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:54
+msgid "minimum y coordinate for patches"
+msgstr "Minimum y-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:76
+msgid "minimum z coordinate for patches"
+msgstr "Minimum z-Koordinate für Zellen"
+
+#: netlogo-gui/src/main/app/common/CommandLine.scala:22
+#: netlogo-gui/src/main/app/common/LinePrompt.scala:31
+#: netlogo-gui/src/main/window/ButtonWidget.scala:552
+msgid "observer"
+msgstr "Betrachter"
+
+#: netlogo-gui/src/main/window/WorldEditPanel2D.scala:103
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:135
+msgid "of labels on agents"
+msgstr "für Beschriftung der Agenten"
+
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:155
+#: netlogo-gui/src/main/window/WorldEditPanel3D.scala:165
+msgid "only affects 3D view"
+msgstr "betrifft nur die 3D-Ansicht"
+
+#: netlogo-gui/src/main/app/common/LinePrompt.scala:36
+msgid "or use Tab key"
+msgstr "oder Tabulator-Taste benutzen"
+
+#: netlogo-gui/src/main/app/common/HistoryPrompt.scala:51
+msgid "or use up and down arrow keys"
+msgstr "oder die Pfeiltasten Hoch und Runter nutzen"
+
+#: netlogo-gui/src/main/app/common/CommandLine.scala:24
+#: netlogo-gui/src/main/app/common/LinePrompt.scala:33
+#: netlogo-gui/src/main/window/ButtonWidget.scala:554
+msgid "patches"
+msgstr "Zellen"
+
+#: netlogo-gui/src/main/app/common/FindDialog.scala:256
+msgid "phrase not found"
+msgstr "Suchbegriff nicht gefunden"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:230
+msgid "post experiment commands"
+msgstr "Befehle nach dem Experiment"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:229
+msgid "post run commands"
+msgstr "Befehle nach dem Programmablauf"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:220
+msgid "pre experiment commands"
+msgstr "Befehle vor dem Experiment"
+
+#: netlogo-gui/src/main/prim/etc/_randomnormal.java:25
+msgid "random-normal's second input can't be negative."
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:219
+msgid "run metrics when"
+msgstr "Metriken ausführen sobald"
+
+#: netlogo-gui/src/main/app/interfacetab/InterfaceWidgetControls.scala:58
+msgid "select interface items ({}+2)"
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:221
+msgid "setup commands"
+msgstr "Befehle zur Einrichtung"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:209
+msgid "stop after this many steps (0 = no limit)"
+msgstr "nach so vielen Schritten anhalten (0 = keine Begrenzung)"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:227
+msgid "stop condition"
+msgstr "Bedingung für Anhalten"
+
+#: netlogo-core/src/main/nvm/Instruction.scala:14
+msgid "the observer"
+msgstr "ein Betrachter"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:171
+msgid "the run stops if this reporter becomes true"
+msgstr "der Programmablauf stoppt, sobald dieser Reporter wahr wird"
+
+#: netlogo-core/src/main/nvm/Instruction.scala:28
+msgid "this code can't be run by {}"
+msgstr ""
+
+#: netlogo-core/src/main/nvm/Instruction.scala:26
+msgid "this code can't be run by {}, only by {}"
+msgstr ""
+
+#: netlogo-gui/src/main/app/FileManager.scala:374
+msgid "this model"
+msgstr "diesem Modell"
+
+#: netlogo-gui/src/main/window/TickCounterLabel.scala:14
+msgid "ticks"
+msgstr "Zeittakte"
+
+#: netlogo-gui/src/main/app/common/CommandLine.scala:23
+#: netlogo-gui/src/main/app/common/LinePrompt.scala:32
+#: netlogo-gui/src/main/window/ButtonWidget.scala:553
+msgid "turtles"
+msgstr "Schildkröten"
+
+#: netlogo-gui/src/main/window/DummySliderEditPanel.scala:67
+#: netlogo-gui/src/main/window/SliderEditPanel.scala:78
+msgid "vertical?"
+msgstr "vertikal?"
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditPanel.scala:102
+msgid ""
+"when checked, metrics will run at every step, when unchecked, metrics will run at the end"
+"of the experiment or when any \"Run metrics when\" reporter is true"
+msgstr ""
+
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:103
+#: netlogo-gui/src/main/app/tools/AgentMonitorWindow.scala:108
+msgid "{} (dead)"
+msgstr ""
+
+#: netlogo-core/src/main/agent/Link.java:439
+#: netlogo-core/src/main/agent/Turtle.java:308
+#: netlogo-core/src/main/agent/Turtle.java:334
+#: netlogo-core/src/main/agent/Turtle.java:511
+msgid "{} breed does not own variable {}"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_report.java:25
+msgid "{} can only be used inside TO-REPORT."
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:179
+msgid "{} cannot be negative."
+msgstr ""
+
+#: netlogo-gui/src/main/lab/gui/ProtocolEditable.scala:181
+msgid "{} cannot be positive."
+msgstr ""
+
+#: parser-core/src/main/parse/CarefullyVisitor.scala:33
+msgid "{} cannot be used outside of CAREFULLY."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_incone.java:43
+#: netlogo-gui/src/main/prim/etc/_inconenowrap.java:41
+msgid "{} cannot take a negative angle."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_nvalues.scala:15
+msgid "{} cannot take a negative number."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_incone.java:39
+#: netlogo-gui/src/main/prim/etc/_inconenowrap.java:37
+#: netlogo-gui/src/main/prim/etc/_inradius.java:33
+#: netlogo-gui/src/main/prim/etc/_inradiusnowrap.java:35
+msgid "{} cannot take a negative radius."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_incone.java:47
+#: netlogo-gui/src/main/prim/etc/_inconenowrap.java:45
+msgid "{} cannot take an angle greater than 360."
+msgstr ""
+
+#: netlogo-gui/src/main/swing/QuickHelp.scala:76
+msgid ""
+"{} could not be found in the NetLogo Dictionary.\n"
+"Would you like to open the full NetLogo Dictionary?"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/_anyotherwith.java:35
+#: netlogo-gui/src/main/prim/_countotherwith.java:36
+#: netlogo-gui/src/main/prim/_countwith.java:36
+#: netlogo-gui/src/main/prim/_otherwith.java:43
+#: netlogo-gui/src/main/prim/_with.java:40
+#: netlogo-gui/src/main/prim/etc/_all.java:38
+msgid "{} expected a true/false value from {}, but got {} instead."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/_oneof.java:25
+#: netlogo-gui/src/main/prim/_oneof.java:57
+#: netlogo-gui/src/main/prim/_oneof.java:68
+#: netlogo-gui/src/main/prim/etc/_butfirst.java:29
+#: netlogo-gui/src/main/prim/etc/_butfirst.java:58
+#: netlogo-gui/src/main/prim/etc/_butlast.java:29
+#: netlogo-gui/src/main/prim/etc/_butlast.java:58
+msgid "{} got an empty list as input."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_butfirst.java:36
+#: netlogo-gui/src/main/prim/etc/_butfirst.java:49
+#: netlogo-gui/src/main/prim/etc/_butlast.java:36
+#: netlogo-gui/src/main/prim/etc/_butlast.java:49
+msgid "{} got an empty string as input."
+msgstr ""
+
+#: parser-core/src/main/parse/ExpressionParser.scala:191
+#: parser-core/src/main/parse/ExpressionParser.scala:526
+msgid ""
+"{} is an imported module, not a command or a reporter."
+"To use some X within {}, write {}:X."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_sublist.java:30
+msgid "{} is greater than the length of the input list ({})."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_sublist.java:24
+#: netlogo-gui/src/main/prim/etc/_substring.java:22
+msgid "{} is less than zero."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_sublist.java:27
+#: netlogo-gui/src/main/prim/etc/_substring.java:25
+msgid "{} is less than {}."
+msgstr ""
+
+#: netlogo-gui/src/main/compile/Backifier.scala:128
+msgid "{} is no longer a primitive, use {} instead."
+msgstr ""
+
+#: netlogo-core/src/main/agent/Patch.java:290
+#: netlogo-core/src/main/agent/Patch.java:306
+#: netlogo-core/src/main/agent/Turtle.java:292
+#: netlogo-core/src/main/agent/Turtle.java:380
+msgid "{} is not a double variable."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_stop.java:33
+#: netlogo-gui/src/main/prim/etc/_stop.java:45
+msgid "{} is not allowed inside TO-REPORT."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_diffuse.scala:37
+#: netlogo-gui/src/main/prim/etc/_diffuse4.scala:36
+msgid "{} is not in the range 0.0 to 1.0"
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_otherend.java:47
+msgid "{} is not linked by {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_substring.java:28
+msgid "{} is too big for {}, which is only of length {}."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_log.java:31
+msgid "{} isn't a valid base for a logarithm."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_insertitem.scala:16
+#: netlogo-gui/src/main/prim/etc/_item.java:27
+#: netlogo-gui/src/main/prim/etc/_item.java:55
+#: netlogo-gui/src/main/prim/etc/_item.java:69
+#: netlogo-gui/src/main/prim/etc/_removeitem.java:23
+#: netlogo-gui/src/main/prim/etc/_replaceitem.java:24
+msgid "{} isn't greater than or equal to zero."
+msgstr ""
+
+#: netlogo-core/src/main/agent/DimensionManagement.scala:109
+#: netlogo-core/src/main/agent/DimensionManagement.scala:126
+msgid "{} must be an odd number when the origin is in the center of the world."
+msgstr ""
+
+#: netlogo-core/src/main/agent/DimensionManagement.scala:104
+#: netlogo-core/src/main/agent/DimensionManagement.scala:121
+msgid "{} must be greater than or equal to 1."
+msgstr ""
+
+#: netlogo-gui/src/main/prim/etc/_report.java:33
+msgid "{} must be immediately inside a TO-REPORT."
+msgstr ""
