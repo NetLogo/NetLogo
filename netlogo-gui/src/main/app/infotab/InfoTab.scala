@@ -286,6 +286,10 @@ class InfoTab(getModelDir: () => String, resourceManager: ExternalResourceManage
     private var engine: Option[WebEngine] = None
     private var text = ""
 
+    private var autoscrollStartY   = 0
+    private var isAutoscrolling    = false
+    private var pageCursor: Cursor = null
+
     addKeyListener(new KeyAdapter {
       override def keyPressed(e: KeyEvent): Unit = {
         e.getKeyCode match {
@@ -323,33 +327,25 @@ class InfoTab(getModelDir: () => String, resourceManager: ExternalResourceManage
       }
     })
 
-    // middle-click autoscrolling, vertical only
-    private var autoscrollStartY = 0
-    private var autoscrolling = false
-
-    // the cursor most recently requested for this panel. the web view sets it from the page on every mouse move,
-    // so while autoscrolling it is only recorded here, and applied when autoscrolling ends.
-    private var pageCursor: Cursor = null
-
     override def setCursor(cursor: Cursor): Unit = {
-      if (autoscrolling) {
+      if (isAutoscrolling) {
         pageCursor = cursor
       } else {
         super.setCursor(cursor)
       }
     }
 
-    private val autoscrollTimer = new Timer(16, _ => {
-      Option(MouseInfo.getPointerInfo).foreach { info =>
-        val dy = (info.getLocation.y - autoscrollStartY) / 5
+    private val autoscrollTimer =
+      new Timer(16, _ => {
+        Option(MouseInfo.getPointerInfo).foreach {
+          info =>
+            val dy = (info.getLocation.y - autoscrollStartY) / 5
+            if (dy != 0) {
+              scrollBy(0, dy)
+            }
+        }
+      })
 
-        if (dy != 0)
-          scrollBy(0, dy)
-      }
-    })
-
-    // while autoscrolling, any key press, wheel scroll, or click elsewhere in the app ends it.
-    // clicks on this panel are handled by its own mouse listener, so the starting press is never seen here.
     private val autoscrollStopper: AWTEventListener = event => {
       event.getID match {
         case KeyEvent.KEY_PRESSED | MouseEvent.MOUSE_WHEEL =>
@@ -371,10 +367,10 @@ class InfoTab(getModelDir: () => String, resourceManager: ExternalResourceManage
         }
       }
 
-      // a plain middle click leaves autoscrolling on, but releasing after a drag ends it
       override def mouseReleased(e: MouseEvent): Unit = {
-        if (SwingUtilities.isMiddleMouseButton(e) && (e.getYOnScreen - autoscrollStartY) / 5 != 0)
+        if (SwingUtilities.isMiddleMouseButton(e) && (e.getYOnScreen - autoscrollStartY) / 5 != 0) {
           stopAutoscroll()
+        }
       }
     })
 
@@ -385,39 +381,33 @@ class InfoTab(getModelDir: () => String, resourceManager: ExternalResourceManage
     })
 
     addHierarchyListener(_ => {
-      if (!isShowing)
+      if (!isShowing) {
         stopAutoscroll()
+      }
     })
 
     private def startAutoscroll(y: Int): Unit = {
       autoscrollStartY = y
       pageCursor = if (isCursorSet) getCursor else null
-
       setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR))
+      isAutoscrolling = true
 
-      autoscrolling = true
-
-      Toolkit.getDefaultToolkit.addAWTEventListener(autoscrollStopper,
-        AWTEvent.KEY_EVENT_MASK | AWTEvent.MOUSE_EVENT_MASK | AWTEvent.MOUSE_WHEEL_EVENT_MASK)
-
+      val masks = AWTEvent.KEY_EVENT_MASK | AWTEvent.MOUSE_EVENT_MASK | AWTEvent.MOUSE_WHEEL_EVENT_MASK
+      Toolkit.getDefaultToolkit.addAWTEventListener(autoscrollStopper, masks)
       autoscrollTimer.start()
     }
 
     private def stopAutoscroll(): Unit = {
       if (autoscrollTimer.isRunning) {
         autoscrollTimer.stop()
-
         Toolkit.getDefaultToolkit.removeAWTEventListener(autoscrollStopper)
-
-        autoscrolling = false
-
+        isAutoscrolling = false
         setCursor(pageCursor)
       }
     }
 
     override def removeNotify(): Unit = {
       stopAutoscroll()
-
       super.removeNotify()
     }
 
