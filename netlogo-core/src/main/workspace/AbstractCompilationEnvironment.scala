@@ -10,8 +10,6 @@ import org.nlogo.api.{ DepSpec, FileIO, PackageManager => APIPM, PackageSpec, Pa
 import org.nlogo.core.ResolvedModule
 import org.nlogo.util.PathUtils
 
-import scala.util.matching.Regex
-
 trait AbstractCompilationEnvironment {
 
   def resolvePath(path: String): String
@@ -99,15 +97,10 @@ trait AbstractCompilationEnvironment {
   }
 
   private def readModuleVersion(from: PackageSpec, name: String): Option[DepSpec] = {
-    val depsRegex: Regex = """\s*dependencies\s*=\s*(.+)""".r
-
     val path: Path = APIPM.userPackagesPath.resolve(s"$from/package.ini")
 
     if (Files.exists(path)) {
-      Files.readString(path).split("\r?\n").collectFirst {
-        case depsRegex(deps) =>
-          deps.split(',').flatMap(DepSpec.parse)
-      }.flatMap(_.find(_.name == name))
+      PackageUtils.readDeps(Files.readString(path)).find(_.name == name)
     } else {
       None
     }

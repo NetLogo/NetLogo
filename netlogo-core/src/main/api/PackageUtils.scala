@@ -10,6 +10,7 @@ import scala.util.matching.Regex
 
 object PackageUtils {
   private val dirRegex: Regex = """(.+)-(\d+\.\d+\.\d+)""".r
+  private val depsRegex: Regex = """\s*dependencies\s*=\s*(.+)""".r
 
   def packageMatches(dir: File, name: String, spec: Option[DepSpec]): Boolean = {
     dir.getName match {
@@ -38,14 +39,24 @@ object PackageUtils {
     VersionSpec.parse(info.version).map(PackageSpec(info.codeName.toLowerCase, _)(dependencies))
   }
 
-  def createSpec(dir: File): Option[PackageSpec] = {
-    dir.getName match {
+  def createSpec(name: String): Option[PackageSpec] = {
+    name match {
       case dirRegex(name, version) =>
         VersionSpec.parse(version).map(PackageSpec(name.toLowerCase, _)(Seq()))
 
       case _ =>
         None
     }
+  }
+
+  def createSpec(dir: File): Option[PackageSpec] =
+    createSpec(dir.getName)
+
+  def readDeps(contents: String): Seq[DepSpec] = {
+    contents.split("\r?\n").collectFirst {
+      case depsRegex(deps) =>
+        deps.split(',').flatMap(DepSpec.parse).toSeq
+    }.getOrElse(Seq())
   }
 
   // this is the entry point for package dependency resolution. it operates exclusively on the abstract data structures
@@ -122,7 +133,7 @@ object VersionSpec {
 
 case class DepSpec(name: String, comp: VersionComp, version: VersionSpec) {
   def isValid(version: VersionSpec): Boolean =
-    comp.op(this.version, version)
+    comp.op(version, this.version)
 }
 
 object DepSpec {
