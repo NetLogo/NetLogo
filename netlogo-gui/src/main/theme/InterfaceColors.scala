@@ -207,6 +207,8 @@ object InterfaceColors {
   def modelsLibraryLeafSelected(): Color = theme.modelsLibraryLeafSelected
   def focus(): Color = theme.focus
   def focusAlternate(): Color = theme.focusAlternate
+  def progressBackground(): Color = theme.progressBackground
+  def progressForeground(): Color = theme.progressForeground
 }
 
 trait ColorTheme {
@@ -409,6 +411,8 @@ trait ColorTheme {
   def modelsLibraryLeafSelected: Color
   def focus: Color
   def focusAlternate: Color
+  def progressBackground: Color
+  def progressForeground: Color
 
   def colorizerTheme: ColorizerTheme
 }
@@ -584,6 +588,8 @@ object ClassicTheme extends ColorTheme {
   override def modelsLibraryLeafSelected: Color = Color.WHITE
   override def focus: Color = MediumBlue
   override def focusAlternate: Color = Color.BLACK
+  override def progressBackground: Color = Color.WHITE
+  override def progressForeground: Color = new Color(128, 255, 128)
 
   override def colorizerTheme: ColorizerTheme = ColorizerTheme.Light
 }
@@ -759,6 +765,8 @@ object LightTheme extends ColorTheme {
   override def modelsLibraryLeafSelected: Color = Color.WHITE
   override def focus: Color = MediumBlue
   override def focusAlternate: Color = Color.BLACK
+  override def progressBackground: Color = Color.WHITE
+  override def progressForeground: Color = new Color(128, 255, 128)
 
   override def colorizerTheme: ColorizerTheme = ColorizerTheme.Light
 }
@@ -934,6 +942,8 @@ object DarkTheme extends ColorTheme {
   override def modelsLibraryLeafSelected: Color = MediumGray
   override def focus: Color = Color.WHITE
   override def focusAlternate: Color = Color.WHITE
+  override def progressBackground: Color = LightGrayOutline2
+  override def progressForeground: Color = new Color(128, 255, 128)
 
   override def colorizerTheme: ColorizerTheme = ColorizerTheme.Dark
 }

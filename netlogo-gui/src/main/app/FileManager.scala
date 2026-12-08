@@ -2,26 +2,28 @@
 
 package org.nlogo.app
 
-import java.awt.{ Component, Container, FileDialog => AWTFileDialog }
+import java.awt.{ Component, Container, FileDialog => AWTFileDialog, Frame }
 import java.awt.event.KeyEvent
-import java.io.{ File, IOException }
+import java.io.{ File, FileOutputStream, IOException }
 import java.net.{ URI, URISyntaxException }
-import java.nio.file.{ Files, Paths }
+import java.nio.file.{ Files, Path, Paths }
+import java.util.zip.{ ZipEntry, ZipOutputStream }
 
 import scala.concurrent.{ ExecutionContext, Future }
-import scala.util.{ Failure, Try }
+import scala.util.{ Failure, Success, Try }
 
 import org.nlogo.analytics.Analytics
 import org.nlogo.core.{ LocaleContext, Model }
 import org.nlogo.api.{ AbstractModelLoader, Exceptions, FileIO, LibraryManager, ModelReader, ModelSaver, ModelType,
-                       Version }, ModelReader.{ emptyModelPath, modelSuffix }
+                       PackageVerifier, VerifyResult, Version }, ModelReader.{ emptyModelPath, modelSuffix }
 import org.nlogo.app.common.{ Actions, Dialogs, ExceptionCatchingAction, ModelConfig }, Actions.Ellipsis
 import org.nlogo.app.codetab.TemporaryCodeTab
 import org.nlogo.app.tools.{ ModelsLibraryDialog, NetLogoWebSaver }
 import org.nlogo.awt.{ Hierarchy, UserCancelException }
 import org.nlogo.fileformat.{ FailedConversionResult, SuccessfulConversion }
 import org.nlogo.fileformat.FileFormat.ModelConversion
-import org.nlogo.swing.{ BrowserLauncher, FileDialog, ModalProgressTask, OptionPane, UserAction }, UserAction.MenuAction
+import org.nlogo.swing.{ BrowserLauncher, FileDialog, ModalProgressTask, OptionPane, ProgressDialog, ProgressTracker,
+                         UserAction }, UserAction.MenuAction
 import org.nlogo.window.{ Events, FileController, GUIWorkspace, LabManagerInterface, ReconfigureWorkspaceUI },
                           Events.{ AboutToCloseFilesEvent, AboutToQuitEvent, AboutToSaveModelEvent, LoadModelEvent,
                                    LoadErrorEvent, ModelSavedEvent, OpenModelEvent }
@@ -161,6 +163,81 @@ object FileManager {
       if (choice != 2) {
         ModalProgressTask.onUIThread(frame, loc"Importing...", importTask(importPath, choice))
         exception.foreach(throw _)
+      }
+    }
+  }
+
+  class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
+    extends ExceptionCatchingAction(loc"Verify Package", parent) with MenuAction {
+
+    category = UserAction.FileCategory
+    group = UserAction.FileShareGroup
+    mnemonic = 'V'
+
+    override def action(): Unit = {
+      val frame: Frame = Hierarchy.getFrame(parent)
+
+      val root: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Package Root"))
+
+      val knownPackages: Map[String, Seq[String]] = {
+        workspace.getLibraryManager.getPackageInfos.groupBy(_.codeName).map { (name, infos) =>
+          (name, infos.map(_.version))
+        }
+      }
+
+      PackageVerifier.verify(root, workspace.getCompilationEnvironment, knownPackages) match {
+        case Success(VerifyResult(lock, size)) =>
+          val dest: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Destination Directory"))
+                      .resolve(s"${root.getFileName.toString}.zip")
+
+          val output = new ZipOutputStream(new FileOutputStream(dest.toFile))
+
+          val tracker = new ProgressTracker(tracker => {
+            var processed = 0L
+
+            Files.walk(root).forEach { path =>
+              if (!Files.isDirectory(path)) {
+                if (tracker.canceled)
+                  throw ProgressTracker.CanceledException
+
+                val bytes: Array[Byte] = Files.readAllBytes(path)
+
+                output.putNextEntry(new ZipEntry(root.relativize(path).toString))
+                output.write(bytes, 0, bytes.size)
+                output.closeEntry()
+
+                processed += bytes.size
+
+                tracker.setProgress((processed.toFloat / size).min(0.99f))
+              }
+            }
+
+            val bytes: Array[Byte] = lock.getBytes
+
+            output.putNextEntry(new ZipEntry("lockfile.json"))
+            output.write(bytes, 0, bytes.size)
+            output.closeEntry()
+
+            output.finish()
+            output.close()
+
+            tracker.setProgress(1)
+          }, () => {
+            output.close()
+
+            Files.deleteIfExists(dest)
+          })
+
+          new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker)
+
+          if (!tracker.canceled) {
+            new OptionPane(frame, loc"Bundling Complete", loc"Package verification and bundling complete!",
+                           OptionPane.Options.Ok, OptionPane.Icons.info)
+          }
+
+        case Failure(ex) =>
+          new OptionPane(frame, loc"Error", loc"Verification failed: ${ex.getMessage}", OptionPane.Options.Ok,
+                         OptionPane.Icons.error)
       }
     }
   }
@@ -559,6 +636,7 @@ class FileManager(app: App,
       new NewWindowAction(parent),
       new OpenAction(this, parent),
       new ModelsLibraryAction(this, parent, workspace.getLibraryManager),
+      new VerifyPackageAction(parent, workspace),
       new UploadToModelingCommonsAction(parent),
       new SaveAsNetLogoWebAction(this, workspace, modelSaver, parent),
       new ImportClientAction(this, workspace, parent),
