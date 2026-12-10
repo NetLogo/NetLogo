@@ -45,7 +45,7 @@ class MenuTests extends AnyFunSpec {
   // for some reason the action names have unprintable characters at the end, and the
   // test output looks nicer with those removed (Isaac B 10/30/25)
   private def cleanText(text: String): String =
-    text.replaceAll("[^\\x00-\\x7F]", "")
+    text.replaceAll("[^\\x00-\\x7F]+$", "")
 
   private def recurseMenu(tab: Component, comp: Component, path: Seq[String]): Unit = {
     comp match {
