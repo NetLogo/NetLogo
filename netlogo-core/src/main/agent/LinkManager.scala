@@ -117,10 +117,8 @@ class LinkManagerImpl[W <: World](world: W, linkFactory: LinkFactory[W]) extends
     world.links.clearDirected()
   }
 
-  def checkBreededCompatibility(unbreeded: Boolean): Boolean = {
-    val it = world.links.iterator
-    !it.hasNext || unbreeded == (it.next().asInstanceOf[Link].getBreed eq world.links)
-  }
+  def checkBreededCompatibility(unbreeded: Boolean): Boolean =
+    world.links.isEmpty || unbreeded == (world.links.first.asInstanceOf[Link].getBreed eq world.links)
 
   def createLink(src: Turtle, dest: Turtle, linkBreed: AgentSet): Link = {
     val link = linkFactory(world, src, dest, linkBreed)
