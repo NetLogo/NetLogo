@@ -176,7 +176,8 @@ object StructureParser {
                     results.procedures,
                     newResults.procedures,
                     renameMap,
-                    currentImport.filename
+                    currentImport.filename,
+                    currentImport.token
                   )
                   val newProcedureTokens = addProcedureTokenAliases(
                     results.procedureTokens,
@@ -250,7 +251,8 @@ object StructureParser {
     oldProcedures: ProceduresMap,
     newProcedures: ProceduresMap,
     renameMap: Map[String, String],
-    module: Option[String]
+    module: Option[String],
+    importToken: Token
   ): ProceduresMap = {
 
     val changedProcedures = newProcedures.removedAll(oldProcedures.keys)
@@ -268,9 +270,7 @@ object StructureParser {
     val oldProcedureKeys = oldProcedures.keys.toSet
 
     aliases.keys.find(x => oldProcedureKeys.contains(x)) match {
-      case Some(x) => {
-        exception(loc"There is already an imported procedure called ${x._1}", oldProcedures(x).nameToken)
-      }
+      case Some(x) => exception(loc"This import statement is attempting to bring in a procedure called ${x._1}, but another procedure with the same name already exists", importToken)
       case None => ()
     }
 
