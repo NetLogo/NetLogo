@@ -8,23 +8,24 @@ import javax.swing.JLabel
 
 import scala.concurrent.ExecutionContext
 
-import org.nlogo.api.LibraryManager
+import org.nlogo.api.{ AppInterface, LibraryManager }
 import org.nlogo.core.{ LibraryInfo, LocaleContext, Token }
 import org.nlogo.swing.{ BoxAlign, BoxColumn, BoxRow, CustomOptionPane, DialogButton, OptionPane, ProgressListener,
                          ScrollPane, TextArea, WindowAutomator, ZoomableBorder }
 import org.nlogo.theme.{ InterfaceColors, ThemeSync }
 
 class LibrariesDialog( parent:          Frame
+                     , app:             AppInterface
                      , manager:         LibraryManager
                      , recompile:       () => Unit
                      , tokenizeSource:  String => Iterator[Token]
                      , updateSource:    ((String) => String) => Unit
                      , extPathMappings: Map[String, Path]
-                     ) extends ToolDialog(parent, loc"Extensions") with ThemeSync {
+                     ) extends ToolDialog(parent, loc"Extensions and Packages") with ThemeSync {
 
   WindowAutomator.automate(this)
 
-  private lazy val tab             = new LibrariesTab("extensions", manager, status.setText, recompile, tokenizeSource,
+  private lazy val tab             = new LibrariesTab("extensions", this, app, manager, recompile, tokenizeSource,
                                                       updateSource, extPathMappings)
   private lazy val status          = new JLabel
   private lazy val libPathsButton  = new DialogButton(false, loc"View Conflicting Libraries", () => {

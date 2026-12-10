@@ -7,7 +7,7 @@ import java.awt.event.{ ActionEvent, KeyEvent }
 import java.nio.file.Path
 import javax.swing.{ AbstractAction, JDialog }
 
-import org.nlogo.api.{ AggregateManagerInterface, LibraryManager }
+import org.nlogo.api.{ AggregateManagerInterface, AppInterface, LibraryManager }
 import org.nlogo.app.common.AppTabsInterface
 import org.nlogo.app.interfacetab.WidgetPanel
 import org.nlogo.app.tools.{ LibrariesDialog, PreferencesDialog }
@@ -59,6 +59,7 @@ with MenuAction {
 }
 
 class OpenLibrariesDialog( frame:              Frame
+                         , app:                AppInterface
                          , libManager:         LibraryManager
                          , recompile:          () => Unit
                          , tokenizeSource:     String => Iterator[Token]
@@ -70,7 +71,7 @@ class OpenLibrariesDialog( frame:              Frame
   group    = ToolsSettingsGroup
   mnemonic = 'E'
 
-  def createDialog() = new LibrariesDialog(frame, libManager, recompile, tokenizeSource, updateSource,
+  def createDialog() = new LibrariesDialog(frame, app, libManager, recompile, tokenizeSource, updateSource,
                                            getExtPathMappings())
 
 }

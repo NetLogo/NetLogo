@@ -78,6 +78,9 @@ object ModelXMLLoader {
               )
             )), sections)
 
+          case ((model, sections), el @ XMLElement("extensions", _, _, _, _)) =>
+            (model.map(_.copy(extensions = el.getChildren("extension").map(_("name")))), sections)
+
           case ((model, sections), el @ XMLElement("modules", _, _, _, _)) =>
             (model.map(_.copy(modules = el.getChildren("module").map { el =>
               (ModuleDep(el.get("from"), el("name")), el("version"))
@@ -143,6 +146,20 @@ object ModelXMLLoader {
       }
 
       writer.endElement("resources")
+    }
+
+    if (model.extensions.nonEmpty) {
+      writer.startElement("extensions")
+
+      model.extensions.foreach { name =>
+        writer.startElement("extension")
+
+        writer.attribute("name", name.toLowerCase)
+
+        writer.endElement("extension")
+      }
+
+      writer.endElement("extensions")
     }
 
     if (model.modules.nonEmpty) {
