@@ -228,7 +228,7 @@ object FileManager {
             Files.deleteIfExists(dest)
           })
 
-          new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker)
+          new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker, true)
 
           if (!tracker.canceled) {
             new OptionPane(frame, loc"Bundling Complete", loc"Package verification and bundling complete!",

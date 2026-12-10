@@ -2,8 +2,9 @@
 
 package org.nlogo.swing
 
-import java.awt.{ Dimension, EventQueue, Frame, Graphics }
+import java.awt.{ Color, Dialog, Dimension, EventQueue, Graphics, LinearGradientPaint, Window }
 import java.awt.event.{ WindowAdapter, WindowEvent }
+import java.util.{ Timer, TimerTask }
 import javax.swing.{ JDialog, JLabel, JPanel, WindowConstants }
 
 import org.nlogo.core.LocaleContext
@@ -13,15 +14,26 @@ import scala.concurrent.{ ExecutionContext, Future }
 
 import Implicits.thunk2action
 
-class ProgressDialog(parent: Frame, title: String, message: String, tracker: ProgressTracker)
-  extends JDialog(parent, title, true) with ZoomableWindow(Option(parent)) with ThemeSync
-  with ProgressTracker.Listener {
+class ProgressDialog(parent: Window, title: String, message: String, tracker: ProgressTracker, determinate: Boolean)
+  extends JDialog(parent, title, Dialog.ModalityType.APPLICATION_MODAL) with ZoomableWindow(Option(parent))
+  with ThemeSync with ProgressTracker.Listener {
 
   private val messageLabel = new JLabel(message) with Zoomable
 
-  private val progress = new ProgressBar
+  private val progress = new ProgressBar(determinate)
 
   private val cancelButton = new DialogButton(true, loc"Cancel", () => tracker.cancel())
+
+  private val paintTimer = new Timer
+
+  if (!determinate) {
+    paintTimer.schedule(new TimerTask {
+      override def run(): Unit = {
+        revalidate()
+        repaint()
+      }
+    }, 16, 16)
+  }
 
   setContentPane(new BoxColumn(Seq(
     new BoxRow(messageLabel, BoxAlign.Center),
@@ -65,6 +77,9 @@ class ProgressDialog(parent: Frame, title: String, message: String, tracker: Pro
   }
 
   override def cancel(): Unit = {
+    paintTimer.cancel()
+    paintTimer.purge()
+
     EventQueue.invokeLater(() => {
       setVisible(false)
     })
@@ -79,7 +94,8 @@ class ProgressDialog(parent: Frame, title: String, message: String, tracker: Pro
   }
 }
 
-class ProgressBar extends JPanel with Transparent with PreferredSize with Zoomable {
+class ProgressBar(determinate: Boolean) extends JPanel with Transparent with PreferredSize with Zoomable {
+  private val start: Long = System.currentTimeMillis
   private var progress = 0f
 
   def setProgress(progress: Float): Unit = {
@@ -95,10 +111,22 @@ class ProgressBar extends JPanel with Transparent with PreferredSize with Zoomab
   override def paintComponent(g: Graphics): Unit = {
     val g2d = Utils.initGraphics2D(g)
 
-    g2d.setColor(InterfaceColors.progressBackground())
-    g2d.fillRoundRect(0, 0, getWidth, getHeight, getHeight, getHeight)
-    g2d.setColor(InterfaceColors.progressForeground())
-    g2d.fillRoundRect(0, 0, (getWidth * progress).toInt, getHeight, getHeight, getHeight)
+    val backgroundColor: Color = InterfaceColors.progressBackground()
+    val foregroundColor: Color = InterfaceColors.progressForeground()
+
+    if (determinate) {
+      g2d.setColor(backgroundColor)
+      g2d.fillRoundRect(0, 0, getWidth, getHeight, getHeight, getHeight)
+      g2d.setColor(foregroundColor)
+      g2d.fillRoundRect(0, 0, (getWidth * progress).toInt, getHeight, getHeight, getHeight)
+    } else {
+      val offset = (((System.currentTimeMillis - start) % 2000) / 2000f) * getWidth * 2 - getWidth
+
+      g2d.setPaint(new LinearGradientPaint(offset, getHeight / 2f, getWidth + offset, getHeight / 2f,
+                                           Array(0f, 0.5f, 1f),
+                                           Array(backgroundColor, foregroundColor, backgroundColor)))
+      g2d.fillRoundRect(0, 0, getWidth, getHeight, getHeight, getHeight)
+    }
   }
 }
 
