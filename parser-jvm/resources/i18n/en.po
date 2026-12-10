@@ -56,9 +56,17 @@ msgstr "Expected identifier between colons"
 msgid "Globals cannot be declared in a module"
 msgstr "Globals cannot be declared in a module"
 
-#: parser-core/src/main/parse/StructureCombinators.scala:135
+#: parser-core/src/main/parse/StructureCombinators.scala:143
 msgid "Identifier list contains duplicates"
 msgstr "Identifier list contains duplicates"
+
+#: parser-core/src/main/parse/StructureCombinators.scala:124
+msgid "Import paths may not contain \"..\""
+msgstr "Import paths may not contain \"..\""
+
+#: parser-core/src/main/parse/StructureCombinators.scala:123
+msgid "Import paths may not contain \".\""
+msgstr "Import paths may not contain \".\""
 
 #: parser-core/src/main/parse/StructureChecker.scala:85
 msgid "Import paths may not contain slash or the system path separator"
