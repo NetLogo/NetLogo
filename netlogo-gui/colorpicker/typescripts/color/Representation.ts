@@ -787,9 +787,13 @@ class HSLA implements Representation, HSLLike, HasAlpha {
 
   toGUI_HSLA(): GUI_HSLA {
 
-    const scalingFactor = 1 + (this.saturation / 100)
-    const y             = 100 - Math.min(100, this.lightness * scalingFactor)
-    const h             = this.hue / 360 * 100
+    const l      = this.lightness / 100
+    const s      = this.saturation / 100
+    const chroma = (1 - Math.abs(2 * l - 1)) * s
+    const v      = l + chroma / 2
+
+    const y = 100 * (1 - v)
+    const h = this.hue / 360 * 100
 
     return new GUI_HSLA(h, this.saturation, y, this.alpha)
 
