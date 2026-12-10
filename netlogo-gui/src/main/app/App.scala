@@ -844,7 +844,7 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
     val updateSource =
       (transform: (String) => String) =>
         tabManager.mainCodeTab.innerSource = transform(tabManager.mainCodeTab.innerSource)
-    new OpenLibrariesDialog( frame, workspace.getLibraryManager, compile
+    new OpenLibrariesDialog( frame, this, workspace.getLibraryManager, compile
                            , workspace.compiler.tokenizeWithWhitespace(_, workspace.getExtensionManager), updateSource
                            , () => workspace.getExtensionPathMappings())
   }

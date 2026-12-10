@@ -5,7 +5,7 @@ import java.nio.file.{ Files, FileVisitor, FileVisitResult, Path, Paths }
 
 import scala.util.{ Failure, Success }
 
-import org.nlogo.core.{ Femto, LiteralParser, Model }
+import org.nlogo.core.{ Femto, FrontEndInterface, LiteralParser, Model }
 import org.nlogo.api.{ NetLogoLegacyDialect, NetLogoThreeDDialect, Version }
 import org.nlogo.workspace.{ OpenModel, OpenModelFromURI, SaveModel },
   OpenModel.{ Controller => OpenModelController },
@@ -68,6 +68,8 @@ object ModelResaver {
   lazy val literalParser =
     Femto.scalaSingleton[LiteralParser]("org.nlogo.parse.CompilerUtilities")
 
+  private val frontEnd = Femto.scalaSingleton[FrontEndInterface]("org.nlogo.parse.FrontEnd")
+
   def resaveModel(modelPath: Path): Unit = {
     val ws = HeadlessWorkspace.newInstance
     try {
@@ -82,7 +84,9 @@ object ModelResaver {
         if (Version.is3D) NetLogoThreeDDialect
         else NetLogoLegacyDialect
       OpenModelFromURI(modelPath.toUri, controller, modelLoader, converter(dialect), Version).foreach { model =>
-        SaveModel(model, modelLoader, controller, ws, Version).map(_.apply()) match {
+        val modelWithExts: Model = model.copy(extensions = frontEnd.findExtensions(model.code))
+
+        SaveModel(modelWithExts, modelLoader, controller, ws, Version).map(_.apply()) match {
           case Some(Success(u)) =>
             println("resaved: " + u)
 

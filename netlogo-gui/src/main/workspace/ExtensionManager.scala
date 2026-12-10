@@ -71,6 +71,7 @@ object ExtensionManager {
     val extensionName  = data.extensionName
     val normalizedName = data.extensionName.toUpperCase(Locale.ENGLISH)
     val fileURL        = data.fileURL
+    val version        = data.version
     val modified: Long = data.modified
     val primManager: ExtensionPrimitiveManager = new ExtensionPrimitiveManager(extensionName)
     lazy val primCache = getPrimitivesFromJSON
@@ -364,6 +365,10 @@ class ExtensionManager(val app: Option[AppInterface], val workspace: ExtendableW
         jars -= nextJarContainer.fileURL
         nextJarContainer.unload(this)
       }
+    }
+
+    app.foreach { instance =>
+      instance.setModel(instance.getModel.copy(extensions = jars.values.map(_.extensionName).toSeq))
     }
   }
 

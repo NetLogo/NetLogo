@@ -2,7 +2,7 @@
 
 package org.nlogo.app.tools
 
-import java.awt.{ Component, Dimension, EventQueue, Font, Toolkit }
+import java.awt.{ Component, EventQueue, Font, Toolkit }
 import java.awt.event.KeyEvent
 import java.io.IOException
 import java.nio.file.Path
@@ -11,11 +11,11 @@ import javax.swing.{ Action, DefaultListModel, Icon, JLabel, JList, ListCellRend
 import javax.swing.border.LineBorder
 import javax.swing.event.{ AncestorEvent, AncestorListener, ListDataEvent, ListDataListener }
 
-import org.nlogo.api.{ LibraryInfoDownloader, LibraryManager, PackageDepException, Version }
-import org.nlogo.core.{ LibraryInfo, LibraryStatus, LocaleContext, Token, TokenType }
-import org.nlogo.swing.{ AutomationUtils, BoxAlign, BoxColumn, BoxRow, BrowserLauncher, Button, EmptyIcon,
-                         FilterableListModel, FocusUtils, HorizontalStrut, MaximumHeight, OptionPane, RichAction,
-                         ScrollPane, SwingWorker, TextArea, TextField, Utils, VerticalStrut, Zoomable, ZoomableBorder }
+import org.nlogo.api.{ AppInterface, LibraryInfoDownloader, LibraryManager, PackageDepException, Version }
+import org.nlogo.core.{ LibraryInfo, LibraryStatus, LocaleContext, Model, Token, TokenType }
+import org.nlogo.swing.{ AutomationUtils, BoxAlign, BoxColumn, BoxRow, BrowserLauncher, Button, CheckBox, EmptyIcon,
+                         FilterableListModel, FocusUtils, MaximumHeight, OptionPane, ProgressDialog, ProgressTracker,
+                         RichAction, ScrollPane, TextArea, TextField, Utils, VerticalStrut, Zoomable, ZoomableBorder }
 import org.nlogo.theme.{ InterfaceColors, ThemeSync }
 import org.nlogo.workspace.ModelsLibrary
 
@@ -84,8 +84,9 @@ object LibrariesTab {
 // this tab can be converted back to a `JTabbedPane` once other libraries are added, like code modules or models.
 // -JeremyB April 2019
 class LibrariesTab( category:        String
+                  , dialog:          LibrariesDialog
+                  , app:             AppInterface
                   , manager:         LibraryManager
-                  , updateStatus:    String => Unit
                   , recompile:       () => Unit
                   , tokenizeSource:  String => Iterator[Token]
                   , updateSource:    ((String) => String) => Unit
@@ -112,8 +113,6 @@ class LibrariesTab( category:        String
     }
   }
 
-  private val updateLists = () => manager.reloadMetadata()
-
   private val baseListModel = new DefaultListModel[LibraryInfo]
 
   EventQueue.invokeLater { () => libraries.toArray.foreach(elem => baseListModel.addElement(elem)) }
@@ -128,19 +127,15 @@ class LibrariesTab( category:        String
       }
   }
 
-  private val renderer = new CellRenderer
-
-  private val listModel   = new FilterableListModel(baseListModel, containsLib)
+  private val listModel   = new FilterableListModel(baseListModel, filterLibs)
   private val libraryList = new JList[LibraryInfo](listModel) with FocusUtils with Zoomable with ThemeSync {
-    setCellRenderer(renderer)
+    setCellRenderer(new CellRenderer)
 
     override def syncTheme(): Unit = {
       setBackground(InterfaceColors.dialogBackground())
       setFocusColor(InterfaceColors.focus())
     }
   }
-
-  private var actionIsInProgress = false
 
   val updateAllAction: Action =
     RichAction(loc"Update All") { _ =>
@@ -152,10 +147,7 @@ class LibrariesTab( category:        String
           map(listModel.getElementAt).
           filter(_.status == LibraryStatus.CanUpdate)
 
-      numOperatedLibs = libsToUpdate.length
-      updateMultipleOperationStatus("installing")
-
-      runAllWorkersAndThen("installing", install, libsToUpdate, multiple = true)(() => finishManagement())
+      perform(loc"Installing", libsToUpdate, wrappedInstall)
 
     }
 
@@ -165,54 +157,59 @@ class LibrariesTab( category:        String
 
   private val filterField = new TextField with MaximumHeight
 
-  private val libraryScroll = new ScrollPane(libraryList)
-
-  private val installButton = new Button(loc"Install", () => {
-    val installCheck = (lib: LibraryInfo) =>
-      lib.isVersionRequirementMet(Version.version) && lib.status != LibraryStatus.UpToDate
-    val uninstallCheck = (lib: LibraryInfo) => installCheck(lib) && lib.canUninstall
-    perform(loc"Uninstalling", uninstall, uninstallCheck, true)
-    perform(loc"Installing", wrappedInstall, installCheck, false)
-  }) {
-    override def getMaximumSize: Dimension =
-      new Dimension(Int.MaxValue, super.getMaximumSize.height)
+  private val extsCheck = new CheckBox(loc"Extensions", _ => listModel.refilter()) {
+    setSelected(true)
   }
 
-  private val addToCodeTabButton = new Button(loc"Add to Code Tab", () => {
-    updateSource { source =>
-      val (extensions, packages) = selectedValues.partition(_.isExtension) match {
-        case (exts, pkgs) => (exts.map(_.codeName).toSet, pkgs.map(_.codeName).toSet)
-      }
+  private val pkgsCheck = new CheckBox(loc"Packages", _ => listModel.refilter()) {
+    setSelected(true)
+  }
 
-      addExtsToSource(source, extensions, tokenizeSource) match {
-        case Some(newSource) =>
-          addPkgsToSource(newSource, packages)
+  private val libraryScroll = new ScrollPane(libraryList)
 
-        case _ =>
-          val message = loc"""|Failed to add selected extensions to the Code tab. Please ensure that\n
-                              |your code is formatted correctly before using this tool."""
+  private val addToModelButton = new Button(loc"Add to Model", () => {
+    val libs: Seq[LibraryInfo] = selectedValues.toSeq
 
-          new OptionPane(this, loc"Error", message, OptionPane.Options.Ok, OptionPane.Icons.error)
-
-          source
-      }
+    val toInstall: Seq[LibraryInfo] = libs.filter { lib =>
+      lib.isVersionRequirementMet(Version.version) && lib.status != LibraryStatus.UpToDate
     }
 
-    recompile()
+    val selected: Array[Int] = libraryList.getSelectedIndices
+
+    if (toInstall.isEmpty || perform(loc"Installing", toInstall, wrappedInstall)) {
+      updateSource { source =>
+        val (extensions, packages) = libs.partition(_.isExtension) match {
+          case (exts, pkgs) => (exts.map(_.codeName).toSet, pkgs.map(_.codeName).toSet)
+        }
+
+        addExtsToSource(source, extensions, tokenizeSource) match {
+          case Some(newSource) =>
+            addPkgsToSource(newSource, packages)
+
+          case _ =>
+            val message = loc"""|Failed to add selected extensions to the Code tab. Please ensure that\n
+                                |your code is formatted correctly before using this tool."""
+
+            new OptionPane(this, loc"Error", message, OptionPane.Options.Ok, OptionPane.Icons.error)
+
+            source
+        }
+      }
+
+      recompile()
+    }
+
+    updateSidebar()
+
+    EventQueue.invokeLater(() => {
+      libraryList.setSelectedIndices(selected)
+      libraryList.requestFocus()
+    })
   })
 
   private val homepageButton = new Button(loc"Homepage", () => {
     BrowserLauncher.openURI(LibrariesTab.this, selectedValue.homepage.toURI)
   })
-
-  private val uninstallButton = new Button(loc"Uninstall", () => {
-    perform(loc"Uninstalling", uninstall, _.canUninstall, false)
-  }) {
-    override def getMaximumSize: Dimension =
-      new Dimension(Int.MaxValue, super.getMaximumSize.height)
-  }
-
-  private val buttonStrut = new HorizontalStrut(6)
 
   private val info = new TextArea(2, 28) {
     setFocusable(false)
@@ -246,26 +243,15 @@ class LibrariesTab( category:        String
     info.setWrapStyleWord(true)
     info.setEditable(false)
 
-    val secondRow = new BoxRow(Seq(
-      addToCodeTabButton,
-      homepageButton
-    ), 6) with MaximumHeight
-
     add(new BoxRow(Seq(magIcon, filterField), 6))
+    add(new BoxRow(Seq(extsCheck, pkgsCheck), 6, BoxAlign.Start))
     add(new BoxRow(Seq(
       libraryScroll,
       new BoxColumn(Seq(
-        new BoxColumn(Seq(
-          new BoxRow(Seq(
-            installButton,
-            buttonStrut,
-            uninstallButton,
-          )) {
-            override def getMaximumSize: Dimension =
-              new Dimension(secondRow.getPreferredSize.width, getPreferredSize.height)
-          },
-          secondRow
-        ), 6),
+        new BoxRow(Seq(
+          addToModelButton,
+          homepageButton
+        ), 6) with MaximumHeight,
         new VerticalStrut(6),
         new BoxRow(Seq(installedVersionLabel, installedVersion)),
         new BoxRow(Seq(latestVersionLabel, latestVersion)),
@@ -317,8 +303,6 @@ class LibrariesTab( category:        String
     }
   })
 
-  private def actionableLibraries = selectedValues.filterNot((lib) => !lib.isVersionRequirementMet(Version.version) || lib.status == LibraryStatus.UpToDate)
-
   private def updateSidebar(): Unit = {
 
     if (selectedValue != null) { // It's `null` when the download fails --JAB (3/6/19)
@@ -343,54 +327,23 @@ class LibrariesTab( category:        String
       info.setText(infoText)
       info.select(0, 0)
 
-      addToCodeTabButton.setEnabled(selectedValues.forall(_.status != LibraryStatus.CanInstall))
-
-      installButton.setText(installButtonText)
-      installButton.setEnabled(LibraryInfoDownloader.enabled && actionableLibraries.length > 0)
-
-      uninstallButton.setEnabled(LibraryInfoDownloader.enabled && selectedValues.filter(_.status != LibraryStatus.CanInstall).exists(!_.bundled))
+      addToModelButton.setEnabled(selectedValues.exists(lib => !inModel(lib.codeName)))
       homepageButton.setEnabled(numSelected == 1)
-
-      val installToolTip = if (numSelected == 1) selectedValue.downloadURL.toString else null
-      installButton.setToolTipText(installToolTip)
 
       val homepageToolTip = if (numSelected == 1) selectedValue.homepage.toString else null
       homepageButton.setToolTipText(homepageToolTip)
 
-      updateInstallationPanel()
-
     } else {
-      Seq(installButton, uninstallButton, addToCodeTabButton, homepageButton).foreach(_.setEnabled(false))
-
-      installButton.setVisible(true)
-      uninstallButton.setVisible(false)
-      buttonStrut.setVisible(false)
+      addToModelButton.setEnabled(false)
+      homepageButton.setEnabled(false)
 
       info.setText("")
       info.select(0, 0)
     }
 
-  }
+    revalidate()
+    repaint()
 
-  private def updateInstallationPanel() = {
-    installButton.setVisible(!actionIsInProgress && !selectedValues.forall(_.status == LibraryStatus.UpToDate))
-    uninstallButton.setVisible(!actionIsInProgress && selectedValues.exists(_.status != LibraryStatus.CanInstall))
-    buttonStrut.setVisible(installButton.isVisible && uninstallButton.isVisible)
-  }
-
-  private def installButtonText: String =
-    if (actionableLibraries.forall(_.status == LibraryStatus.CanInstall)) {
-      loc"Install"
-    } else if (actionableLibraries.forall(_.status == LibraryStatus.CanUpdate)) {
-      loc"Update"
-    } else {
-      loc"Update / Install"
-    }
-
-  private def finishManagement(): Unit = {
-    updateSidebar()
-    recompile()
-    ModelsLibrary.rootNode = None
   }
 
   private def numSelected:   Int         = libraryList.getSelectedIndices.length
@@ -401,9 +354,11 @@ class LibrariesTab( category:        String
     libraryList.getSelectedValuesList.asScala
   }
 
-  private def wrappedInstall(lib: LibraryInfo) =
+  private def wrappedInstall(lib: LibraryInfo): Boolean = {
     try {
       install(lib)
+
+      true
     } catch {
       case ex: IOException =>
         val message = loc"""|We couldn't download ${lib.downloadURL}.\n
@@ -413,53 +368,68 @@ class LibrariesTab( category:        String
 
         new OptionPane(this, loc"Error", message, OptionPane.Options.Ok, OptionPane.Icons.error)
 
+        false
+
       case PackageDepException(parent, parentVersion, child, childVersion) =>
         new OptionPane(this, loc"Error",
                        loc"""Failed to locate package "$child", a required dependency of package "$parent".""",
                        OptionPane.Options.Ok, OptionPane.Icons.error)
-    }
 
-  private def containsLib(info: LibraryInfo, text: String): Boolean =
-    s"${info.name}${info.shortDescription}".toLowerCase.contains(text.toLowerCase)
-
-  // the `silent` parameter prevents recompilation during a multi-step action such as uninstalling
-  // and then reinstalling an extension (Isaac B 9/2/25)
-  private def perform(opName: String, fn: LibraryInfo => Unit, checkIsTarget: LibraryInfo => Boolean,
-                      silent: Boolean) = {
-    if (numSelected == 1) {
-      updateSingleOperationStatus(opName, selectedValue.name)
-      actionIsInProgress = true
-      new Worker(opName, fn, selectedValue, multiple = false, () => {
-        actionIsInProgress = false
-
-        if (!silent)
-          finishManagement()
-      }).execute()
-    } else {
-      val libs = selectedValues.filter(checkIsTarget).toSeq
-      numOperatedLibs = libs.length
-      updateMultipleOperationStatus(opName)
-      runAllWorkersAndThen(opName, fn, libs, multiple = true)(() => {
-        if (!silent)
-          finishManagement()
-      })
+        false
     }
   }
 
-  private var numOperatedLibs = 0
-  private def updateMultipleOperationStatus(operation: String) =
-    updateStatus(s"$operation ${Int.box(numOperatedLibs)} ${category.toLowerCase}...")
+  private def filterLibs(info: LibraryInfo, text: String): Boolean = {
+    ((info.isExtension && extsCheck.isSelected) || (!info.isExtension && pkgsCheck.isSelected)) &&
+      s"${info.name}${info.shortDescription}".toLowerCase.contains(text.toLowerCase)
+  }
 
-  private def updateSingleOperationStatus(operation: String, libName: String) =
-    updateStatus(s"$operation $libName...")
+  private def inModel(name: String): Boolean = {
+    val model: Model = app.getModel
+
+    model.extensions.contains(name) || model.modules.exists(_._1.name == name)
+  }
+
+  private def perform(opName: String, libs: Seq[LibraryInfo], fn: LibraryInfo => Boolean): Boolean = {
+    val category: String = {
+      val exts: Int = libs.count(_.isExtension)
+
+      if (exts == libs.size) {
+        if (exts == 1) {
+          loc"extension"
+        } else {
+          loc"extensions"
+        }
+      } else if (exts == 0) {
+        if (libs.size == 1) {
+          loc"package"
+        } else {
+          loc"packages"
+        }
+      } else {
+        loc"libraries"
+      }
+    }
+
+    val tracker = new ProgressTracker(tracker => {
+      libs.forall(fn)
+
+      // reload extension sample models (Isaac B 12/11/26)
+      ModelsLibrary.rootNode = None
+
+      tracker.setProgress(1)
+    }, () => {})
+
+    new ProgressDialog(dialog, opName, loc"$opName ${libs.size} $category...", tracker, false)
+
+    !tracker.canceled
+  }
 
   private class CellRenderer extends BoxRow(6) with ListCellRenderer[LibraryInfo] {
     private val upToDateIcon: Icon = Utils.iconScaledWithColor(this, "/images/check.png", 24, 24,
                                                                () => InterfaceColors.checkFilled())
     private val warningIcon: Icon = Utils.iconScaledWithColor(this, "/images/exclamation-triangle.png", 24, 24,
                                                               () => InterfaceColors.warningIcon())
-    private val canUpdateIcon: Icon = Utils.iconScaledWithColor(this, "/images/update.png", 24, 24,
-                                                                () => InterfaceColors.updateIcon())
     private val noIcon: Icon = new EmptyIcon(this, 24, 24)
 
     private val iconLabel = new JLabel
@@ -509,16 +479,15 @@ class LibrariesTab( category:        String
       this
     }
 
-    private def statusIcon(status: LibraryStatus, extName: String): Icon =
-      if (!extPathMappings.contains(extName)) {
-        status match {
-          case LibraryStatus.UpToDate   => upToDateIcon
-          case LibraryStatus.CanUpdate  => canUpdateIcon
-          case LibraryStatus.CanInstall => noIcon
-        }
-      } else {
+    private def statusIcon(status: LibraryStatus, extName: String): Icon = {
+      if (extPathMappings.contains(extName)) {
         warningIcon
+      } else if (inModel(extName)) {
+        upToDateIcon
+      } else {
+        noIcon
       }
+    }
 
     private def categoryIcon(extension: Boolean): Icon = {
       if (extension) {
@@ -529,60 +498,18 @@ class LibrariesTab( category:        String
     }
   }
 
-  private class Worker( operation: String, fn: LibraryInfo => Unit
-                      , lib: LibraryInfo, multiple: Boolean
-                      , callback: () => Unit = () => ()) extends SwingWorker[Any, Any] {
-
-    private val indices = libraryList.getSelectedIndices
-
-    updateSidebar()
-
-    override def doInBackground() = fn(lib)
-    override def onComplete() = {
-      updateLists()
-      if (multiple && numOperatedLibs > 1) {
-        // This happens (gets queued) on the EDT, so there are no shared-state threading issues -- EL 2018-07-01
-        numOperatedLibs -= 1
-        updateMultipleOperationStatus(operation)
-      } else {
-        updateStatus(null)
-      }
-      callback()
-      EventQueue.invokeLater(() => libraryList.setSelectedIndices(indices))
-    }
-
-  }
-
-  // Intended as JavaScript's `Promise.all` --JAB (3/2/19)
-  private def runAllWorkersAndThen(operation: String, task: LibraryInfo => Unit, libs: Seq[LibraryInfo], multiple: Boolean)
-                                  (callback: () => Unit): Unit = {
-
-    var numRemaining = numOperatedLibs
-    val cb = {
-      () =>
-        numRemaining -= 1
-        if (numRemaining == 0) {
-          actionIsInProgress = false
-          callback()
-        }
-    }
-
-    actionIsInProgress = true
-    libs.map(new Worker(operation, task, _, multiple = true, cb)).foreach(_.execute)
-
-  }
-
   override def syncTheme(): Unit = {
     filterField.syncTheme()
+
+    extsCheck.setForeground(InterfaceColors.dialogText())
+    pkgsCheck.setForeground(InterfaceColors.dialogText())
 
     libraryScroll.setBackground(InterfaceColors.dialogBackground())
 
     libraryList.syncTheme()
 
-    installButton.syncTheme()
-    addToCodeTabButton.syncTheme()
+    addToModelButton.syncTheme()
     homepageButton.syncTheme()
-    uninstallButton.syncTheme()
 
     installedVersionLabel.setForeground(InterfaceColors.dialogText())
     latestVersionLabel.setForeground(InterfaceColors.dialogText())

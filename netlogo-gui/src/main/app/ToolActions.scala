@@ -11,7 +11,7 @@ import javax.swing.{ AbstractAction, JDialog }
 
 import scala.util.{ Failure, Success }
 
-import org.nlogo.api.{ AggregateManagerInterface, LibraryManager, PackageVerifier, VerifyResult }
+import org.nlogo.api.{ AggregateManagerInterface, AppInterface, LibraryManager, PackageVerifier, VerifyResult }
 import org.nlogo.app.common.{ AppTabsInterface, ExceptionCatchingAction }
 import org.nlogo.app.interfacetab.WidgetPanel
 import org.nlogo.app.tools.{ LibrariesDialog, PreferencesDialog }
@@ -63,6 +63,7 @@ with MenuAction {
 }
 
 class OpenLibrariesDialog( frame:              Frame
+                         , app:                AppInterface
                          , libManager:         LibraryManager
                          , recompile:          () => Unit
                          , tokenizeSource:     String => Iterator[Token]
@@ -74,7 +75,7 @@ class OpenLibrariesDialog( frame:              Frame
   group    = ToolsSettingsGroup
   mnemonic = 'E'
 
-  def createDialog() = new LibrariesDialog(frame, libManager, recompile, tokenizeSource, updateSource,
+  def createDialog() = new LibrariesDialog(frame, app, libManager, recompile, tokenizeSource, updateSource,
                                            getExtPathMappings())
 
 }
@@ -215,7 +216,7 @@ class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
           Files.deleteIfExists(dest)
         })
 
-        new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker)
+        new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker, true)
 
         if (!tracker.canceled) {
           new OptionPane(frame, loc"Bundling Complete", loc"Package verification and bundling complete!",
