@@ -43,6 +43,12 @@ extends AgentSet(kind, printName) {
     true
   }
 
+  // this is a helper for checking link breed compatibility, which just needs to check some arbitrary agent in the set,
+  // without constructing a new iterator or shufflerator. without this helper, the check is O(n) on the number of links
+  // in the world. (Isaac B 12/10/26)
+  def first: Agent =
+    _agents.values.iterator.next()
+
   def getAgent(id: AnyRef): Agent =
     _agents.get(id)
 
