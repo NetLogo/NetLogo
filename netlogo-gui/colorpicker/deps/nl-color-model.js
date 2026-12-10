@@ -87,7 +87,7 @@ const colorToRGB = (num) => {
 
 // (Number, Number, Number, Number, Number, Number) => Number
 const colorDistance = (r1, g1, b1, r2, g2, b2) => {
-  const rMean = r1 + Math.floor(r2 / 2);
+  const rMean = Math.floor((r1 + r2) / 2);
   const rDiff = r1 - r2;
   const gDiff = g1 - g2;
   const bDiff = b1 - b2;
