@@ -217,7 +217,9 @@ abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
     if (e.sourceOwner == this) {
       errorLabel.setError(Option(e.error), headerSource.length)
       compileButton.setEnabled(true)
-      setProgram()
+
+      if (e.error == null)
+        setProgram()
     }
   }
 
