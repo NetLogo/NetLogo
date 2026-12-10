@@ -125,8 +125,10 @@ export class Picker {
 
     const hsla = repr.toGUI_HSLA()
 
+    const x = (hsla.lightness <= 0.805 || hsla.lightness >= 97.6) ? 0 : hsla.saturation
+
     this.setHue(hsla.hue)
-    this.setSwatchCoords(hsla.saturation, hsla.lightness)
+    this.setSwatchCoords(x, hsla.lightness)
     this.setAlpha(hsla.alpha)
 
   }
