@@ -3,21 +3,27 @@
 package org.nlogo.app
 
 import java.awt.Desktop
-import java.awt.desktop.{ AboutHandler, AboutEvent, OpenFilesEvent, OpenFilesHandler, PreferencesEvent,
-                          PreferencesHandler, QuitEvent, QuitHandler, QuitResponse }
+import java.awt.desktop.{ AboutHandler, AboutEvent, OpenFilesEvent, OpenFilesHandler, OpenURIEvent, OpenURIHandler,
+                          PreferencesEvent, PreferencesHandler, QuitEvent, QuitHandler, QuitResponse }
 
 import org.nlogo.util.{ AppHandler, Application }
 
 class MacHandler extends AppHandler {
   private var app: Option[Application] = None
-  private var openLater: String = ""
+  private var actions = Seq[Application => Unit]()
 
   locally {
     val application: Desktop = Desktop.getDesktop
 
     application.setOpenFileHandler(new OpenFilesHandler {
       override def openFiles(e: OpenFilesEvent): Unit = {
-        doOpen(e.getFiles.get(0).getAbsolutePath)
+        doAction(_.handleOpenPath(e.getFiles.get(0).getAbsolutePath))
+      }
+    })
+
+    application.setOpenURIHandler(new OpenURIHandler {
+      override def openURI(e: OpenURIEvent): Unit = {
+        doAction(_.handleLinkAction(e.getURI.toString))
       }
     })
 
@@ -43,17 +49,16 @@ class MacHandler extends AppHandler {
   override def ready(app: Application): Unit = {
     this.app = Option(app)
 
-    if (openLater.trim.nonEmpty)
-      doOpen(openLater)
+    actions.foreach(_(app))
   }
 
-  private def doOpen(path: String): Unit = {
+  private def doAction(action: Application => Unit): Unit = {
     app match {
       case Some(instance) =>
-        instance.handleOpenPath(path)
+        action(instance)
 
       case _ =>
-        openLater = path
+        actions = actions :+ action
     }
   }
 }

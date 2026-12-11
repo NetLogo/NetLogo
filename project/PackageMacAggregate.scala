@@ -85,6 +85,7 @@ object PackageMacAggregate {
         , "type"      -> "NetLogo Module"
         ).asJava
       )
+      , "registerURL"         -> Boolean.box(true)
       , "iconFile"            -> s"NetLogo $version.icns"
       , "packageID"           -> "APPLnLo1"
       , "version"             -> version
@@ -106,6 +107,7 @@ object PackageMacAggregate {
         , "type"      -> "NetLogo 3D Model"
         ).asJava
       )
+      , "registerURL"         -> Boolean.box(false)
       , "iconFile"            -> s"NetLogo 3D $version.icns"
       , "packageID"           -> "APPLnLo1"
       , "version"             -> version
@@ -116,6 +118,7 @@ object PackageMacAggregate {
       , "bundleName"       -> "HubNet Client"
       , "bundleSignature"  -> "????"
       , "fileAssociations" -> Array()
+      , "registerURL"         -> Boolean.box(false)
       , "iconFile"         -> s"HubNet Client $version.icns"
       , "packageID"        -> "APPL????"
       , "version"          -> version
@@ -132,6 +135,7 @@ object PackageMacAggregate {
         , "type"      -> "BehaviorSearch Model"
         ).asJava
       )
+      , "registerURL"         -> Boolean.box(false)
       , "iconFile"            -> s"BehaviorSearch $version.icns"
       , "packageID"           -> "APPL????"
       , "version"             -> version

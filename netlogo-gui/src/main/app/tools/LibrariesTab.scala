@@ -303,6 +303,15 @@ class LibrariesTab( category:        String
     }
   })
 
+  def selectLibrary(name: String): Unit = {
+    filterField.setText(name)
+
+    EventQueue.invokeLater(() => {
+      libraryList.setSelectedIndex(0)
+      libraryList.requestFocus()
+    })
+  }
+
   private def updateSidebar(): Unit = {
 
     if (selectedValue != null) { // It's `null` when the download fails --JAB (3/6/19)

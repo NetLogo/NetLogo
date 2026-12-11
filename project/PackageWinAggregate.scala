@@ -131,7 +131,8 @@ object PackageWinAggregate {
           "componentGuid"         -> archUUIDs("hubNetClientExecutableId"),
           "desktopShortcutId"     -> archUUIDs("HubNetClientDesktopShortcutId"),
           "startMenuShortcutId"   -> archUUIDs("HubNetClientStartMenuShortcutId"),
-          "hasFileAssociation"    -> Boolean.box(false)
+          "hasFileAssociation"    -> Boolean.box(false),
+          "registerURL"           -> Boolean.box(false)
         ).asJava,
         Map(
           "componentFriendlyName" -> "NetLogo",
@@ -165,6 +166,7 @@ object PackageWinAggregate {
               "type"      -> "NetLogo Module"
             ).asJava
           ),
+          "registerURL" -> Boolean.box(true),
           "launchArgs" -> """--launch "%1""""
         ).asJava,
         Map[String, AnyRef](
@@ -189,6 +191,7 @@ object PackageWinAggregate {
               "type"      -> "NetLogo 3D Model"
             ).asJava
           ),
+          "registerURL" -> Boolean.box(false),
           "launchArgs" -> """--launch "%1""""
         ).asJava,
         Map[String, AnyRef](
@@ -208,6 +211,7 @@ object PackageWinAggregate {
               "type"      -> "BehaviorSearch Experiment"
             ).asJava
           ),
+          "registerURL" -> Boolean.box(false),
           "launchArgs" -> """"%1""""
         ).asJava
       )

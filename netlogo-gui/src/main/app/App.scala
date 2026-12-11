@@ -83,6 +83,7 @@ object App {
   case class CommandLineArgs(
     launch: Boolean = false,
     model: Option[ModelArgType] = None,
+    loadAction: Option[App => Unit] = None,
     logEvents: Option[String] = None,
     logDirectory: Option[String] = None,
     popOutCodeTab: Boolean = false,
@@ -310,18 +311,22 @@ object App {
           // Previously we've just ignored unknown parameters, but that seems wrong to me.  ~Forrest (2/12/2009)
           System.err.println("Error: Unknown command line argument: " + token)
 
-        case token => // we assume it's a filename to "launch"
-          require(current.model.isEmpty,
-                  loc"Error parsing command line arguments: you can only specify one model to open at startup.")
+        case token => // we assume it's either an action from a link or a filename to "launch"
+          if (token.startsWith("netlogo://")) {
+            current = current.copy(loadAction = Some(_.handleLinkAction(token)))
+          } else {
+            require(current.model.isEmpty,
+                    loc"Error parsing command line arguments: you can only specify one model to open at startup.")
 
-          val file = new File(token)
+            val file = new File(token)
 
-          // Best to check if the file exists here, because after the GUI thread has started,
-          // NetLogo just hangs with the splash screen showing if file doesn't exist. ~Forrest (2/12/2009)
-          require(file.exists, loc"""|Model file was not found at "$token". Double check the path given; the model may
-                                     |have been moved or deleted.""")
+            // Best to check if the file exists here, because after the GUI thread has started,
+            // NetLogo just hangs with the splash screen showing if file doesn't exist. ~Forrest (2/12/2009)
+            require(file.exists, loc"""|Model file was not found at "$token". Double check the path given; the model may
+                                      |have been moved or deleted.""")
 
-          current = current.copy(launch = true, model = Some(ModelArgType.Model(file.getAbsolutePath)))
+            current = current.copy(launch = true, model = Some(ModelArgType.Model(file.getAbsolutePath)))
+          }
       }
     }
 
@@ -703,6 +708,8 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
         Analytics.setPreference(NetLogoPreferences.getBoolean("sendAnalytics", false))
         Analytics.appStart(Version.versionNumberNo3D, Version.is3D)
       }
+
+      args.loadAction.foreach(_(this))
     } catch {
       case ex: Throwable => StartupError.report(ex)
     }
@@ -1223,6 +1230,15 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
       case ex: UserCancelException => org.nlogo.api.Exceptions.ignore(ex)
       case ex: java.io.IOException =>
         new OptionPane(frame, loc"Error", ex.getMessage, OptionPane.Options.Ok, OptionPane.Icons.error)
+    }
+  }
+
+  override def handleLinkAction(action: String): Unit = {
+    action match {
+      case s"netlogo://libraries/$name" =>
+        openLibrariesDialog.openToLibrary(name.stripSuffix("/"))
+
+      case _ =>
     }
   }
 
