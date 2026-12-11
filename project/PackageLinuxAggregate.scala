@@ -30,7 +30,8 @@ object PackageLinuxAggregate {
         "version" -> s"NetLogo-$version",
         "launchers" -> launchers.map { launcher =>
           Map("name" -> launcher.name, "display-name" -> s"${launcher.name} $version",
-              "path-name" -> s"${launcher.name}-$version", "icon" -> launcher.icon).asJava
+              "path-name" -> s"${launcher.name}-$version", "icon" -> launcher.icon,
+              "register-url" -> Boolean.box(launcher.isInstanceOf[NetLogoLauncher])).asJava
         }.asJava
       ))
     }

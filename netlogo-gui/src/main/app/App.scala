@@ -8,9 +8,10 @@ import java.awt.{ BorderLayout, Dimension, EventQueue, Frame, KeyboardFocusManag
 import java.awt.datatransfer.DataFlavor
 import java.awt.dnd.{ DropTarget, DropTargetDragEvent, DropTargetDropEvent, DropTargetEvent, DropTargetListener }
 import java.awt.event.{ ActionListener, ActionEvent }
-import java.io.File
+import java.io.{ File, InputStream }
 import java.lang.ProcessHandle
-import java.net.{ ConnectException, URI }
+import java.net.{ ConnectException, HttpURLConnection, URI, URL }
+import java.nio.file.{ Files, Path, Paths }
 import java.util.{ List => JList, Locale }
 import java.util.concurrent.TimeoutException
 import javax.swing.{ JFrame, JMenu, ToolTipManager }
@@ -47,7 +48,7 @@ import org.nlogo.render.Renderer
 import org.nlogo.sdm.gui.{ GUIAggregateManager, NLogoGuiSDMFormat, NLogoThreeDGuiSDMFormat, SDMGuiAutoConvertable }
 import org.nlogo.shape.editor.{ LinkShapeManagerDialog, TurtleShapeManagerDialog }
 import org.nlogo.swing.{ AppUtils, BrowserLauncher, DropdownOptionPane, FileDialog, InputOptionPane, Menu, OptionPane,
-                         Positioning, PrinterManager, UserAction, WindowAutomator },
+                         Positioning, PrinterManager, ProgressDialog, ProgressTracker, UserAction, WindowAutomator },
   UserAction.{ ActionCategoryKey, EditCategory, FileCategory, HelpCategory, MenuAction, ToolsCategory }
 import org.nlogo.theme.{ DarkTheme, InterfaceColors, LightTheme, ThemeSync }
 import org.nlogo.util.{ AppHandler, Application }
@@ -83,6 +84,7 @@ object App {
   case class CommandLineArgs(
     launch: Boolean = false,
     model: Option[ModelArgType] = None,
+    loadAction: Option[App => Unit] = None,
     logEvents: Option[String] = None,
     logDirectory: Option[String] = None,
     popOutCodeTab: Boolean = false,
@@ -310,18 +312,22 @@ object App {
           // Previously we've just ignored unknown parameters, but that seems wrong to me.  ~Forrest (2/12/2009)
           System.err.println("Error: Unknown command line argument: " + token)
 
-        case token => // we assume it's a filename to "launch"
-          require(current.model.isEmpty,
-                  loc"Error parsing command line arguments: you can only specify one model to open at startup.")
+        case token => // we assume it's either an action from a link or a filename to "launch"
+          if (token.startsWith("netlogo://")) {
+            current = current.copy(loadAction = Some(_.handleLinkAction(new URI(token))))
+          } else {
+            require(current.model.isEmpty,
+                    loc"Error parsing command line arguments: you can only specify one model to open at startup.")
 
-          val file = new File(token)
+            val file = new File(token)
 
-          // Best to check if the file exists here, because after the GUI thread has started,
-          // NetLogo just hangs with the splash screen showing if file doesn't exist. ~Forrest (2/12/2009)
-          require(file.exists, loc"""|Model file was not found at "$token". Double check the path given; the model may
-                                     |have been moved or deleted.""")
+            // Best to check if the file exists here, because after the GUI thread has started,
+            // NetLogo just hangs with the splash screen showing if file doesn't exist. ~Forrest (2/12/2009)
+            require(file.exists, loc"""|Model file was not found at "$token". Double check the path given; the model may
+                                      |have been moved or deleted.""")
 
-          current = current.copy(launch = true, model = Some(ModelArgType.Model(file.getAbsolutePath)))
+            current = current.copy(launch = true, model = Some(ModelArgType.Model(file.getAbsolutePath)))
+          }
       }
     }
 
@@ -703,6 +709,8 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
         Analytics.setPreference(NetLogoPreferences.getBoolean("sendAnalytics", false))
         Analytics.appStart(Version.versionNumberNo3D, Version.is3D)
       }
+
+      args.loadAction.foreach(_(this))
     } catch {
       case ex: Throwable => StartupError.report(ex)
     }
@@ -1227,6 +1235,24 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
     }
   }
 
+  override def handleLinkAction(uri: URI): Unit = {
+    uri.getPath match {
+      case s"/desktop/libraries/view" =>
+        openLibrariesDialog.openToLibrary(parseQuery(uri.getQuery))
+
+      case s"/desktop/file/open/url" =>
+        downloadAndOpen(parseQuery(uri.getQuery))
+
+      case _ =>
+    }
+  }
+
+  private def parseQuery(query: String): Map[String, String] = {
+    query.split("&").map(_.split("=")).collect {
+      case Array(key, value) => (key, value)
+    }.toMap
+  }
+
   override def handleQuit(): Unit = {
     App.removeAllInstances()
   }
@@ -1256,11 +1282,69 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
   }
 
   def openFromSource(source:String, path:String, modelType:ModelType): Unit ={
-    import java.nio.file.Paths
     dispatchThreadOrBust(
       try fileManager.openFromSource(Paths.get(path).toUri, source, modelType)
       catch { case ex:UserCancelException => org.nlogo.api.Exceptions.ignore(ex) })
   }
+
+  def downloadAndOpen(query: Map[String, String]): Unit = {
+    val url: URL = new URI(query("link")).toURL
+    val name: String = sanitizeName(query("name"))
+
+    if (new OptionPane(frame, loc"Confirm Download",
+                       loc"""|An external website is requesting to download and open a model from "${url.getHost}". Do
+                             |you trust this request?""",
+                       OptionPane.Options.YesNo, OptionPane.Icons.info).getSelectedIndex == 0) {
+      try {
+        val connection: HttpURLConnection = url.openConnection.asInstanceOf[HttpURLConnection]
+
+        connection.setConnectTimeout(5000)
+
+        val input: InputStream = connection.getInputStream
+
+        val length: Long = connection.getContentLength
+        var processed = 0L
+
+        var data = Array[Byte]()
+
+        val tracker = new ProgressTracker(tracker => {
+          while (processed < length) {
+            val bytes = input.readNBytes(1024)
+
+            data = data ++ bytes
+
+            processed += bytes.size
+
+            tracker.setProgress(processed.toFloat / length)
+          }
+
+          input.close()
+        }, () => {
+          input.close()
+        })
+
+        new ProgressDialog(frame, loc"Downloading", loc"Downloading model...", tracker, true)
+
+        if (!tracker.canceled) {
+          val path: Path = Paths.get(System.getProperty("user.home"), "Downloads", name)
+
+          Files.write(path, data)
+
+          EventQueue.invokeLater(() => {
+            fileManager.openFromPath(path.toString, ModelType.Normal, false)
+          })
+        }
+      } catch {
+        case ex =>
+          new OptionPane(frame, loc"Error", loc"Failed to download model: ${ex.getMessage}", OptionPane.Options.Ok,
+                         OptionPane.Icons.error)
+      }
+    }
+  }
+
+  // prevent filesystem traversal via model name from a URL (Isaac B 12/16/26)
+  private def sanitizeName(name: String): String =
+    "[/\\\\]|\\.\\.".r.replaceAllIn(name, "_")
 
   /**
    * Runs NetLogo commands and waits for them to complete.

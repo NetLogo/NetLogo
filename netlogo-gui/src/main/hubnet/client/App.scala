@@ -2,6 +2,8 @@
 
 package org.nlogo.hubnet.client
 
+import java.net.URI
+
 import org.nlogo.core.Femto
 import org.nlogo.api.{ DummyExtensionManager, NetLogoThreeDDialect, NetLogoLegacyDialect, Version }
 import org.nlogo.util.{ AppHandler, Application }
@@ -25,6 +27,7 @@ object App extends Application {
   }
 
   override def handleOpenPath(path: String): Unit = {}
+  override def handleLinkAction(uri: URI): Unit = {}
   override def handleShowPreferences(): Unit = {}
   override def handleShowAbout(): Unit = {}
   override def handleQuit(): Unit = {}
