@@ -25,6 +25,7 @@ object App extends Application {
   }
 
   override def handleOpenPath(path: String): Unit = {}
+  override def handleLinkAction(action: String): Unit = {}
   override def handleShowPreferences(): Unit = {}
   override def handleShowAbout(): Unit = {}
   override def handleQuit(): Unit = {}

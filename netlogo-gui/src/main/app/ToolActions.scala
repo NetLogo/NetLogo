@@ -65,14 +65,27 @@ class OpenLibrariesDialog( frame:              Frame
                          , tokenizeSource:     String => Iterator[Token]
                          , updateSource:       ((String) => String) => Unit
                          , getExtPathMappings: () => Map[String, Path]
-                         ) extends ShowDialogAction(loc"Extensions and Packages") with MenuAction {
+                         ) extends AbstractAction(loc"Extensions and Packages") with MenuAction with ThemeSync {
 
   category = ToolsCategory
   group    = ToolsSettingsGroup
   mnemonic = 'E'
 
-  def createDialog() = new LibrariesDialog(frame, app, libManager, recompile, tokenizeSource, updateSource,
-                                           getExtPathMappings())
+  lazy val dialog = new LibrariesDialog(frame, app, libManager, recompile, tokenizeSource, updateSource,
+                                        getExtPathMappings())
+
+  def openToLibrary(name: String): Unit = {
+    dialog.openToLibrary(name)
+  }
+
+  override def actionPerformed(e: ActionEvent): Unit = {
+    dialog.toFront()
+    dialog.setVisible(true)
+  }
+
+  override def syncTheme(): Unit = {
+    dialog.syncTheme()
+  }
 
 }
 

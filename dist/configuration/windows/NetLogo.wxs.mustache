@@ -75,6 +75,12 @@
           </ProgId>
           {{/fileAssociations}}
           {{/hasFileAssociation}}
+
+          {{#registerURL}}
+          <RegistryValue Root="HKCR" Key="netlogo" Value="URL:NetLogo Desktop" />
+          <RegistryValue Root="HKCR" Key="netlogo" Name="URL Protocol" Value="" />
+          <RegistryValue Root="HKCR" Key="netlogo\shell\open\command" Value="&quot;[INSTALLDIR]NetLogo.exe&quot; &quot;%1&quot;" />
+          {{/registerURL}}
         </Component>
         {{/components}}
       </Directory>

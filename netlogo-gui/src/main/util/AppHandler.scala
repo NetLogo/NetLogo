@@ -11,6 +11,7 @@ class AppHandler {
 
 trait Application {
   def handleOpenPath(path: String): Unit
+  def handleLinkAction(action: String): Unit
   def handleShowPreferences(): Unit
   def handleShowAbout(): Unit
   def handleQuit(): Unit

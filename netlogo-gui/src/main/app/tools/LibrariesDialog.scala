@@ -60,6 +60,12 @@ class LibrariesDialog( parent:          Frame
 
   pack()
 
+  def openToLibrary(name: String): Unit = {
+    setVisible(true)
+
+    tab.selectLibrary(name)
+  }
+
   override def setVisible(isVisible: Boolean): Unit = {
     if (isVisible) {
 

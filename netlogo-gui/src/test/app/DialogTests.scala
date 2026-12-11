@@ -105,46 +105,37 @@ class DialogTests extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("Search for, install, and uninstall extension in Extensions Manager dialog", GuiTest.Tag) {
-    app.openLibrariesDialog.createDialog() match {
-      case dialog: LibrariesDialog =>
-        dialog.syncTheme()
-        dialog.setVisible(true)
+    val dialog: LibrariesDialog = app.openLibrariesDialog.dialog
 
-        // make sure the dialog is really open (Isaac B 11/2/25)
-        AutomationUtils.waitForGUI()
+    dialog.syncTheme()
+    dialog.setVisible(true)
 
-        val infos: Seq[LibraryInfo] = dialog.searchFor("bspace", 1).getOrElse {
-          fail("Extensions Manager dialog did not filter extensions correctly.")
-        }
+    // make sure the dialog is really open (Isaac B 11/2/25)
+    AutomationUtils.waitForGUI()
 
-        assert(infos(0).name == "bspace")
-
-        dialog.testInstall(infos(0))
-
-        dialog.setVisible(false)
-
-      case _ =>
-        println("Failed to create Extensions Manager dialog")
+    val infos: Seq[LibraryInfo] = dialog.searchFor("bspace", 1).getOrElse {
+      fail("Extensions Manager dialog did not filter extensions correctly.")
     }
+
+    assert(infos(0).name == "bspace")
+
+    dialog.testInstall(infos(0))
+    dialog.setVisible(false)
   }
 
   test("Search for imaginary extension in Extensions Manager dialog", GuiTest.Tag) {
-    app.openLibrariesDialog.createDialog() match {
-      case dialog: LibrariesDialog =>
-        dialog.syncTheme()
-        dialog.setVisible(true)
+    val dialog: LibrariesDialog = app.openLibrariesDialog.dialog
 
-        // make sure the dialog is really open (Isaac B 11/2/25)
-        AutomationUtils.waitForGUI()
+    dialog.syncTheme()
+    dialog.setVisible(true)
 
-        if (dialog.searchFor("lasagna", 0).isEmpty)
-          fail("Extensions Manager dialog did not filter extensions correctly.")
+    // make sure the dialog is really open (Isaac B 11/2/25)
+    AutomationUtils.waitForGUI()
 
-        dialog.setVisible(false)
+    if (dialog.searchFor("lasagna", 0).isEmpty)
+      fail("Extensions Manager dialog did not filter extensions correctly.")
 
-      case _ =>
-        println("Failed to create Extensions Manager dialog")
-    }
+    dialog.setVisible(false)
   }
 
   test("Create and inspect turtle in turtle monitor", GuiTest.Tag) {
