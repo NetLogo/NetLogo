@@ -145,7 +145,7 @@ jobs:
       - uses: sbt/setup-sbt@v1
 
       - name: Install ImageMagick
-        run: brew install imagemagick
+        run: brew install --overwrite imagemagick
 
       - uses: actions/setup-node@v6
         with:
