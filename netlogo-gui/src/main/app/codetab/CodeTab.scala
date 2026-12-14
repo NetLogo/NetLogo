@@ -21,6 +21,8 @@ import org.nlogo.theme.{ InterfaceColors, ThemeSync }
 import org.nlogo.window.{ CommentableError, ProceduresInterface, Events => WindowEvents }
 import org.nlogo.workspace.AbstractWorkspace
 
+import scala.util.Success
+
 abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
   extends JPanel
   with ProceduresInterface
@@ -186,9 +188,12 @@ abstract class CodeTab(val workspace: AbstractWorkspace, tabs: TabsInterface)
     }
 
     val imports: Seq[(String, String)] = workspace.compiler.frontEnd.findImports(getText).flatMap { list =>
-      workspace.getCompilationEnvironment.resolveModulePath(None, list, false).map {
-        case ResolvedModule(_, path, _, _) =>
-          (list.last, path.replaceAll("\\\\", "/"))
+      workspace.getCompilationEnvironment.resolveModulePath(None, list, false) match {
+        case Success(ResolvedModule(_, path, _, _)) =>
+          Seq((list.last, path.replaceAll("\\\\", "/")))
+
+        case _ =>
+          Seq()
       }
     }
 

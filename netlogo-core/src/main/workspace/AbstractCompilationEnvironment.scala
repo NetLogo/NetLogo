@@ -7,8 +7,10 @@ import java.nio.file.{ Files, FileVisitOption, Path, Paths }
 import java.util.Locale
 
 import org.nlogo.api.{ DepSpec, FileIO, PackageManager => APIPM, PackageSpec, PackageUtils, VersionSpec }
-import org.nlogo.core.ResolvedModule
+import org.nlogo.core.{ LocaleContext, ResolvedModule }
 import org.nlogo.util.PathUtils
+
+import scala.util.{ Failure, Success, Try }
 
 trait AbstractCompilationEnvironment {
 
@@ -17,7 +19,7 @@ trait AbstractCompilationEnvironment {
   def getModuleVersion(from: Option[PackageSpec], name: String): Option[VersionSpec]
   def setModuleVersion(from: Option[PackageSpec], name: String, version: VersionSpec): Unit
 
-  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean): Option[ResolvedModule] = {
+  def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean): Try[ResolvedModule] = {
     val pathPrefixes: Seq[Prefix] =
       Seq( Prefix(s"${resolvePath(currentFile.map(x => Paths.get(x).getParent.toString).getOrElse(""))}/", false)
          , Prefix(s"${APIPM.userPackagesPath.toString}/", true)
@@ -29,17 +31,20 @@ trait AbstractCompilationEnvironment {
 
     val name: String = modulePath.head.toLowerCase
 
-    pathPrefixes.foldLeft(None) {
+    pathPrefixes.foldLeft(Failure(new Exception(loc"Could not find ${modulePath.mkString(":")}")): Try[ResolvedModule]) {
       case (p, Prefix(prefix, versioned)) =>
-        if (p.isDefined) { // If we already found some paths, just return those.
+        if (p.isSuccess) { // If we already found some paths, just return those.
           p
         } else {
-          val maybePath: Option[String] = {
+          val maybePath: Try[String] = {
             if (versioned) {
               getModuleVersion(currentModule, name) match {
                 case Some(version) if Files.exists(Paths.get(s"$prefix$name-$version")) =>
-                  Option(resolvePath(s"$prefix$name-$version/${modulePath.tail.mkString("/")
-                                                                 .toLowerCase(Locale.ROOT)}"))
+                  Success(resolvePath(s"$prefix$name-$version/${modulePath.tail.mkString("/")
+                                                                  .toLowerCase(Locale.ROOT)}"))
+
+                case Some(version) =>
+                  Failure(new Exception(loc"Could not find ${modulePath.mkString(":")} version ${version}"))
 
                 case _ =>
                   val spec: Option[DepSpec] = currentModule.flatMap(readModuleVersion(_, name))
@@ -54,14 +59,17 @@ trait AbstractCompilationEnvironment {
                     if (save)
                       PackageUtils.versionSpec(root).foreach(setModuleVersion(currentModule, name, _))
 
-                    Option(resolvePath(s"$prefix${root.getName}/${modulePath.tail.mkString("/")
-                                                                    .toLowerCase(Locale.ROOT)}"))
+                    Success(resolvePath(s"$prefix${root.getName}/${modulePath.tail.mkString("/")
+                                                                     .toLowerCase(Locale.ROOT)}"))
                   } else {
-                    None
+                    val nameVersion: String = modulePath.mkString(":") +
+                      spec.fold("")(dep => s" ${dep.comp.text} ${dep.version}")
+
+                    Failure(new Exception(loc"Could not find $nameVersion"))
                   }
               }
             } else {
-              Option(resolvePath(s"$prefix${modulePath.mkString("/").toLowerCase(Locale.ROOT)}"))
+              Success(resolvePath(s"$prefix${modulePath.mkString("/").toLowerCase(Locale.ROOT)}"))
             }
           }.map(PathUtils.standardize)
 
@@ -86,9 +94,9 @@ trait AbstractCompilationEnvironment {
             }
 
             if (siblings.nonEmpty || descendants.nonEmpty) {
-              Some(ResolvedModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
+              Success(ResolvedModule(PathUtils.standardize(prefix), pathWithExt, siblings ++ descendants, versioned))
             } else {
-              None
+              p
             }
           }
         }

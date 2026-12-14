@@ -82,16 +82,16 @@ object PackageUtils {
   }
 }
 
-case class VersionComp(op: (VersionSpec, VersionSpec) => Boolean)
+case class VersionComp(text: String, op: (VersionSpec, VersionSpec) => Boolean)
 
 object VersionComp {
   def parse(text: String): VersionComp = {
     text match {
-      case "<" => VersionComp(_ < _)
-      case "<=" => VersionComp(_ <= _)
-      case "==" => VersionComp(_ == _)
-      case ">=" => VersionComp(_ >= _)
-      case ">" => VersionComp(_ > _)
+      case "<" => VersionComp(text, _ < _)
+      case "<=" => VersionComp(text, _ <= _)
+      case "==" => VersionComp(text, _ == _)
+      case ">=" => VersionComp(text, _ >= _)
+      case ">" => VersionComp(text, _ > _)
     }
   }
 }
