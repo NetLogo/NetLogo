@@ -8,6 +8,8 @@ import org.nlogo.core.{ CompilationOperand, DummyCompilationEnvironment, DummyEx
 import org.nlogo._
 import org.scalatest.funsuite.AnyFunSuite
 
+import scala.util.{ Success, Try }
+
 class StructureParserTests extends AnyFunSuite {
 
   val tokenizer: core.TokenizerInterface =
@@ -357,7 +359,7 @@ class StructureParserTests extends AnyFunSuite {
         currentFile: Option[String],
         modulePath: Seq[String],
         save: Boolean
-      ): Option[ResolvedModule] = {
+      ): Try[ResolvedModule] = {
 
         val separator = System.getProperty("file.separator")
         val suffix = sourceType.suffix
@@ -365,12 +367,12 @@ class StructureParserTests extends AnyFunSuite {
         val parentDir = currentFile.map(getParentDir(_)).flatMap(x => if (x.isEmpty) None else Some(x))
 
         (parentDir, modulePath) match {
-          case (None, Seq("FOO")) => Some(ResolvedModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
-          case (None, Seq("BAR")) if barSrc.nonEmpty => Some(ResolvedModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
-                                                                            false))
-          case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Some(ResolvedModule("", s"baz/qaz.$suffix",
-                                                                                   Seq(s"baz/qaz.$suffix"), false))
-          case _ => Some(ResolvedModule("", "", Seq(), false))
+          case (None, Seq("FOO")) => Success(ResolvedModule("", s"foo.$suffix", Seq(s"foo.$suffix"), false))
+          case (None, Seq("BAR")) if barSrc.nonEmpty => Success(ResolvedModule("", s"bar.$suffix", Seq(s"bar.$suffix"),
+                                                                               false))
+          case (None, Seq("BAZ", "QAZ")) if qazSrc.nonEmpty => Success(ResolvedModule("", s"baz/qaz.$suffix",
+                                                                                      Seq(s"baz/qaz.$suffix"), false))
+          case _ => Success(ResolvedModule("", "", Seq(), false))
         }
       }
     }

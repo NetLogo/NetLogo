@@ -7,7 +7,7 @@ import java.nio.file.{ Files, Path, Paths }
 import org.nlogo.core.{ CompilationEnvironment, Femto, FrontEndInterface, LocaleContext, ResolvedModule,
                         StructureDeclarations }, StructureDeclarations.{ Declaration, Export, Import, Procedure }
 
-import scala.util.Try
+import scala.util.{ Success, Try }
 
 object PackageVerifier {
   private val frontEnd: FrontEndInterface = Femto.scalaSingleton("org.nlogo.parse.FrontEnd")
@@ -57,7 +57,7 @@ object PackageVerifier {
             val full: String = comps.mkString(":")
 
             environment.resolveModulePath(Some(path.toString), comps, false) match {
-              case Some(ResolvedModule(pref, file, _, _)) =>
+              case Success(ResolvedModule(pref, file, _, _)) =>
                 val prefix: Path = Paths.get(pref)
                 val path: Path = Paths.get(file)
 

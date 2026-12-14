@@ -29,6 +29,7 @@ import org.nlogo.core.FrontEndInterface.{ ProceduresMap, ProcedureTokensMap }
 import org.nlogo.core.LibraryStatus.CanInstall
 import org.nlogo.util.PathUtils
 
+import scala.util.{ Failure, Success }
 import scala.util.matching.Regex
 
 object StructureParser {
@@ -83,11 +84,11 @@ object StructureParser {
                 compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathComponents,
                                                          true) match {
 
-                  case Some(ResolvedModule(prefix, _, paths, versioned)) =>
+                  case Success(ResolvedModule(prefix, _, paths, versioned)) =>
                     (prefix, paths, versioned)
 
-                  case _ =>
-                    ("", Seq(), false)
+                  case Failure(ex) =>
+                    exception(ex.getMessage, currentImport.token)
                 }
 
               if (suppliedPaths.isEmpty) {
