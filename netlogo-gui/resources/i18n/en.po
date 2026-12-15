@@ -914,7 +914,7 @@ msgid "Corner"
 msgstr "Corner"
 
 #: parser-core/src/main/parse/StructureParser.scala:135
-#: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:240
 #: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr "Could not find {}"
@@ -1144,7 +1144,7 @@ msgid "Edge"
 msgstr "Edge"
 
 #: netlogo-gui/src/main/app/EditMenu.scala:21
-#: netlogo-gui/src/main/app/infotab/InfoTab.scala:52
+#: netlogo-gui/src/main/app/infotab/InfoTab.scala:54
 #: netlogo-gui/src/main/app/interfacetab/WidgetWrapper.scala:853
 #: netlogo-gui/src/main/lab/gui/ManagerDialog.scala:52
 #: netlogo-gui/src/main/sdm/gui/AggregateModelEditor.scala:109
@@ -1604,7 +1604,7 @@ msgid "Height (pixels)"
 msgstr "Height (pixels)"
 
 #: netlogo-gui/src/main/app/HelpMenu.scala:16
-#: netlogo-gui/src/main/app/infotab/InfoTab.scala:66
+#: netlogo-gui/src/main/app/infotab/InfoTab.scala:68
 #: netlogo-gui/src/main/window/EditDialog.scala:52
 msgid "Help"
 msgstr "Help"
@@ -3267,7 +3267,7 @@ msgstr ""
 msgid "The file {} is not a valid NetLogo model file."
 msgstr "The file {} is not a valid NetLogo model file."
 
-#: parser-core/src/main/parse/StructureParser.scala:221
+#: parser-core/src/main/parse/StructureParser.scala:222
 msgid ""
 "The following extensions are referenced by imported modules and must be declared"
 "in the model code: {}"
@@ -3370,10 +3370,6 @@ msgstr "There is already a plot with the name {}"
 msgid "There is already a {} called {}"
 msgstr "There is already a {} called {}"
 
-#: parser-core/src/main/parse/StructureParser.scala:272
-msgid "There is already an imported procedure called {}"
-msgstr "There is already an imported procedure called {}"
-
 #: netlogo-gui/src/main/prim/etc/_myself.java:23
 #: netlogo-gui/src/main/prim/etc/_myself.java:32
 msgid "There is no agent for MYSELF to refer to."
@@ -3447,6 +3443,14 @@ msgid ""
 msgstr ""
 "This model was made with {}. If you save it in {} it may not work in"
 "the old version anymore."
+
+#: parser-core/src/main/parse/StructureParser.scala:273
+msgid ""
+"This statement is attempting to import a procedure called {}, but"
+"there is already another procedure with that name"
+msgstr ""
+"This statement is attempting to import a procedure called {}, but"
+"there is already another procedure with that name"
 
 #: netlogo-gui/src/main/app/ToolActions.scala:139
 #: netlogo-gui/src/main/hubnet/server/gui/HubNetClientEditor.scala:125

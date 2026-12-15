@@ -31,7 +31,7 @@ msgid "Breeds cannot be declared in a module"
 msgstr ""
 
 #: parser-core/src/main/parse/StructureParser.scala:135
-#: parser-core/src/main/parse/StructureParser.scala:239
+#: parser-core/src/main/parse/StructureParser.scala:240
 #: parser-core/src/main/parse/StructureParser.scala:92
 msgid "Could not find {}"
 msgstr ""
@@ -95,7 +95,7 @@ msgstr ""
 msgid "Selective import only works when importing directly from a module"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureParser.scala:221
+#: parser-core/src/main/parse/StructureParser.scala:222
 msgid ""
 "The following extensions are referenced by imported modules and must be declared"
 "in the model code: {}"
@@ -118,16 +118,18 @@ msgstr ""
 msgid "There is already a {} called {}"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureParser.scala:272
-msgid "There is already an imported procedure called {}"
-msgstr ""
-
 #: parser-core/src/main/parse/StructureConverter.scala:164
 msgid "There is no breed \"{}\""
 msgstr ""
 
 #: parser-core/src/main/parse/ExpressionParser.scala:111
 msgid "This isn't something you can use \"set\" on."
+msgstr ""
+
+#: parser-core/src/main/parse/StructureParser.scala:273
+msgid ""
+"This statement is attempting to import a procedure called {}, but"
+"there is already another procedure with that name"
 msgstr ""
 
 #: parser-core/src/main/parse/StructureChecker.scala:105

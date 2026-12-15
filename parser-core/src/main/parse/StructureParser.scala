@@ -270,7 +270,8 @@ object StructureParser {
     val oldProcedureKeys = oldProcedures.keys.toSet
 
     aliases.keys.find(x => oldProcedureKeys.contains(x)) match {
-      case Some(x) => exception(loc"This import statement is attempting to bring in a procedure called ${x._1}, but another procedure with the same name already exists", importToken)
+      case Some(x) => exception(loc"""|This statement is attempting to import a procedure called ${x._1}, but
+                                      |there is already another procedure with that name""", importToken)
       case None => ()
     }
 
