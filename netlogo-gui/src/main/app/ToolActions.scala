@@ -180,13 +180,7 @@ class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
 
     val root: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Package Root"))
 
-    val knownPackages: Map[String, Seq[String]] = {
-      workspace.getLibraryManager.getPackageInfos.groupBy(_.codeName).map { (name, infos) =>
-        (name, infos.map(_.version))
-      }
-    }
-
-    PackageVerifier.verify(root, workspace.getCompilationEnvironment, knownPackages) match {
+    PackageVerifier.verify(root, workspace.getCompilationEnvironment) match {
       case Success(VerifyResult(lock, size)) =>
         val dest: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Destination Directory"))
                     .resolve(s"${root.getFileName.toString}.zip")
