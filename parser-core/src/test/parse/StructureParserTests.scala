@@ -540,7 +540,7 @@ class StructureParserTests extends AnyFunSuite {
       |end
       """.stripMargin
 
-    expectParseAllError(src, "This import statement is attempting to bring in a procedure called A:TEST, but another procedure with the same name already exists", SourceType.NLModule, nlmSrc)
+    expectParseAllError(src, "This statement is attempting to import a procedure called A:TEST, but there is already another procedure with that name", SourceType.NLModule, nlmSrc)
   }
 
   test("nothing exported without an export statement") {
