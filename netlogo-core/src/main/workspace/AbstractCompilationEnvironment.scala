@@ -23,8 +23,8 @@ trait AbstractCompilationEnvironment {
     val pathPrefixes: Seq[Prefix] =
       Seq( Prefix(s"${resolvePath(currentFile.flatMap(x => Option(Paths.get(x).getParent).map(_.toString))
                                              .getOrElse(""))}/", false)
-         , Prefix(s"${APIPM.userPackagesPath.toString}/", true)
-         , Prefix(s"${APIPM.packagesPath.toString}/", true)
+         , Prefix(s"${APIPM.localPackagesPath.toString}/", true)
+         , Prefix(s"${APIPM.remotePackagesPath.toString}/", true)
          )
 
     val currentModule: Option[PackageSpec] = currentFile.flatMap(file => Option(new File(file).getParentFile))
@@ -48,7 +48,7 @@ trait AbstractCompilationEnvironment {
                   Failure(new Exception(loc"Could not find ${modulePath.mkString(":")} version ${version}"))
 
                 case _ =>
-                  val spec: Option[DepSpec] = currentModule.flatMap(readModuleVersion(_, name))
+                  val spec: Option[DepSpec] = currentModule.flatMap(readModuleVersion(prefix, _, name))
 
                   val paths: Array[File] = Option(new File(prefix).listFiles).getOrElse(Array[File]()).filter {
                     PackageUtils.packageMatches(_, name, spec)
@@ -105,8 +105,8 @@ trait AbstractCompilationEnvironment {
 
   }
 
-  private def readModuleVersion(from: PackageSpec, name: String): Option[DepSpec] = {
-    val path: Path = APIPM.userPackagesPath.resolve(s"$from/package.ini")
+  private def readModuleVersion(prefix: String, from: PackageSpec, name: String): Option[DepSpec] = {
+    val path: Path = Paths.get(prefix).resolve(s"$from/package.ini")
 
     if (Files.exists(path)) {
       PackageUtils.readDeps(Files.readString(path)).find(_.name == name)

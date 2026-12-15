@@ -507,7 +507,7 @@ object AbstractWorkspaceTraits {
       _extensionManager.importExtensionData(name, data, handler)
     }
 
-    private val libraryManager = new LibraryManager(APIPM.userPackagesPath, APIEM.userExtensionsPath, _extensionManager.reset)
+    private val libraryManager = new LibraryManager(APIPM.remotePackagesPath, APIEM.userExtensionsPath, _extensionManager.reset)
 
     override def getLibraryManager = libraryManager
 

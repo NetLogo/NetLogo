@@ -6,12 +6,10 @@ import java.nio.file.{ Path, Paths }
 
 object PackageManager {
 
-  val packageNotFoundStr: String = "Can't find package: "
+  def localPackagesPath: Path =
+    Paths.get(System.getProperty("user.home"), "Documents", "NetLogo", "packages")
 
-  def packagesPath: Path =
-    Paths.get(System.getProperty("netlogo.packages.dir", "packages"))
-
-  def userPackagesPath: Path =
+  def remotePackagesPath: Path =
     FileIO.perUserExtensionDir("packages")
 
 }

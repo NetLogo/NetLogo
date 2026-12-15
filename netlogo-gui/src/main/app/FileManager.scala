@@ -210,7 +210,7 @@ object FileManager {
                 }
 
                 def repoRelative: Option[String] = {
-                  Option(PackageManager.userPackagesPath.relativize(path).normalize.toString)
+                  Option(PackageManager.remotePackagesPath.relativize(path).normalize.toString)
                     .filter(!_.startsWith("..")).map(PathUtils.standardize).map(_.split("/", 2) match {
 
                     case Array(dir, rest) =>

@@ -7,7 +7,7 @@ import java.io.{ File, IOException }
 import java.nio.file.{ Files, Paths }
 import java.util.Locale
 
-import org.nlogo.api.FileIO
+import org.nlogo.api.{ FileIO, PackageManager }
 import org.nlogo.app.common.{ AppTabsInterface, Dialogs, Events => AppEvents, ModelConfig }
 import org.nlogo.awt.UserCancelException
 import org.nlogo.core.LocaleContext
@@ -79,6 +79,10 @@ class TemporaryCodeTab(workspace: GUIWorkspace,
         save(false)
       }
     }
+
+    text.setEditable(!filename.exists { file =>
+      !PackageManager.remotePackagesPath.relativize(Paths.get(file)).startsWith("..")
+    })
 
     loaded
   }

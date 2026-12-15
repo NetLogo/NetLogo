@@ -41,7 +41,7 @@ abstract class AbstractWorkspaceScala(app: Option[AppInterface], val world: Worl
 
   initMembers(app)
 
-  private val libraryManager = new LibraryManager(APIPM.userPackagesPath, APIEM.userExtensionsPath, extensionManager.reset)
+  private val libraryManager = new LibraryManager(APIPM.remotePackagesPath, APIEM.userExtensionsPath, extensionManager.reset)
 
   def compilerTestingMode: Boolean
 

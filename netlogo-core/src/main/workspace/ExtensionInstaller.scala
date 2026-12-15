@@ -14,7 +14,7 @@ object ExtensionInstaller {
     hasRun = true
 
     println(APIEM.userExtensionsPath)
-    val libraryManager = new LibraryManager(APIPM.userPackagesPath, APIEM.userExtensionsPath, () => {})
+    val libraryManager = new LibraryManager(APIPM.remotePackagesPath, APIEM.userExtensionsPath, () => {})
     libraryManager.reloadMetadata(isFirstLoad = false, useBundled = false)
     Thread.sleep(2500)
     val extensionInfos = libraryManager.getExtensionInfos

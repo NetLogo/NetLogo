@@ -263,6 +263,6 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
 
 }
 
-class DummyLibraryManager extends LibraryManager(PackageManager.userPackagesPath, ExtensionManager.userExtensionsPath, () => ())
+class DummyLibraryManager extends LibraryManager(PackageManager.remotePackagesPath, ExtensionManager.userExtensionsPath, () => ())
 
 class MetadataLoadingException(cause: Throwable) extends RuntimeException(cause)

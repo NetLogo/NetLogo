@@ -61,7 +61,7 @@ object PackageVerifier {
                 val prefix: Path = Paths.get(pref)
                 val path: Path = Paths.get(file)
 
-                if (PackageManager.userPackagesPath == prefix) {
+                if (prefix == PackageManager.remotePackagesPath || prefix == PackageManager.localPackagesPath) {
                   PackageUtils.createSpec(prefix.relativize(path).getName(0).toString).foreach {
                     case PackageSpec(name, version) =>
                       if (!deps.exists(_.name == name)) {
