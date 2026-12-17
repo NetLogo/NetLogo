@@ -50,14 +50,14 @@ object StructureParser {
         else {
           // Check for duplicate import statements. We're doing this check instead of relying on the duplicate symbol
           // check so that we can provide a more specific error message.
-          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set())) {
-            case ((None, previousNames), x) => {
-              val maybeDuplicate = if (previousNames.contains(x.pathComponents)) Some(x) else None
-              (maybeDuplicate, previousNames + x.pathComponents)
+          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set.empty[(Option[ImportPathPrefix], Seq[String])])) {
+            case ((None, previousEntries), x) => {
+              val maybeDuplicate = if (previousEntries.contains((x.pathPrefix, x.pathComponents))) Some(x) else None
+              (maybeDuplicate, previousEntries + ((x.pathPrefix, x.pathComponents)))
             }
 
-            // No need to update previousNames now that we've found something
-            case ((token @ Some(_), previousNames), _) => (token, previousNames)
+            // No need to update previousEntries now that we've found something
+            case ((token @ Some(_), previousEntries), _) => (token, previousEntries)
           }
 
           maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.token))
