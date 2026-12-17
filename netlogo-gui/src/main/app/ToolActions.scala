@@ -2,19 +2,23 @@
 
 package org.nlogo.app
 
-import java.awt.Frame
+import java.awt.{ Component, Frame }
 import java.awt.event.{ ActionEvent, KeyEvent }
-import java.nio.file.Path
+import java.io.FileOutputStream
+import java.nio.file.{ Files, Path, Paths }
+import java.util.zip.{ ZipEntry, ZipOutputStream }
 import javax.swing.{ AbstractAction, JDialog }
 
-import org.nlogo.api.{ AggregateManagerInterface, LibraryManager }
-import org.nlogo.app.common.AppTabsInterface
+import scala.util.{ Failure, Success }
+
+import org.nlogo.api.{ AggregateManagerInterface, LibraryManager, PackageVerifier, VerifyResult }
+import org.nlogo.app.common.{ AppTabsInterface, ExceptionCatchingAction }
 import org.nlogo.app.interfacetab.WidgetPanel
 import org.nlogo.app.tools.{ LibrariesDialog, PreferencesDialog }
-import org.nlogo.awt.Positioning
+import org.nlogo.awt.{ Hierarchy, Positioning }
 import org.nlogo.core.{ LocaleContext, Token }
 import org.nlogo.shape.ShapesManagerInterface
-import org.nlogo.swing.{ OptionPane, UserAction }, UserAction._
+import org.nlogo.swing.{ FileDialog, OptionPane, ProgressDialog, ProgressTracker, UserAction }, UserAction._
 import org.nlogo.theme.ThemeSync
 import org.nlogo.window.{ AbstractWidgetPanel, CopyOnly, JFXColorPicker, LinkRoot, NLNumber }
 import org.nlogo.workspace.AbstractWorkspaceScala
@@ -146,6 +150,81 @@ class ConvertWidgetSizes(frame: AppFrame, widgetPanel: WidgetPanel)
       widgetPanel.convertWidgetSizes()
 
       frame.smartPack(frame.getPreferredSize, false)
+    }
+  }
+}
+
+class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
+  extends ExceptionCatchingAction(loc"Verify Package", parent) with MenuAction {
+
+  category = ToolsCategory
+  group = ToolsSettingsGroup
+  mnemonic = 'V'
+
+  override def action(): Unit = {
+    val frame: Frame = Hierarchy.getFrame(parent)
+
+    val root: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Package Root"))
+
+    val knownPackages: Map[String, Seq[String]] = {
+      workspace.getLibraryManager.getPackageInfos.groupBy(_.codeName).map { (name, infos) =>
+        (name, infos.map(_.version))
+      }
+    }
+
+    PackageVerifier.verify(root, workspace.getCompilationEnvironment, knownPackages) match {
+      case Success(VerifyResult(lock, size)) =>
+        val dest: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Destination Directory"))
+                    .resolve(s"${root.getFileName.toString}.zip")
+
+        val output = new ZipOutputStream(new FileOutputStream(dest.toFile))
+
+        val tracker = new ProgressTracker(tracker => {
+          var processed = 0L
+
+          Files.walk(root).forEach { path =>
+            if (!Files.isDirectory(path)) {
+              if (tracker.canceled)
+                throw ProgressTracker.CanceledException
+
+              val bytes: Array[Byte] = Files.readAllBytes(path)
+
+              output.putNextEntry(new ZipEntry(root.relativize(path).toString))
+              output.write(bytes, 0, bytes.size)
+              output.closeEntry()
+
+              processed += bytes.size
+
+              tracker.setProgress((processed.toFloat / size).min(0.99f))
+            }
+          }
+
+          val bytes: Array[Byte] = lock.getBytes
+
+          output.putNextEntry(new ZipEntry("lockfile.json"))
+          output.write(bytes, 0, bytes.size)
+          output.closeEntry()
+
+          output.finish()
+          output.close()
+
+          tracker.setProgress(1)
+        }, () => {
+          output.close()
+
+          Files.deleteIfExists(dest)
+        })
+
+        new ProgressDialog(frame, loc"Creating Bundle", loc"Creating package bundle...", tracker)
+
+        if (!tracker.canceled) {
+          new OptionPane(frame, loc"Bundling Complete", loc"Package verification and bundling complete!",
+                         OptionPane.Options.Ok, OptionPane.Icons.info)
+        }
+
+      case Failure(ex) =>
+        new OptionPane(frame, loc"Error", loc"Verification failed: ${ex.getMessage}", OptionPane.Options.Ok,
+                       OptionPane.Icons.error)
     }
   }
 }

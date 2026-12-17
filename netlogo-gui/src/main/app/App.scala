@@ -859,6 +859,7 @@ class App(args: App.CommandLineArgs) extends AppInterface with Application with 
 
     val generalActions: Seq[MenuAction] = Seq(
       openLibrariesDialog,
+      new VerifyPackageAction(frame, workspace),
       openRGBAColorDialog,
       new ShowShapeManager(loc"Turtle Shapes Editor", turtleShapesManager) {
         mnemonic = 'U'
