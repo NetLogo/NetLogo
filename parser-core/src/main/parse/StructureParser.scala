@@ -23,8 +23,8 @@ import scala.collection.mutable
 import scala.util.matching.Regex
 import java.util.Locale
 import org.nlogo.core.{ CompilationEnvironment, CompilationOperand, CompilerException, ErrorSource, Import,
-                        LocaleContext, ProcedureSyntax, Program, ResolvedModule, StructureDeclarations,
-                        StructureResults, Token, TokenizerInterface, TokenType }
+                        ImportPathPrefix, LocaleContext, ProcedureSyntax, Program, ResolvedModule,
+                        StructureDeclarations, StructureResults, Token, TokenizerInterface, TokenType }
 import org.nlogo.core.Fail._
 import org.nlogo.core.FrontEndInterface.{ ProceduresMap, ProcedureTokensMap }
 import org.nlogo.core.LibraryStatus.CanInstall
@@ -50,19 +50,21 @@ object StructureParser {
         else {
           // Check for duplicate import statements. We're doing this check instead of relying on the duplicate symbol
           // check so that we can provide a more specific error message.
-          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set())) {
-            case ((None, previousNames), x) => {
-              val maybeDuplicate = if (previousNames.contains(x.pathComponents)) Some(x) else None
-              (maybeDuplicate, previousNames + x.pathComponents)
+          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set.empty[(Option[ImportPathPrefix], Seq[String])])) {
+            case ((None, previousEntries), x) => {
+              val maybeDuplicate = if (previousEntries.contains((x.pathPrefix, x.pathComponents))) Some(x) else None
+              (maybeDuplicate, previousEntries + ((x.pathPrefix, x.pathComponents)))
             }
 
-            // No need to update previousNames now that we've found something
-            case ((token @ Some(_), previousNames), _) => (token, previousNames)
+            // No need to update previousEntries now that we've found something
+            case ((token @ Some(_), previousEntries), _) => (token, previousEntries)
           }
 
           maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.token))
 
           val moduleCache: mutable.Map[String, (ProceduresMap, ProcedureTokensMap)] = mutable.Map()
+
+          val directModulePathCache: mutable.Map[(String, Option[String]), (String, String)] = mutable.Map()
 
           Iterator.iterate(firstResults) { results =>
             var newResults: StructureResults = results
@@ -72,6 +74,7 @@ object StructureParser {
               val currentImport = results.imports.head
               val separator = System.getProperty("file.separator")
               val newImports: mutable.Set[Import] = mutable.Set()
+              val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
 
               val fullImportPath = currentImport.pathComponents.mkString(":")
               val lastImportComponent = currentImport.pathComponents.last
@@ -80,12 +83,20 @@ object StructureParser {
               val confusingImportParts = Seq(Some(fullImportPath), Some(lastImportComponent), importAlias).flatten
 
               val (basePath, suppliedPaths) =
-                compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathComponents) match {
+                compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathPrefix, currentImport.pathComponents, None) match {
                   case Some(ResolvedModule(prefix, _, paths)) =>
                     (prefix, paths)
 
                   case _ =>
-                    ("", Seq())
+                    currentImport.pathComponents match {
+                      case Seq(x) if isSelectiveImport => {
+                        val transformedCache = directModulePathCache.view.mapValues(x => (x._1, Seq(x._2)))
+
+                        transformedCache.getOrElse((x, currentImport.filename), ("", Seq()))
+                      }
+                      case _ =>
+                        ("", Seq())
+                    }
                 }
 
               if (suppliedPaths.isEmpty) {
@@ -93,33 +104,39 @@ object StructureParser {
               }
 
               for (currentPath <- suppliedPaths) {
-                val relativePath = currentPath.stripPrefix(basePath)
-                val pathComponentCount = relativePath.split(Regex.quote(separator)).length
+                val quotedSeparator = Regex.quote(separator)
+                val relativePath = currentPath.stripPrefix(basePath).replaceFirst(s"^$quotedSeparator", "")
+                val pathComponentCount = relativePath.split(quotedSeparator).length
                 val modulePathComponentCount = currentImport.pathComponents.length
-                val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
-
-                if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
-                  exception(loc"Selective import only works when importing directly from a module", currentImport.token)
-                }
 
                 val prefix =
-                  currentImport.pathAlias match {
-                    case Some(x) => s"$x:"
-                    case None =>
-                      if (isSelectiveImport) {
-                        ""
-                      } else {
-                        val path = relativePath.replace(separator, ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
+                  if (isSelectiveImport) {
+                    ""
+                  } else {
+                    val path = relativePath.replace(separator, ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
 
-                        if (path.nonEmpty) {
-                          val basePrefix = s"$butLastImportComponent:"
+                    val rawPrefix = if (path.nonEmpty) {
+                      val basePrefix = s"$butLastImportComponent:"
 
-                          s"${path.stripPrefix(basePrefix)}:"
-                        } else {
-                          lastImportComponent
-                        }
-                      }
+                      s"${path.stripPrefix(basePrefix)}:"
+                    } else {
+                      s"$lastImportComponent:"
+                    }
+
+                    currentImport.pathAlias match {
+                      case Some(x) => rawPrefix.replaceFirst(s"^.*?:", s"$x:")
+                      case None => rawPrefix
+                    }
                   }
+
+                // Only import paths that refer directly to a module file should be is eligible for later reference by a
+                // selective import statement. For such import paths, there should be only a single component in the
+                // prefix, so there should be no colon anywhere but at the end of the prefix. - Kritphong M 2026-11-26
+                if (prefix.indexOf(":") == prefix.length - 1) {
+                  directModulePathCache += ((lastImportComponent, currentImport.filename) -> (basePath, currentPath))
+                } else if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
+                  exception(loc"Selective import only works when importing directly from a module", currentImport.token)
+                }
 
                 val modelExtensions = newResults.extensions.map(_._1.value).toSet
 
@@ -423,7 +440,7 @@ object StructureParser {
   }
 
   @throws(classOf[CompilerException])
-  def findImports(tokens: Iterator[Token]): Seq[Seq[String]] = {
+  def findImports(tokens: Iterator[Token]): Seq[(Option[ImportPathPrefix], Seq[String])] = {
     val reader = new SeqReader[Token](tokens.filter(_.tpe != TokenType.Comment).map(Namer0).to(LazyList), _.start)
     val combinators = new StructureCombinators
 
@@ -431,7 +448,8 @@ object StructureParser {
       case combinators.Success(declarations, _) => {
         declarations.flatMap(x =>
           x match {
-            case StructureDeclarations.Import(pathComponents, _, _, _) => Seq(pathComponents)
+            case StructureDeclarations.Import(components, prefix, _, _, _) =>
+              Seq((prefix, components))
             case _ => Seq()
           })
       }
