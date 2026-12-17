@@ -16,7 +16,7 @@ object LocaleContext {
     currentLocale = locale
   }
 
-  private def getString(lang: String, input: Seq[String]): Seq[String] = {
+  def getString(lang: String, input: Seq[String]): Seq[String] = {
     if (!strings.contains(lang)) {
       try {
         strings += ((lang, readEntries(LocaleReader.readLines(lang).toSeq)))
@@ -29,7 +29,7 @@ object LocaleContext {
     strings.get(lang).flatMap(_.get(input).filter(_.exists(_.nonEmpty))).getOrElse(input)
   }
 
-  private def readEntries(lines: Seq[String]): Map[Seq[String], Seq[String]] = {
+  def readEntries(lines: Seq[String]): Map[Seq[String], Seq[String]] = {
     if (lines.nonEmpty) {
       val (msgid, rest) = readSection(lines, "msgid")
       val (msgstr, rest2) = readSection(rest, "msgstr")

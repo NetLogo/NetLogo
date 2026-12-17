@@ -30,6 +30,7 @@ object NetLogoPackaging {
   lazy val resaveModel             = inputKey[Unit]("resave specific models in the current version")
   lazy val resaveModels            = taskKey[Unit]("prep models library for packaging")
   lazy val extractStrings          = taskKey[Unit]("update PO template files for each project")
+  lazy val checkTranslations       = inputKey[Unit]("find missing translations in each project")
   lazy val buildMathematicaLink    = taskKey[Unit]("build and package Mathematica Link submodule")
   lazy val generateLocalWebsite    = taskKey[File]("package the web download pages")
   lazy val mathematicaRoot         = settingKey[File]("root of Mathematica-Link directory")
@@ -119,6 +120,17 @@ object NetLogoPackaging {
       (netlogo / extractStrings).value
       (headless / extractStrings).value
     },
+
+    checkTranslations := Def.inputTaskDyn {
+      val args: String = Def.spaceDelimited("").parsed.mkString(" ")
+
+      Def.sequential(
+        (parserJVM / checkTranslations).toTask(s" parserJVM $args"),
+        (parserJS / checkTranslations).toTask(s" parserJS $args"),
+        (netlogo / checkTranslations).toTask(s" netlogo $args"),
+        (headless / checkTranslations).toTask(s" headless $args")
+      )
+    }.evaluated,
 
     buildMathematicaLink := {
       val sbt = if (System.getProperty("os.name").contains("Windows")) "sbt.bat" else "sbt"

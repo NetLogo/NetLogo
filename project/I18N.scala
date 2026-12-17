@@ -3,8 +3,8 @@ import com.github.javaparser.ast.expr.{ MethodCallExpr, StringLiteralExpr, TextB
 
 import java.nio.file.{ Files, Path, StandardOpenOption }
 
-import sbt.{ Compile, taskKey }
-import sbt.Keys.{ baseDirectory, sources }
+import sbt.{ Compile, inputKey, taskKey, Test }
+import sbt.Keys.{ baseDirectory, fullClasspath, sources }
 
 import scala.collection.JavaConverters.asScalaBufferConverter
 import scala.meta.{ Input, Source, Term, XtensionCollectionLikeUI, XtensionDialectApply, XtensionParseDialectInput,
@@ -13,8 +13,9 @@ import scala.meta.dialects.Scala37
 
 object I18N {
   private val extractStrings = taskKey[Unit]("extract localized strings into a PO template file")
+  private val checkTranslations = inputKey[Unit]("find missing translations in PO files")
 
-  val settings = {
+  val settings = Seq(
     extractStrings := {
       val base: Path = baseDirectory.value.toPath.toAbsolutePath
       val root: Path = base.getParent
@@ -74,8 +75,12 @@ object I18N {
                         StandardOpenOption.TRUNCATE_EXISTING)
       Files.writeString(outDir.resolve("en.po"), formatEntries(entries, true), StandardOpenOption.CREATE,
                         StandardOpenOption.TRUNCATE_EXISTING)
+    },
+
+    checkTranslations := {
+      Running.makeMainTask("org.nlogo.core.CheckTranslations", classpath = (Test / fullClasspath)).evaluated
     }
-  }
+  )
 
   private def formatMessage(message: String): Seq[String] =
     message.replace("\"", "\\\"").split('\n').map("\\s*\\|".r.replaceFirstIn(_, ""))
