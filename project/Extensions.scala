@@ -25,7 +25,15 @@ object Extensions {
     override def accept(f: File) = f.isDirectory
   }
 
-  def extensionDirs(base: File) = IO.listFiles(isDirectory)(base).toSeq
+  def extensionDirs(base: File): Seq[File] = {
+    IO.listFiles(isDirectory)(base).filter { dir =>
+      val name: String = dir.getName
+
+      // this check excludes non-extension directories that might be added by the `extensionsConcurrent` task or by
+      // running SBT in the `extensions` directory. (Isaac B 12/17/26)
+      !name.startsWith(".") && name != "project" && name != "target"
+    }.toSeq
+  }
 
   val extensionParser: Initialize[Parser[File]] = {
     import Parser._
