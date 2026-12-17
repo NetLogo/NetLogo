@@ -156,12 +156,12 @@ object PackageWinAggregate {
             ).asJava,
             Map(
               "extension" -> "nls",
-              "icon"      -> "ModelIcon",
+              "icon"      -> "ModuleIcon",
               "type"      -> "NetLogo Source"
             ).asJava,
             Map(
               "extension" -> "nlm",
-              "icon"      -> "ModelIcon",
+              "icon"      -> "ModuleIcon",
               "type"      -> "NetLogo Module"
             ).asJava
           ),

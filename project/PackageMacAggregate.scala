@@ -76,12 +76,12 @@ object PackageMacAggregate {
         ).asJava
       , Map(
           "extension" -> "nls"
-        , "icon"      -> "Model.icns"
+        , "icon"      -> "Module.icns"
         , "type"      -> "NetLogo Source"
         ).asJava
       , Map(
           "extension" -> "nlm"
-        , "icon"      -> "Model.icns"
+        , "icon"      -> "Module.icns"
         , "type"      -> "NetLogo Module"
         ).asJava
       )

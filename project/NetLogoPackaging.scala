@@ -275,6 +275,7 @@ object NetLogoPackaging {
         configDir / "HubNetClient.png",
         configDir / "BehaviorSearch.png",
         configDir / "Model.png",
+        configDir / "Module.png",
         configDir / "BehaviorSearchModel.png"
       )
 
@@ -349,6 +350,7 @@ object NetLogoPackaging {
         configDir / "BehaviorSearch.png",
         configDir / "Model.png",
         configDir / "ModelOld.png",
+        configDir / "Module.png",
         configDir / "BehaviorSearchModel.png"
       )
 
@@ -431,6 +433,7 @@ object NetLogoPackaging {
         configDir / "BehaviorSearch.png",
         configDir / "Model.png",
         configDir / "ModelOld.png",
+        configDir / "Module.png",
         configDir / "BehaviorSearchModel.png"
       )
 
