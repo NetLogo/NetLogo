@@ -26,7 +26,7 @@ object LocaleContext {
       }
     }
 
-    strings.get(lang).flatMap(_.get(input).filter(_.nonEmpty)).getOrElse(input)
+    strings.get(lang).flatMap(_.get(input).filter(_.exists(_.nonEmpty))).getOrElse(input)
   }
 
   private def readEntries(lines: Seq[String]): Map[Seq[String], Seq[String]] = {
