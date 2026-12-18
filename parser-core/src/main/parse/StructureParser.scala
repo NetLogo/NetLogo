@@ -105,7 +105,7 @@ object StructureParser {
               }
 
               if (suppliedFiles.isEmpty) {
-                exception(loc"Could not find ${currentImport.pathComponents.mkString(":")}", currentImport.token)
+                exception(loc"Could not find ${currentImport.getFullPath}", currentImport.token)
               }
 
               for (currentFile <- suppliedFiles) {
