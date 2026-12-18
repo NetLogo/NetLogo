@@ -13,7 +13,17 @@ case class Import(
   pathAlias: Option[String],
   importedIdentifiers: Map[String, String],
   token: Token
-)
+) {
+  def getFullPath: String = {
+    val prefix = pathPrefix match {
+      case Some(ImportPathPrefix.Up(n)) => "UP:" * n
+      case Some(ImportPathPrefix.PackageRoot) => "@PACKAGE:"
+      case None => ""
+    }
+
+    prefix + pathComponents.mkString(":")
+  }
+}
 
 case class Export(
   filename: Option[String],
