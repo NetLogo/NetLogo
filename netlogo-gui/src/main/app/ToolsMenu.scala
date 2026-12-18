@@ -8,13 +8,13 @@ package org.nlogo.app
 import org.nlogo.app.interfacetab.InterfaceTab
 import org.nlogo.core.LocaleContext
 import org.nlogo.swing.{ Menu, UserAction }, UserAction.{ ToolsDialogsGroup, ToolsMonitorGroup, ToolsHubNetGroup,
-                                                          ToolsSettingsGroup, ToolsWidgetGroup }
+                                                          ToolsLibrariesGroup, ToolsSettingsGroup, ToolsWidgetGroup }
 import org.nlogo.window.WorkspaceActions,
   WorkspaceActions.HaltGroup
 
 object ToolsMenu {
-  val sortOrder = Seq(ToolsSettingsGroup, HaltGroup, ToolsMonitorGroup, InterfaceTab.MenuGroup, ToolsDialogsGroup,
-                      ToolsHubNetGroup, ToolsWidgetGroup)
+  val sortOrder = Seq(ToolsSettingsGroup, ToolsLibrariesGroup, HaltGroup, ToolsMonitorGroup, InterfaceTab.MenuGroup,
+                      ToolsDialogsGroup, ToolsHubNetGroup, ToolsWidgetGroup)
 }
 
 class ToolsMenu

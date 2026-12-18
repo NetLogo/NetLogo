@@ -72,7 +72,7 @@ class OpenLibrariesDialog( frame:              Frame
                          ) extends AbstractAction(loc"Extensions and Packages") with MenuAction with ThemeSync {
 
   category = ToolsCategory
-  group    = ToolsSettingsGroup
+  group    = ToolsLibrariesGroup
   mnemonic = 'E'
 
   lazy val dialog = new LibrariesDialog(frame, app, libManager, recompile, tokenizeSource, updateSource,
@@ -172,7 +172,7 @@ class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
   extends ExceptionCatchingAction(loc"Verify Package", parent) with MenuAction {
 
   category = ToolsCategory
-  group = ToolsSettingsGroup
+  group = ToolsLibrariesGroup
   mnemonic = 'V'
 
   override def action(): Unit = {
