@@ -31,7 +31,7 @@ trait NetLogoParser {
           scope.addImportPrefix(x)
         }
 
-        parseProcedure(structureResults, scope, oldProcedures, extensionManager)(x)
+        parseProcedure(structureResults, scope, allProcedures, extensionManager)(x)
       }.toSeq
     (topLevelDefs, structureResults)
   }
@@ -39,7 +39,7 @@ trait NetLogoParser {
   def parseProcedure(
     structureResults:  StructureResults,
     globallyUsedNames: SymbolTable,
-    oldProcedures:     ProceduresMap,
+    allProcedures:     ProceduresMap,
     extensionManager:  ExtensionManager)(procedure: FrontEndProcedure): ProcedureDefinition = {
     val rawTokens = structureResults.procedureTokens((procedure.name, procedure.module))
     val usedNames = globallyUsedNames.addSymbols(procedure.args, SymbolType.ProcedureVariable)
@@ -48,7 +48,7 @@ trait NetLogoParser {
       val letNamedTokens = TransformableTokenStream(consolidatedTokens, LetNamer)
       val namer = new Namer(
           structureResults.program
-        , oldProcedures ++ structureResults.procedures
+        , allProcedures
         , procedure
         , extensionManager
         )
