@@ -4,8 +4,6 @@ package org.nlogo.api
 
 import java.io.File
 
-import org.nlogo.core.LibraryInfo
-
 import scala.util.matching.Regex
 
 object PackageUtils {
@@ -33,12 +31,6 @@ object PackageUtils {
     }
   }
 
-  def createSpec(info: LibraryInfo): Option[PackageSpec] = {
-    val dependencies: Seq[DepSpec] = info.dependencies.flatMap(DepSpec.parse)
-
-    VersionSpec.parse(info.version).map(PackageSpec(info.codeName.toLowerCase, _)(dependencies))
-  }
-
   def createSpec(name: String): Option[PackageSpec] = {
     name match {
       case dirRegex(name, version) =>
@@ -57,28 +49,6 @@ object PackageUtils {
       case depsRegex(deps) =>
         deps.split(',').flatMap(DepSpec.parse).toSeq
     }.getOrElse(Seq())
-  }
-
-  // this is the entry point for package dependency resolution. it operates exclusively on the abstract data structures
-  // defined in this file, so it can be used regardless of whether or not a file system is present, as long as the
-  // inputs to this entry point are accurate for the intended context. no `package.ini` files are read during this
-  // search. (Isaac B 12/2/26)
-  def findDeps(spec: PackageSpec, installed: Seq[PackageSpec], available: Seq[PackageSpec]): Set[PackageSpec] = {
-    spec.dependencies.foldLeft(Set[PackageSpec]()) {
-      case (deps, DepSpec(name, comp, version)) =>
-        val valid: Seq[PackageSpec] = available.filter(spec => spec.name == name && comp.op(spec.version, version))
-
-        if (valid.isEmpty)
-          throw PackageDepException(spec.name, spec.version.toString, name, version.toString)
-
-        val latest: PackageSpec = valid.maxBy(_.version)
-
-        if (installed.contains(latest)) {
-          deps
-        } else {
-          deps + latest ++ findDeps(latest, installed, available)
-        }
-    }
   }
 }
 

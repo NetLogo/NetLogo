@@ -1,7 +1,7 @@
 package org.nlogo.workspace
 
 import org.nlogo.api.{ PackageManager => APIPM, ExtensionManager => APIEM, LibraryManager }
-import org.nlogo.core.{ LibraryInfo, LibraryStatus }
+import org.nlogo.core.{ ExtensionInfo, LibraryStatus }
 
 object ExtensionInstaller {
 
@@ -20,9 +20,9 @@ object ExtensionInstaller {
     val extensionInfos = libraryManager.getExtensionInfos
     println(extensionInfos.mkString("\n"))
 
-    def isNeededExtension(extInfo: LibraryInfo): Boolean = {
-      println(s"checking ${extInfo.codeName}")
-      val isContained   = extensionNames.contains(extInfo.codeName)
+    def isNeededExtension(extInfo: ExtensionInfo): Boolean = {
+      println(s"checking ${extInfo.name}")
+      val isContained   = extensionNames.contains(extInfo.name)
       val isInstallable = (extInfo.status == LibraryStatus.CanInstall || extInfo.status == LibraryStatus.CanUpdate || forceRun)
       return isContained && isInstallable
     }
@@ -31,7 +31,7 @@ object ExtensionInstaller {
     println(s"Found ${extensionInfos.size} extensions in the library, with ${neededInfos.size} of them needing updates.")
     neededInfos.foreach( (extInfo) => {
       val action = if (extInfo.status == LibraryStatus.CanInstall) { "Installing" } else { "Updating" }
-      println(s"$action extension: ${extInfo.name} (${extInfo.codeName} ${extInfo.version})")
+      println(s"$action extension: ${extInfo.name} (${extInfo.name} ${extInfo.version})")
       libraryManager.installExtension(extInfo)
       println(s"${extInfo.name} done.")
       Thread.sleep(2500)

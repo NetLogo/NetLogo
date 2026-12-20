@@ -6,15 +6,21 @@ import java.io.File
 import java.net.{ URI, URL }
 import java.nio.file.{ Files, FileAlreadyExistsException, Path, Paths }
 
-import scala.concurrent.{ ExecutionContext, Future }
+import scala.concurrent.{ Await, ExecutionContext, Future }
+import scala.concurrent.duration.{ Duration, DurationInt }
 import scala.util.Try
 
 import com.typesafe.config.{ Config, ConfigException, ConfigFactory, ConfigRenderOptions, ConfigValueFactory }
 
-import org.nlogo.core.LibraryInfo
-import org.nlogo.core.{ LibraryManager => CoreLibraryManager }
+import org.nlogo.core.{ ExtensionInfo, LibraryManager => CoreLibraryManager, PackageDetails, PackageInfo }
 
 import scala.concurrent.ExecutionContext.Implicits.global
+
+import sttp.client4.DefaultFutureBackend
+import sttp.client4.quick.{ quickRequest, UriContext }
+import sttp.model.Uri
+
+import ujson.Obj
 
 object LibraryManager {
 
@@ -72,14 +78,16 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
 
   import LibraryManager.{ allLibsName, bundledsConfig }
 
-  private type InfoChangeCallback = Seq[LibraryInfo] => Unit
+  private type InfoChangeCallback = Seq[ExtensionInfo] => Unit
 
   private val userInstalledsPath = FileIO.perUserExtensionFile("installed-libraries.conf").toString
   private val extInstaller       = new ExtensionInstaller(userExtPath, unloadExtensions)
-  private val pkgInstaller       = new PackageInstaller(userPkgPath)
+  private val pkgInstaller       = new PackageInstaller(userPkgPath, getDetails)
 
-  private var libraries           = Seq[       LibraryInfo]()
+  private var extensions          = Seq[     ExtensionInfo]()
   private var infoChangeCallbacks = Seq[InfoChangeCallback]()
+
+  private var packageDetails = Map[String, PackageDetails]()
 
   val allLibsPath = FileIO.perUserExtensionFile(allLibsName).toString
 
@@ -94,46 +102,56 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
 
   reloadMetadata(true)
 
-  def getExtensionInfos = libraries.filter(_.isExtension)
+  def getExtensionInfos: Seq[ExtensionInfo] = extensions
 
-  override def lookupExtension(name: String, version: String): Option[LibraryInfo] =
-    libraries.find(ext => ext.codeName == name)
+  override def lookupExtension(name: String, version: String): Option[ExtensionInfo] =
+    extensions.find(ext => ext.name == name)
 
-  override def installExtension(ext: LibraryInfo): Unit = {
+  override def installExtension(ext: ExtensionInfo): Unit = {
     if (LibraryInfoDownloader.enabled) {
       extInstaller.install(ext)
       updateInstalledVersion("extensions", ext)
     }
   }
 
-  def uninstallExtension(ext: LibraryInfo): Unit = {
+  def uninstallExtension(ext: ExtensionInfo): Unit = {
     if (LibraryInfoDownloader.enabled) {
       extInstaller.uninstall(ext)
       updateInstalledVersion("extensions", ext, uninstall = true)
     }
   }
 
-  def getPackageInfos = libraries.filter(!_.isExtension)
+  def packageExists(pkg: PackageInfo): Boolean =
+    Files.exists(userPkgPath.resolve(s"${pkg.name}-${pkg.version}"))
 
-  def getLibraryInfos: Seq[LibraryInfo] =
-    libraries.sortBy(_.name)
+  def getDetails(info: PackageInfo): PackageDetailsRequest = {
+    packageDetails.get(info.name).map(PackageDetailsCached(_)).getOrElse {
+      val url: Uri = uri"https://packages.netlogo.org/api/v1/packages/${info.name}"
 
-  override def lookupPackage(name: String, version: String): Option[LibraryInfo] =
-    libraries.find(ext => ext.codeName == name)
+      PackageDetailsFetched(quickRequest.get(url).readTimeout(5.seconds).send(DefaultFutureBackend()).collect {
+        case response if response.isSuccess =>
+          val json: Obj = ujson.read(response.body).obj("latest").obj
 
-  override def installPackage(ext: LibraryInfo): Unit = {
-    if (LibraryInfoDownloader.enabled) {
-      pkgInstaller.install(ext)
-      updateInstalledVersion("packages", ext)
-      installDeps(ext)
+          val dets = PackageDetails(json("longDescription").str, json("homepage").strOpt.map(url => new URI(url).toURL),
+                                    json("license").str, new URI(json("bundleUrl").str).toURL, Map())
+
+          packageDetails += ((info.name, dets))
+
+          dets
+      })
     }
   }
 
-  def uninstallPackage(ext: LibraryInfo): Unit = {
+  override def installPackage(pkg: PackageInfo): Unit = {
     if (LibraryInfoDownloader.enabled) {
-      pkgInstaller.uninstall(ext)
-      updateInstalledVersion("packages", ext, uninstall = true)
+      pkgInstaller.install(pkg)
+      installDeps(pkg)
     }
+  }
+
+  def uninstallPackage(pkg: PackageInfo): Unit = {
+    if (LibraryInfoDownloader.enabled)
+      pkgInstaller.uninstall(pkg)
   }
 
   override def reloadMetadata(): Unit = reloadMetadata(false)
@@ -168,7 +186,7 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
       else
         ConfigFactory.parseFile(new File(userInstalledsPath))
 
-      Future(updateList(config, installedLibsConf, Seq("extensions", "packages"), useBundled))
+      Future(updateList(config, installedLibsConf, useBundled))
 
     } catch {
       case ex: ConfigException =>
@@ -181,21 +199,19 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
 
   }
 
-  private def updateList(config: Config, installedLibsConf: Config, categories: Seq[String], useBundled: Boolean): Future[Unit] = {
+  private def updateList(config: Config, installedLibsConf: Config, useBundled: Boolean): Future[Unit] = {
 
     import scala.jdk.CollectionConverters.ListHasAsScala
 
     def getStringOption(c: Config, path: String, default: Option[String] = None): Option[String] =
       if (c.hasPath(path)) Option(c.getString(path)) else default
 
-    def toLibraryInfo(config: Config, branchURL: URL, category: String): LibraryInfo = {
+    def toExtensionInfo(config: Config, branchURL: URL, category: String): ExtensionInfo = {
       val name        = config.getString("name")
       val codeName    = config.getString("codeName")
       val shortDesc   = config.getString("shortDescription")
       val longDesc    = config.getString("longDescription")
       val version     = config.getString("version")
-
-      val dependencies: Seq[String] = Try(config.getStringList("dependencies").asScala.toSeq).getOrElse(Seq())
 
       val homepage    = URI.create(config.getString("homepage")).toURL
 
@@ -204,35 +220,35 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
       val bundled              = useBundled && bundledsConfig.hasPath(installedVersionPath) && installedVersion.isEmpty
       val minNetLogoVersion    = getStringOption(config, "minNetLogoVersion")
 
-      LibraryInfo( name, codeName, shortDesc, longDesc, version, dependencies, homepage, bundled, installedVersion
-                 , minNetLogoVersion, branchURL, category == "extensions")
+      ExtensionInfo( name, codeName, shortDesc, longDesc, version, homepage, bundled, installedVersion
+                   , minNetLogoVersion, branchURL, 0 )
     }
 
-    def processCategory(category: String, branchURL: URL): Seq[LibraryInfo] = {
-      config.getConfigList(category).asScala.map(x => toLibraryInfo(x, branchURL, category)).toSeq
+    def processCategory(category: String, branchURL: URL): Seq[ExtensionInfo] = {
+      config.getConfigList(category).asScala.map(x => toExtensionInfo(x, branchURL, category)).toSeq
     }
 
     LibraryManager.branchURLFuture.map {
       branchURL => {
-        libraries = categories.flatMap(c => processCategory(c, branchURL)).sortBy(_.name)
-        infoChangeCallbacks.foreach(_.apply(libraries))
+        extensions = processCategory("extensions", branchURL)
+        infoChangeCallbacks.foreach(_.apply(extensions))
       }
 
     }
 
   }
 
-  private def updateInstalledVersion(category: String, lib: LibraryInfo, uninstall: Boolean = false) = synchronized {
+  private def updateInstalledVersion(category: String, ext: ExtensionInfo, uninstall: Boolean = false) = synchronized {
 
     val userInstalleds = ConfigFactory.parseFile(new File(userInstalledsPath))
 
     val updatedInstalleds =
       if (uninstall)
-        userInstalleds.withoutPath(s"""$category."${lib.codeName}"""")
+        userInstalleds.withoutPath(s"""$category."${ext.name}"""")
       else
         userInstalleds.withValue(
-          s"""$category."${lib.codeName}".installedVersion"""
-        , ConfigValueFactory.fromAnyRef(lib.version)
+          s"""$category."${ext.name}".installedVersion"""
+        , ConfigValueFactory.fromAnyRef(ext.version)
         )
 
     val renderOpts    = ConfigRenderOptions.defaults.setOriginComments(false)
@@ -243,24 +259,33 @@ class LibraryManager(userPkgPath: Path, userExtPath: Path, unloadExtensions: () 
 
   }
 
-  private def installDeps(info: LibraryInfo): Unit = {
-    PackageUtils.createSpec(info).foreach { spec =>
-      val installed: Seq[PackageSpec] = Option(userPkgPath.toFile.listFiles).getOrElse(Array[File]())
-                                          .flatMap(PackageUtils.createSpec).toSeq
-
-      val available: Seq[PackageSpec] = libraries.filter(!_.isExtension).flatMap(PackageUtils.createSpec)
-
-      PackageUtils.findDeps(spec, installed, available).foreach { pkg =>
-        libraries.find { info =>
-          info.codeName.toLowerCase == pkg.name && VersionSpec.parse(info.version).contains(pkg.version)
-        }.foreach { info =>
-          pkgInstaller.install(info)
-          updateInstalledVersion("packages", info)
-        }
-      }
-    }
+  private def installDeps(info: PackageInfo): Unit = {
+    getDetails(info).get.dependencies.foreach(println)
   }
 
+}
+
+sealed abstract trait PackageDetailsRequest {
+  def get: PackageDetails
+  def foreach(func: PackageDetails => Unit): Unit
+}
+
+case class PackageDetailsCached(details: PackageDetails) extends PackageDetailsRequest {
+  override def get: PackageDetails =
+    details
+
+  override def foreach(func: PackageDetails => Unit): Unit = {
+    func(details)
+  }
+}
+
+case class PackageDetailsFetched(details: Future[PackageDetails]) extends PackageDetailsRequest {
+  override def get: PackageDetails =
+    Await.result(details, Duration.Inf)
+
+  override def foreach(func: PackageDetails => Unit): Unit = {
+    details.foreach(func)(using ExecutionContext.global)
+  }
 }
 
 class DummyLibraryManager extends LibraryManager(PackageManager.remotePackagesPath, ExtensionManager.userExtensionsPath, () => ())

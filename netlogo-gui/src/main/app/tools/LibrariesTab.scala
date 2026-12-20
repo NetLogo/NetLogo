@@ -7,15 +7,15 @@ import java.awt.event.KeyEvent
 import java.io.IOException
 import java.nio.file.Path
 import java.util.Locale
-import javax.swing.{ Action, DefaultListModel, Icon, JLabel, JList, ListCellRenderer, ListModel }
+import javax.swing.{ Icon, JLabel, JList, ListCellRenderer }
 import javax.swing.border.LineBorder
-import javax.swing.event.{ AncestorEvent, AncestorListener, ListDataEvent, ListDataListener }
+import javax.swing.event.{ AncestorEvent, AncestorListener }
 
-import org.nlogo.api.{ AppInterface, LibraryInfoDownloader, LibraryManager, PackageDepException, Version }
-import org.nlogo.core.{ LibraryInfo, LibraryStatus, LocaleContext, Model, Token, TokenType }
+import org.nlogo.api.{ AppInterface, LibraryManager, PackageDepException, Version }
+import org.nlogo.core.{ ExtensionInfo, LibraryInfo, LibraryStatus, LocaleContext, Model, PackageInfo, Token, TokenType }
 import org.nlogo.swing.{ AutomationUtils, BoxAlign, BoxColumn, BoxRow, BrowserLauncher, Button, CheckBox, EmptyIcon,
-                         FilterableListModel, FocusUtils, MaximumHeight, OptionPane, ProgressDialog, ProgressTracker,
-                         RichAction, ScrollPane, TextArea, TextField, Utils, VerticalStrut, Zoomable, ZoomableBorder }
+                         FocusUtils, MaximumHeight, OptionPane, ProgressDialog, ProgressTracker, ScrollPane, TextArea,
+                         TextField, Utils, VerticalStrut, Zoomable, ZoomableBorder }
 import org.nlogo.theme.{ InterfaceColors, ThemeSync }
 import org.nlogo.workspace.ModelsLibrary
 
@@ -95,39 +95,37 @@ class LibrariesTab( category:        String
 
   import LibrariesTab._
 
-  private val libraries = manager.getLibraryInfos
-
   private def install(info: LibraryInfo): Unit = {
-    if (info.isExtension) {
-      manager.installExtension(info)
-    } else {
-      manager.installPackage(info)
+    info match {
+      case ext: ExtensionInfo =>
+        manager.installExtension(ext)
+
+      case pkg: PackageInfo =>
+        manager.installPackage(pkg)
     }
   }
 
   private def uninstall(info: LibraryInfo): Unit = {
-    if (info.isExtension) {
-      manager.uninstallExtension(info)
-    } else {
-      manager.uninstallPackage(info)
+    info match {
+      case ext: ExtensionInfo =>
+        manager.uninstallExtension(ext)
+
+      case pkg: PackageInfo =>
+        manager.uninstallPackage(pkg)
     }
   }
 
-  private val baseListModel = new DefaultListModel[LibraryInfo]
+  private val listModel = new LibraryListModel(filterLibs)
 
-  EventQueue.invokeLater { () => libraries.toArray.foreach(elem => baseListModel.addElement(elem)) }
+  EventQueue.invokeLater(() => listModel.setExtensions(manager.getExtensionInfos))
 
-  manager.onLibInfoChange {
-    libs =>
-      EventQueue.invokeLater {
-        () =>
-          baseListModel.clear()
-          libs.foreach(elem => baseListModel.addElement(elem))
-          updateSidebar()
-      }
+  manager.onLibInfoChange { exts =>
+    EventQueue.invokeLater(() => {
+      listModel.setExtensions(exts)
+      updateSidebar()
+    })
   }
 
-  private val listModel   = new FilterableListModel(baseListModel, filterLibs)
   private val libraryList = new JList[LibraryInfo](listModel) with FocusUtils with Zoomable with ThemeSync {
     setCellRenderer(new CellRenderer)
 
@@ -137,31 +135,17 @@ class LibrariesTab( category:        String
     }
   }
 
-  val updateAllAction: Action =
-    RichAction(loc"Update All") { _ =>
-
-      updateAllAction.setEnabled(false)
-
-      val libsToUpdate =
-        (0 until listModel.getSize).
-          map(listModel.getElementAt).
-          filter(_.status == LibraryStatus.CanUpdate)
-
-      perform(loc"Installing", libsToUpdate, wrappedInstall)
-
-    }
-
   private val magIcon = new JLabel with Zoomable {
     setIcon(Utils.iconScaledWithColor(this, "/images/find.png", 15, 15, () => InterfaceColors.toolbarImage()))
   }
 
   private val filterField = new TextField with MaximumHeight
 
-  private val extsCheck = new CheckBox(loc"Extensions", _ => listModel.refilter()) {
+  private val extsCheck = new CheckBox(loc"Extensions", _ => listModel.filter(filterField.getText)) {
     setSelected(true)
   }
 
-  private val pkgsCheck = new CheckBox(loc"Packages", _ => listModel.refilter()) {
+  private val pkgsCheck = new CheckBox(loc"Packages", _ => listModel.filter(filterField.getText)) {
     setSelected(true)
   }
 
@@ -170,8 +154,12 @@ class LibrariesTab( category:        String
   private val addToModelButton = new Button(loc"Add to Model", () => {
     val libs: Seq[LibraryInfo] = selectedValues.toSeq
 
-    val toInstall: Seq[LibraryInfo] = libs.filter { lib =>
-      lib.isVersionRequirementMet(Version.version) && lib.status != LibraryStatus.UpToDate
+    val toInstall: Seq[LibraryInfo] = libs.filter {
+      case ext: ExtensionInfo =>
+        ext.isVersionRequirementMet(Version.version) && ext.status != LibraryStatus.UpToDate
+
+      case pkg: PackageInfo =>
+        !manager.packageExists(pkg)
     }
 
     val selected: Array[Int] = libraryList.getSelectedIndices
@@ -179,7 +167,7 @@ class LibrariesTab( category:        String
     if (toInstall.isEmpty || perform(loc"Installing", toInstall, wrappedInstall)) {
       updateSource { source =>
         val (extensions, packages) = libs.partition(_.isExtension) match {
-          case (exts, pkgs) => (exts.map(_.codeName).toSet, pkgs.map(_.codeName).toSet)
+          case (exts, pkgs) => (exts.map(_.name).toSet, pkgs.map(_.name).toSet)
         }
 
         addExtsToSource(source, extensions, tokenizeSource) match {
@@ -208,7 +196,13 @@ class LibrariesTab( category:        String
   })
 
   private val homepageButton = new Button(loc"Homepage", () => {
-    BrowserLauncher.openURI(LibrariesTab.this, selectedValue.homepage.toURI)
+    (selectedValue match {
+      case ext: ExtensionInfo =>
+        Option(ext.homepage.toURI)
+
+      case pkg: PackageInfo =>
+        manager.getDetails(pkg).get.homepage.map(_.toURI)
+    }).foreach(BrowserLauncher.openURI(LibrariesTab.this, _))
   })
 
   private val info = new TextArea(2, 28) {
@@ -217,7 +211,7 @@ class LibrariesTab( category:        String
 
   private val infoScroll = new ScrollPane(info)
 
-  private val installedVersionLabel  = new JLabel(loc"Installed Version: ") with Zoomable {
+  private val modelVersionLabel = new JLabel(loc"In Model: ") with Zoomable {
     setBaseFont(getFont.deriveFont(Font.BOLD))
   }
 
@@ -229,9 +223,11 @@ class LibrariesTab( category:        String
     setBaseFont(getFont.deriveFont(Font.BOLD))
   }
 
-  private val installedVersion = new JLabel with Zoomable
+  private val modelVersion = new JLabel with Zoomable
   private val latestVersion = new JLabel with Zoomable
   private val minNetLogoVersion = new JLabel with Zoomable
+
+  private val modelVersionPanel = new BoxRow(Seq(modelVersionLabel, modelVersion))
 
   private val nlvPanel = new BoxRow(Seq(minNetLogoVersionLabel, minNetLogoVersion))
 
@@ -253,7 +249,7 @@ class LibrariesTab( category:        String
           homepageButton
         ), 6) with MaximumHeight,
         new VerticalStrut(6),
-        new BoxRow(Seq(installedVersionLabel, installedVersion)),
+        modelVersionPanel,
         new BoxRow(Seq(latestVersionLabel, latestVersion)),
         nlvPanel,
         new VerticalStrut(6),
@@ -261,36 +257,12 @@ class LibrariesTab( category:        String
       ))
     ), 6))
 
-    listModel.addListDataListener(
-      new ListDataListener {
-
-        override def intervalAdded(e: ListDataEvent): Unit =
-          if (canUpdateInRange(listModel, e.getIndex0, e.getIndex1))
-            updateAllAction.setEnabled(LibraryInfoDownloader.enabled && true)
-
-        override def intervalRemoved(e: ListDataEvent): Unit =
-          updateAllAction.setEnabled(LibraryInfoDownloader.enabled && canUpdate(listModel))
-
-        override def contentsChanged(e: ListDataEvent): Unit =
-          updateAllAction.setEnabled(LibraryInfoDownloader.enabled && canUpdate(listModel))
-
-      }
-    )
-
     libraryList.addListSelectionListener(_ => updateSidebar())
     libraryList.setSelectedIndex(0)
 
     filterField.getDocument.addDocumentListener(() => listModel.filter(filterField.getText))
 
-    updateAllAction.setEnabled(LibraryInfoDownloader.enabled && canUpdate(listModel))
-
     updateSidebar()
-
-    def canUpdate(model: ListModel[LibraryInfo]) = canUpdateInRange(model, 0, model.getSize - 1)
-    def canUpdateInRange(model: ListModel[LibraryInfo], index0: Int, index1: Int) =
-      (index0 to index1)
-        .map(model.getElementAt)
-        .exists(_.status == LibraryStatus.CanUpdate)
 
   }
 
@@ -314,40 +286,87 @@ class LibrariesTab( category:        String
 
   private def updateSidebar(): Unit = {
 
-    if (selectedValue != null) { // It's `null` when the download fails --JAB (3/6/19)
+    addToModelButton.setEnabled(selectedValues.exists(lib => !inModel(lib.name)))
+    homepageButton.setEnabled(numSelected == 1)
 
-      installedVersion .setText(selectedValue.installedVersionOpt.getOrElse("N/A"))
-      latestVersion    .setText(selectedValue.version)
-      minNetLogoVersion.setText(selectedValue.minNetLogoVersion.getOrElse(""))
-
-      nlvPanel.setVisible(numSelected == 1 && !selectedValue.minNetLogoVersion.isEmpty)
-
-      val infoText = if (numSelected != 1) {
-        null
-      } else {
-        if (selectedValue.isVersionRequirementMet(Version.version)) {
-          selectedValue.longDescription
+    selectedValue match {
+      case ext: ExtensionInfo =>
+        if (numSelected == 1 && inModel(ext.name)) {
+          modelVersionPanel.setVisible(true)
+          modelVersion.setText(ext.installedVersionOpt.getOrElse("N/A"))
         } else {
-          loc"""|This version of ${selectedValue.name} can only be used with NetLogo version
-                |${selectedValue.minNetLogoVersion.get} or newer.\n\nYou can download the latest version of NetLogo
-                |at https://www.netlogo.org/download\n\n${selectedValue.longDescription}"""
+          modelVersionPanel.setVisible(false)
         }
-      }
-      info.setText(infoText)
-      info.select(0, 0)
 
-      addToModelButton.setEnabled(selectedValues.exists(lib => !inModel(lib.codeName)))
-      homepageButton.setEnabled(numSelected == 1)
+        latestVersion.setText(ext.version)
+        minNetLogoVersion.setText(ext.minNetLogoVersion.getOrElse(""))
 
-      val homepageToolTip = if (numSelected == 1) selectedValue.homepage.toString else null
-      homepageButton.setToolTipText(homepageToolTip)
+        nlvPanel.setVisible(numSelected == 1 && !ext.minNetLogoVersion.isEmpty)
 
-    } else {
-      addToModelButton.setEnabled(false)
-      homepageButton.setEnabled(false)
+        if (numSelected == 1) {
+          if (ext.isVersionRequirementMet(Version.version)) {
+            info.setText(ext.longDescription)
+          } else {
+            info.setText(loc"""|This version of ${ext.displayName} can only be used with NetLogo version
+                               |${ext.minNetLogoVersion.get} or newer.\n\nYou can download the latest version of NetLogo
+                               |at https://www.netlogo.org/download\n\n${ext.longDescription}""")
+          }
+        } else {
+          info.setText("")
+        }
 
-      info.setText("")
-      info.select(0, 0)
+        info.select(0, 0)
+
+        if (numSelected == 1) {
+          homepageButton.setToolTipText(ext.homepage.toString)
+        } else {
+          homepageButton.setToolTipText(null)
+        }
+
+      case pkg: PackageInfo =>
+        if (numSelected == 1 && inModel(pkg.name)) {
+          modelVersionPanel.setVisible(true)
+          modelVersion.setText(moduleVersions(pkg.name).mkString(", "))
+        } else {
+          modelVersionPanel.setVisible(false)
+        }
+
+        latestVersion.setText(pkg.version)
+
+        nlvPanel.setVisible(false)
+
+        info.setText("Loading description...")
+        info.select(0, 0)
+
+        homepageButton.setToolTipText(null)
+        homepageButton.setEnabled(false)
+
+        manager.getDetails(pkg).foreach { details =>
+          def run(): Unit = {
+            info.setText(details.longDesc)
+            info.select(0, 0)
+
+            if (numSelected == 1) {
+              details.homepage.foreach { url =>
+                homepageButton.setToolTipText(url.toString)
+                homepageButton.setEnabled(true)
+              }
+            }
+          }
+
+          if (EventQueue.isDispatchThread) {
+            run()
+          } else {
+            EventQueue.invokeLater(() => run())
+          }
+        }
+
+      case null => // It's `null` when the download fails --JAB (3/6/19)
+        addToModelButton.setEnabled(false)
+        homepageButton.setEnabled(false)
+
+        info.setText("")
+        info.select(0, 0)
     }
 
     revalidate()
@@ -370,7 +389,12 @@ class LibrariesTab( category:        String
       true
     } catch {
       case ex: IOException =>
-        val message = loc"""|We couldn't download ${lib.downloadURL}.\n
+        val downloadURL: String = lib match {
+          case ext: ExtensionInfo => ext.downloadURL.toString
+          case pkg: PackageInfo => manager.getDetails(pkg).get.bundleURL.toString
+        }
+
+        val message = loc"""|We couldn't download $downloadURL.\n
                             |Check your Internet connectivity. If you think the URL is incorrect or unreachable,\n
                             |please report to us at https://github.com/NetLogo/NetLogo/issues, or to
                             |bugs@ccl.northwestern.edu, with details."""
@@ -390,7 +414,7 @@ class LibrariesTab( category:        String
 
   private def filterLibs(info: LibraryInfo, text: String): Boolean = {
     ((info.isExtension && extsCheck.isSelected) || (!info.isExtension && pkgsCheck.isSelected)) &&
-      s"${info.name}${info.shortDescription}".toLowerCase.contains(text.toLowerCase)
+      s"${info.name}${info.shortDesc}".toLowerCase.contains(text.toLowerCase)
   }
 
   private def inModel(name: String): Boolean = {
@@ -398,6 +422,9 @@ class LibrariesTab( category:        String
 
     model.extensions.contains(name) || model.modules.exists(_._1.name == name)
   }
+
+  private def moduleVersions(name: String): Set[String] =
+    app.getModel.modules.filter(_._1.name == name).map(_._2).toSet
 
   private def perform(opName: String, libs: Seq[LibraryInfo], fn: LibraryInfo => Boolean): Boolean = {
     val category: String = {
@@ -468,9 +495,9 @@ class LibrariesTab( category:        String
     override def getListCellRendererComponent(list: JList[? <: LibraryInfo], value: LibraryInfo, index: Int,
                                               isSelected: Boolean, hasFocus: Boolean): Component = {
 
-      iconLabel.setIcon(statusIcon(value.status, value.codeName))
-      nameLabel.setText(value.name)
-      descLabel.setText(value.shortDescription)
+      iconLabel.setIcon(statusIcon(value.status, value.name))
+      nameLabel.setText(value.displayName)
+      descLabel.setText(value.shortDesc)
       categoryLabel.setIcon(categoryIcon(value.isExtension))
 
       if (isSelected) {
@@ -520,11 +547,11 @@ class LibrariesTab( category:        String
     addToModelButton.syncTheme()
     homepageButton.syncTheme()
 
-    installedVersionLabel.setForeground(InterfaceColors.dialogText())
+    modelVersionLabel.setForeground(InterfaceColors.dialogText())
     latestVersionLabel.setForeground(InterfaceColors.dialogText())
     minNetLogoVersionLabel.setForeground(InterfaceColors.dialogText())
 
-    installedVersion.setForeground(InterfaceColors.dialogText())
+    modelVersion.setForeground(InterfaceColors.dialogText())
     latestVersion.setForeground(InterfaceColors.dialogText())
     minNetLogoVersion.setForeground(InterfaceColors.dialogText())
 

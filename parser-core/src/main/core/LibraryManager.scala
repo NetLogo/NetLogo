@@ -9,18 +9,16 @@ import scala.util.matching.Regex
 import LibraryStatus.{ CanInstall, CanUpdate, UpToDate }
 
 trait LibraryManager {
-  def installExtension(info: LibraryInfo): Unit
-  def lookupExtension(name: String, version: String): Option[LibraryInfo]
-  def installPackage(info: LibraryInfo): Unit
-  def lookupPackage(name: String, version: String): Option[LibraryInfo]
+  def installExtension(info: ExtensionInfo): Unit
+  def lookupExtension(name: String, version: String): Option[ExtensionInfo]
+  def installPackage(info: PackageInfo): Unit
   def reloadMetadata(): Unit
 }
 
 class DummyLibraryManager extends LibraryManager {
-  def installExtension(info: LibraryInfo): Unit = {}
-  def lookupExtension(name: String, version: String): Option[LibraryInfo] = None
-  def installPackage(info: LibraryInfo): Unit = {}
-  def lookupPackage(name: String, version: String): Option[LibraryInfo] = None
+  def installExtension(info: ExtensionInfo): Unit = {}
+  def lookupExtension(name: String, version: String): Option[ExtensionInfo] = None
+  def installPackage(info: PackageInfo): Unit = {}
   def reloadMetadata(): Unit = {}
 }
 
@@ -51,23 +49,33 @@ object LibraryInfo {
   }
 }
 
-case class LibraryInfo(
+sealed abstract trait LibraryInfo {
+  val name: String
+  val displayName: String
+  val shortDesc: String
+  val uploadTime: Long
+  val isExtension: Boolean
+
+  def status: LibraryStatus
+}
+
+case class ExtensionInfo(
+  displayName: String,
   name: String,
-  codeName: String,
-  shortDescription: String,
+  shortDesc: String,
   longDescription: String,
   version: String,
-  dependencies: Seq[String],
   homepage: URL,
   bundled: Boolean,
   installedVersionOpt: Option[String],
   minNetLogoVersion: Option[String],
   rootURL: URL,
-  isExtension: Boolean
-) {
+  uploadTime: Long
+) extends LibraryInfo {
 
+  override val isExtension = true
 
-  def status: LibraryStatus =
+  override def status: LibraryStatus =
     installedVersionOpt.map {
       installed =>
         if (LibraryInfo.isAvailableNewer(version, installed))
@@ -76,23 +84,12 @@ case class LibraryInfo(
           UpToDate
     }.getOrElse(CanInstall)
 
-  def canUninstall: Boolean =
-    status != LibraryStatus.CanInstall && !bundled
-
   def isVersionRequirementMet(currentVersion: String): Boolean =
     minNetLogoVersion.map( (v) =>
       VersionUtils.isNetLogoVersionString(v) && (VersionUtils.numericValue(currentVersion) >= VersionUtils.numericValue(v))
     ).getOrElse(true)
 
-  def downloadURL: URL = {
-    val path =
-      if (isExtension) {
-        s"$rootURL/extensions/$codeName-$version.zip"
-      } else {
-        s"$rootURL/packages/$codeName-$version.zip"
-      }
-    URI.create(path).toURL
-  }
+  val downloadURL: URL = URI.create(s"$rootURL/extensions/$name-$version.zip").toURL
 
   // We override `equals`, because we don't want to compare URLs directly. Checking equality
   // for URLs (which is what the case class would do otherwise), results in
@@ -104,6 +101,16 @@ case class LibraryInfo(
   }
 
 }
+
+case class PackageInfo(name: String, displayName: String, version: String, shortDesc: String, uploadTime: Long)
+  extends LibraryInfo {
+
+  override val isExtension = false
+  override val status: LibraryStatus = LibraryStatus.UpToDate
+}
+
+case class PackageDetails(longDesc: String, homepage: Option[URL], license: String, bundleURL: URL,
+                          dependencies: Map[String, String])
 
 sealed trait LibraryStatus
 

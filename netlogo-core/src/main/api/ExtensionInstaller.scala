@@ -9,11 +9,11 @@ import java.nio.file.attribute.BasicFileAttributes
 
 import net.lingala.zip4j.ZipFile
 
-import org.nlogo.core.LibraryInfo
+import org.nlogo.core.ExtensionInfo
 
 private[api] class ExtensionInstaller(userExtPath: Path, unloadExtensions: () => Unit) {
 
-  def install(ext: LibraryInfo): Unit = {
+  def install(ext: ExtensionInfo): Unit = {
 
     val conn = ext.downloadURL.openConnection.asInstanceOf[HttpURLConnection]
 
@@ -24,7 +24,7 @@ private[api] class ExtensionInstaller(userExtPath: Path, unloadExtensions: () =>
       val zipPath  = Files.createTempFile(basename, ".zip")
       Files.copy(conn.getInputStream, zipPath, StandardCopyOption.REPLACE_EXISTING)
 
-      val extDir = userExtPath.resolve(ext.codeName)
+      val extDir = userExtPath.resolve(ext.name)
       if (!Files.isDirectory(extDir))
         Files.createDirectory(extDir)
       else
@@ -39,9 +39,9 @@ private[api] class ExtensionInstaller(userExtPath: Path, unloadExtensions: () =>
 
   }
 
-  def uninstall(ext: LibraryInfo): Unit = {
+  def uninstall(ext: ExtensionInfo): Unit = {
 
-    val extDir = userExtPath.resolve(ext.codeName)
+    val extDir = userExtPath.resolve(ext.name)
 
     if (Files.exists(extDir))
 

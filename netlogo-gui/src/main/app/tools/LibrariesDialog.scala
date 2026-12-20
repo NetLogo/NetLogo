@@ -45,14 +45,12 @@ class LibrariesDialog( parent:          Frame
     }
     new CustomOptionPane(LibrariesDialog.this, loc"View Conflicting Libraries", scrollPane, OptionPane.Options.Ok)
   }: Unit)
-  private lazy val updateAllButton = new DialogButton(true, tab.updateAllAction)
 
   add(new BoxColumn(Seq(
     tab,
     new BoxRow(Seq(
       status,
-      libPathsButton,
-      updateAllButton
+      libPathsButton
     ), 6, BoxAlign.End)
   ), 10) {
     setBorder(new ZoomableBorder(10, 10, 10, 10))
@@ -99,7 +97,6 @@ class LibrariesDialog( parent:          Frame
 
     tab.syncTheme()
     libPathsButton.syncTheme()
-    updateAllButton.syncTheme()
   }
 
   private [app] def searchFor(text: String, expectedSize: Int): Option[Seq[LibraryInfo]] =
