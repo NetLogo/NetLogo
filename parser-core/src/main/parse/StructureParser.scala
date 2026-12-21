@@ -62,7 +62,7 @@ object StructureParser {
             case ((token @ Some(_), previousEntries), _) => (token, previousEntries)
           }
 
-          maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.token))
+          maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.startToken, x.endToken))
 
           val moduleCache: mutable.Map[String, (ProceduresMap, ProcedureTokensMap)] = mutable.Map()
 
@@ -92,7 +92,7 @@ object StructureParser {
                           ResolvedFile(path, path.stripPrefix(prefix).stripPrefix("/"), source)
 
                         case None =>
-                          exception(loc"Could not find $path", currentImport.token)
+                          exception(loc"Could not find $path", currentImport.startToken, currentImport.endToken)
                       }
                     }, versioned)
 
@@ -100,12 +100,13 @@ object StructureParser {
                     (files, false)
 
                   case Failure(ex) =>
-                    exception(ex.getMessage, currentImport.token)
+                    exception(ex.getMessage, currentImport.startToken, currentImport.endToken)
                 }
               }
 
               if (suppliedFiles.isEmpty) {
-                exception(loc"Could not find ${currentImport.getFullPath}", currentImport.token)
+                exception(loc"Could not find ${currentImport.getFullPath}", currentImport.startToken,
+                          currentImport.endToken)
               }
 
               for (currentFile <- suppliedFiles) {
@@ -116,7 +117,8 @@ object StructureParser {
                 val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
 
                 if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
-                  exception(loc"Selective import only works when importing directly from a module", currentImport.token)
+                  exception(loc"Selective import only works when importing directly from a module",
+                            currentImport.startToken, currentImport.endToken)
                 }
 
                 val prefix =
@@ -171,7 +173,7 @@ object StructureParser {
                     }
 
                   if ((importedNames -- exportedNames).nonEmpty) {
-                    exception(loc"Attempted to import a non-exported identifier", currentImport.token)
+                    exception(loc"Attempted to import a non-exported identifier", currentImport.startToken, currentImport.endToken)
                   }
 
                   def extractExported[V](
@@ -200,7 +202,8 @@ object StructureParser {
                     newResults.procedures,
                     renameMap,
                     currentImport.filename,
-                    currentImport.token
+                    currentImport.startToken,
+                    currentImport.endToken
                   )
                   val newProcedureTokens = addProcedureTokenAliases(
                     results.procedureTokens,
@@ -277,7 +280,8 @@ object StructureParser {
     newProcedures: ProceduresMap,
     renameMap: Map[String, String],
     module: Option[String],
-    importToken: Token
+    startToken: Token,
+    endToken: Token
   ): ProceduresMap = {
 
     val changedProcedures = newProcedures.removedAll(oldProcedures.keys)
@@ -296,7 +300,9 @@ object StructureParser {
 
     aliases.keys.find(x => oldProcedureKeys.contains(x)) match {
       case Some(x) => exception(loc"""|This statement is attempting to import a procedure called ${x._1}, but
-                                      |there is already another procedure with that name""", importToken)
+                                      |there is already another procedure with that name""",
+                                startToken,
+                                endToken)
       case None => ()
     }
 
@@ -456,7 +462,7 @@ object StructureParser {
       case combinators.Success(declarations, _) => {
         declarations.flatMap(x =>
           x match {
-            case StructureDeclarations.Import(components, prefix, _, _, _) =>
+            case StructureDeclarations.Import(components, prefix, _, _, _, _) =>
               Seq((prefix, components))
             case _ => Seq()
           })

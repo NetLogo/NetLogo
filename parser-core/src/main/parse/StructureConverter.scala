@@ -21,10 +21,10 @@ object StructureConverter {
               subprogram: Boolean): StructureResults = {
     val ims = declarations.collect {
       case i: ImportDecl =>
-        val tokenFilename = i.token.sourceLocation.filename
+        val tokenFilename = i.start.sourceLocation.filename
         val filename = if (tokenFilename.isEmpty()) None else Some(tokenFilename)
 
-        Import(filename, i.pathComponents, i.pathPrefix, i.pathAlias, i.importedIdentifiers, i.token)
+        Import(filename, i.pathComponents, i.pathPrefix, i.pathAlias, i.importedIdentifiers, i.start, i.end)
     }
     val exs = declarations.collect {
       case ex: ExportDecl =>

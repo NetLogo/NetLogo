@@ -51,9 +51,7 @@ object StructureDeclarations {
     // Map indicating what identifiers should be imported and optionally how they should be renamed.
     importedIdentifiers: Map[String, String],
 
-    token: Token
-  ) extends Declaration {
-    override val start: Token = token
-    override val end: Token = token
-  }
+    start: Token,
+    end: Token
+  ) extends Declaration
 }
