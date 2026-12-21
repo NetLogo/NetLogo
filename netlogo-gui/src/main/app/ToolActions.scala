@@ -182,6 +182,8 @@ class VerifyPackageAction(parent: Component, workspace: AbstractWorkspaceScala)
 
     PackageVerifier.verify(root, workspace.getCompilationEnvironment) match {
       case Success(VerifyResult(lock, size)) =>
+        FileDialog.setDirectory(root.getParent.toString)
+
         val dest: Path = Paths.get(FileDialog.showDirectories(frame, loc"Select Destination Directory"))
                     .resolve(s"${root.getFileName.toString}.zip")
 
