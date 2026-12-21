@@ -27,6 +27,8 @@ object PackageVerifier {
     }
 
     var lockedDeps = Map[(String, String), String]()
+    var missingDeps = Map[String, String]()
+
     var size = 0L
     var hasModule = false
 
@@ -79,7 +81,7 @@ object PackageVerifier {
                                                         |specification.""")
                       }
 
-                      lockedDeps += (((name, version.toString), module))
+                      lockedDeps += (((name.toLowerCase, version.toString), module))
                   }
                 } else if (root.relativize(path).toString.startsWith("..")) {
                   throw new VerifyException(loc"Module $module imports $full, which is outside of the package.")
@@ -89,7 +91,7 @@ object PackageVerifier {
                 throw new VerifyException(loc"Module $module imports $full, which is not from a published package.")
 
               case _ =>
-                throw new VerifyException(loc"Module $module imports $full, which cannot be found.")
+                missingDeps += ((full.toLowerCase, module))
             }
           }
 
@@ -124,12 +126,16 @@ object PackageVerifier {
                                                  .contentType("application/json")
                                                  .readTimeout(10.seconds)
                                                  .body(ujson.write(Obj(
-                                                   "specs" -> lockedDeps.keys.map { (name, version) =>
+                                                   "specs" -> (lockedDeps.keys.map { (name, version) =>
                                                      Obj(
                                                        "name" -> name,
                                                        "version" -> version
                                                      )
-                                                   }
+                                                   } ++ missingDeps.keys.map { name =>
+                                                    Obj(
+                                                      "name" -> name
+                                                    )
+                                                   })
                                                  ))).send(DefaultSyncBackend())
 
     if (!response.isSuccess)
@@ -139,8 +145,9 @@ object PackageVerifier {
       try {
         ujson.read(response.body)("results").arr.map(_.obj).flatMap { json =>
           val name: String = json("name").str
-          val version: String = json("version").str
-          val module: String = lockedDeps((name, version))
+          val version: String = json("version").strOpt.orElse(json("resolved").objOpt.flatMap(_("version").strOpt))
+                                  .getOrElse("")
+          val module: String = lockedDeps.get((name, version)).getOrElse(missingDeps(name))
 
           json("status").str match {
             case "unpublished" =>
