@@ -106,14 +106,16 @@ extends scala.util.parsing.combinator.Parsers {
 
   def importSimple: Parser[Import] =
     keyword("IMPORT") ~ importPath ~ opt(exactIdentifier("AS") ~> identifier) ^^ {
-      case keyword ~ (upCount, components) ~ pathAliasOption =>
-        Import(components.map(_.text.toUpperCase), upCount, pathAliasOption.map(_.name), Map(), keyword)
+      case keyword ~ (upCount, components) ~ pathAliasOption => {
+        val endToken = pathAliasOption.map(_.token).getOrElse(components.last)
+        Import(components.map(_.text.toUpperCase), upCount, pathAliasOption.map(_.name), Map(), keyword, endToken)
+      }
     }
 
   def importIdentifiers: Parser[Import] =
     keyword("IMPORT") ~ importedIdentifierList ~ exactIdentifier("FROM") ~ importPath ^^ {
       case keyword ~ importList ~ _ ~ (upCount, components) =>
-        Import(components.map(_.text.toUpperCase), upCount, None, importList, keyword)
+        Import(components.map(_.text.toUpperCase), upCount, None, importList, keyword, components.last)
     }
 
   def importPath: Parser[(Option[ImportPathPrefix], Seq[Token])] =

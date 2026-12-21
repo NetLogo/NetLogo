@@ -12,7 +12,8 @@ case class Import(
   pathPrefix: Option[ImportPathPrefix],
   pathAlias: Option[String],
   importedIdentifiers: Map[String, String],
-  token: Token
+  startToken: Token,
+  endToken: Token
 ) {
   def getFullPath: String = {
     val prefix = pathPrefix match {
