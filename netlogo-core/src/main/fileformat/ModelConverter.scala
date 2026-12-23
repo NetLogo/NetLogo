@@ -9,8 +9,8 @@ import scala.util.matching.Regex
 
 import org.nlogo.api.{ AutoConverter, AutoConvertable, FileIO }
 import org.nlogo.core.{ CompilationEnvironment, CompilationOperand, Dialect, ExtensionManager, Femto,
-                        FrontEndInterface, LibraryManager, LiteralParser, Model, Program, ResolvedModule,
-                        SourceRewriter, StructureResults, VersionUtils },
+                        FrontEndInterface, ImportPathPrefix, LibraryManager, LiteralParser, Model, Program,
+                        ResolvedModule, SourceRewriter, StructureResults, VersionUtils },
   FrontEndInterface.ProceduresMap
 
 import FileFormat.ModelConversion
@@ -57,8 +57,9 @@ class ModelConverter(
             def profilingEnabled = compilationEnv.profilingEnabled
             def resolvePath(path: String): String =
               FileIO.resolvePath(path, modelPath).map(_.normalize.toString).getOrElse(path)
-            def resolveModulePath(currentFile: Option[String], modulePath: Seq[String], save: Boolean) =
-              compilationEnv.resolveModulePath(currentFile, modulePath, save)
+            def resolveModulePath(currentFile: Option[String], importPathPrefix: Option[ImportPathPrefix],
+                                  modulePath: Seq[String], save: Boolean) =
+              compilationEnv.resolveModulePath(currentFile, importPathPrefix, modulePath, save)
             def findBundledInclude(path: String): Option[String] =
               compilationEnv.findBundledInclude(path)
             def findBundledImport(path: Seq[String]): Option[ResolvedModule] =

@@ -23,6 +23,10 @@ object Fail {
     exception(message, locatable.sourceLocation)
   def exception(message: String, location: SourceLocation): Nothing =
     exception(message, location.start, location.end, location.filename)
+  def exception(message: String, startToken: Token, endToken: Token): Nothing = {
+    require(startToken.filename == endToken.filename)
+    exception(message, startToken.start, endToken.end, startToken.filename)
+  }
   def exception(message: String, start: Int, end: Int, filename: String): Nothing =
     throw new CompilerException(message, start, end, filename)
 

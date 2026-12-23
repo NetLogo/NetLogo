@@ -56,8 +56,16 @@ msgstr ""
 msgid "Globals cannot be declared in a module"
 msgstr ""
 
-#: parser-core/src/main/parse/StructureCombinators.scala:135
+#: parser-core/src/main/parse/StructureCombinators.scala:143
 msgid "Identifier list contains duplicates"
+msgstr ""
+
+#: parser-core/src/main/parse/StructureCombinators.scala:124
+msgid "Import paths may not contain \"..\""
+msgstr ""
+
+#: parser-core/src/main/parse/StructureCombinators.scala:123
+msgid "Import paths may not contain \".\""
 msgstr ""
 
 #: parser-core/src/main/parse/StructureChecker.scala:85

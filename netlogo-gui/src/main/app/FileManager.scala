@@ -12,13 +12,13 @@ import scala.concurrent.{ ExecutionContext, Future }
 import scala.util.{ Failure, Try }
 
 import org.nlogo.analytics.Analytics
-import org.nlogo.core.{ BundledInclude, LocaleContext, Model }
 import org.nlogo.api.{ AbstractModelLoader, Exceptions, FileIO, LibraryManager, ModelReader, ModelSaver, ModelType,
-                       PackageManager, Version }, ModelReader.{ emptyModelPath, modelSuffix }
+                       Version }, ModelReader.{ emptyModelPath, modelSuffix }
 import org.nlogo.app.common.{ Actions, Dialogs, ExceptionCatchingAction, ModelConfig }, Actions.Ellipsis
 import org.nlogo.app.codetab.TemporaryCodeTab
 import org.nlogo.app.tools.{ ModelsLibraryDialog, NetLogoWebSaver }
 import org.nlogo.awt.{ Hierarchy, UserCancelException }
+import org.nlogo.core.{ BundledInclude, LocaleContext, Model, Token, TokenType }
 import org.nlogo.fileformat.{ FailedConversionResult, SuccessfulConversion }
 import org.nlogo.fileformat.FileFormat.ModelConversion
 import org.nlogo.nvm.IncludeSource
@@ -204,26 +204,25 @@ object FileManager {
                                               |current model's folder, one of its child folders, or the package
                                               |repository, and that it is included with a relative path.""")
 
-                def modelRelative: Option[String] = {
+                val relative: Option[String] =
                   Option(Paths.get(workspace.getModelDir).relativize(path).normalize.toString)
                     .filter(!_.startsWith("..")).map(PathUtils.standardize)
-                }
-
-                def repoRelative: Option[String] = {
-                  Option(PackageManager.remotePackagesPath.relativize(path).normalize.toString)
-                    .filter(!_.startsWith("..")).map(PathUtils.standardize).map(_.split("/", 2) match {
-
-                    case Array(dir, rest) =>
-                      s"${"-\\d+\\.\\d+\\.\\d+$".r.replaceFirstIn(dir, "")}/$rest"
-                  })
-                }
-
-                val relative: Option[String] = modelRelative.orElse(repoRelative)
 
                 relative match {
                   case Some(rel) =>
                     if (isImport) {
-                      BundledInclude(rel.toLowerCase, Files.readString(path), true)
+                      val source: String = Files.readString(path)
+
+                      if (workspace.compiler.tokenizeForColorization(source, workspace.getExtensionManager).exists {
+                        case Token(_, TokenType.AtKeyword, "@PACKAGE") => true
+                        case _ => false
+                      }) {
+                        throw BundleException(loc"""|This model imports a package, which cannot be bundled. To include
+                                                    |it with your model, you can either publish the package or move the
+                                                    |modules you need outside of the package.""")
+                      }
+
+                      BundledInclude(rel.toLowerCase, source, true)
                     } else {
                       BundledInclude(rel, Files.readString(path), false)
                     }
@@ -231,8 +230,8 @@ object FileManager {
                   case _ =>
                     throw BundleException(loc"""|This model includes a file located above the current model's folder,
                                                 |which cannot be bundled. To bundle it with the model, ensure that it is
-                                                |located in the current model's folder, one of its child folders, or the
-                                                |package repository, and that it is included with a relative path.""")
+                                                |located in the current model's folder or one of its child folders, and
+                                                |that it is included with a relative path.""")
                 }
             }.toSeq
 
