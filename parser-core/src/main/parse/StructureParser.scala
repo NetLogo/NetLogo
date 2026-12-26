@@ -129,17 +129,17 @@ object StructureParser {
 
                     val rawPrefix = if (path.nonEmpty) {
                       val basePrefix = s"$butLastImportComponent:"
-                      val stripped = s"${path.stripPrefix(basePrefix)}:"
 
                       if (versioned) {
                         val versionRegex: Regex = """(.+)-(?:.+?):(.+)""".r
 
-                        stripped match {
-                          case versionRegex(head, tail) =>
-                            s"$head:$tail"
+                        path match {
+                          case versionRegex(head, tail) => {
+                            s"$head:$tail:".stripPrefix(basePrefix)
+                          }
                         }
                       } else {
-                        stripped
+                        s"$path:".stripPrefix(basePrefix)
                       }
                     } else {
                       s"$lastImportComponent:"
