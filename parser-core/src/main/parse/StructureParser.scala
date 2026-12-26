@@ -22,7 +22,7 @@ import scala.collection.immutable.ListMap
 import scala.collection.mutable
 import java.util.Locale
 import org.nlogo.core.{ BundledModule, CompilationEnvironment, CompilationOperand, CompilerException, ErrorSource,
-                        FileModule, Import, LocaleContext, ProcedureSyntax, Program, ResolvedFile,
+                        FileModule, Import, ImportPathPrefix, LocaleContext, ProcedureSyntax, Program, ResolvedFile,
                         StructureDeclarations, StructureResults, Token, TokenizerInterface, TokenType }
 import org.nlogo.core.Fail._
 import org.nlogo.core.FrontEndInterface.{ ProceduresMap, ProcedureTokensMap }
@@ -52,17 +52,17 @@ object StructureParser {
         else {
           // Check for duplicate import statements. We're doing this check instead of relying on the duplicate symbol
           // check so that we can provide a more specific error message.
-          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set())) {
-            case ((None, previousNames), x) => {
-              val maybeDuplicate = if (previousNames.contains(x.pathComponents)) Some(x) else None
-              (maybeDuplicate, previousNames + x.pathComponents)
+          val (maybeDuplicateImport, _) = firstResults.imports.foldLeft((None: Option[Import], Set.empty[(Option[ImportPathPrefix], Seq[String])])) {
+            case ((None, previousEntries), x) => {
+              val maybeDuplicate = if (previousEntries.contains((x.pathPrefix, x.pathComponents))) Some(x) else None
+              (maybeDuplicate, previousEntries + ((x.pathPrefix, x.pathComponents)))
             }
 
-            // No need to update previousNames now that we've found something
-            case ((token @ Some(_), previousNames), _) => (token, previousNames)
+            // No need to update previousEntries now that we've found something
+            case ((token @ Some(_), previousEntries), _) => (token, previousEntries)
           }
 
-          maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.token))
+          maybeDuplicateImport.foreach(x => exception(loc"Attempted to import a module multiple times", x.startToken, x.endToken))
 
           val moduleCache: mutable.Map[String, (ProceduresMap, ProcedureTokensMap)] = mutable.Map()
 
@@ -82,16 +82,17 @@ object StructureParser {
 
               val (suppliedFiles, versioned) = {
                 compilationEnvironment.findBundledImport(currentImport.pathComponents).fold {
-                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathComponents, true)
+                  compilationEnvironment.resolveModulePath(currentImport.filename, currentImport.pathPrefix,
+                                                           currentImport.pathComponents, true)
                 }(Success(_)) match {
                   case Success(FileModule(prefix, _, paths, versioned)) =>
                     (paths.map { path =>
                       includeFile(compilationEnvironment, path) match {
                         case Some((_, source)) =>
-                          ResolvedFile(path, path.stripPrefix(prefix), source)
+                          ResolvedFile(path, path.stripPrefix(prefix).stripPrefix("/"), source)
 
                         case None =>
-                          exception(loc"Could not find $path", currentImport.token)
+                          exception(loc"Could not find $path", currentImport.startToken, currentImport.endToken)
                       }
                     }, versioned)
 
@@ -99,12 +100,13 @@ object StructureParser {
                     (files, false)
 
                   case Failure(ex) =>
-                    exception(ex.getMessage, currentImport.token)
+                    exception(ex.getMessage, currentImport.startToken, currentImport.endToken)
                 }
               }
 
               if (suppliedFiles.isEmpty) {
-                exception(loc"Could not find ${currentImport.pathComponents.mkString(":")}", currentImport.token)
+                exception(loc"Could not find ${currentImport.getFullPath}", currentImport.startToken,
+                          currentImport.endToken)
               }
 
               for (currentFile <- suppliedFiles) {
@@ -115,36 +117,38 @@ object StructureParser {
                 val isSelectiveImport = currentImport.importedIdentifiers.nonEmpty
 
                 if (isSelectiveImport && modulePathComponentCount < pathComponentCount) {
-                  exception(loc"Selective import only works when importing directly from a module", currentImport.token)
+                  exception(loc"Selective import only works when importing directly from a module",
+                            currentImport.startToken, currentImport.endToken)
                 }
 
                 val prefix =
-                  currentImport.pathAlias match {
-                    case Some(x) => s"$x:"
-                    case None =>
-                      if (isSelectiveImport) {
-                        ""
-                      } else {
-                        val path = relativePath.replace("/", ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
+                  if (isSelectiveImport) {
+                    ""
+                  } else {
+                    val path = relativePath.replace("/", ":").toUpperCase(Locale.ROOT).stripSuffix(".NLM")
 
-                        if (path.nonEmpty) {
-                          val basePrefix = s"$butLastImportComponent:"
-                          val stripped = s"${path.stripPrefix(basePrefix)}:"
+                    val rawPrefix = if (path.nonEmpty) {
+                      val basePrefix = s"$butLastImportComponent:"
 
-                          if (versioned) {
-                            val versionRegex: Regex = """(.+)-(?:.+?):(.+)""".r
+                      if (versioned) {
+                        val versionRegex: Regex = """(.+)-(?:.+?):(.+)""".r
 
-                            stripped match {
-                              case versionRegex(head, tail) =>
-                                s"$head:$tail"
-                            }
-                          } else {
-                            stripped
+                        path match {
+                          case versionRegex(head, tail) => {
+                            s"$head:$tail:".stripPrefix(basePrefix)
                           }
-                        } else {
-                          lastImportComponent
                         }
+                      } else {
+                        s"$path:".stripPrefix(basePrefix)
                       }
+                    } else {
+                      s"$lastImportComponent:"
+                    }
+
+                    currentImport.pathAlias match {
+                      case Some(x) => rawPrefix.replaceFirst(s"^.*?:", s"$x:")
+                      case None => rawPrefix
+                    }
                   }
 
                 val modelExtensions = newResults.extensions.map(_._1.value).toSet
@@ -169,7 +173,7 @@ object StructureParser {
                     }
 
                   if ((importedNames -- exportedNames).nonEmpty) {
-                    exception(loc"Attempted to import a non-exported identifier", currentImport.token)
+                    exception(loc"Attempted to import a non-exported identifier", currentImport.startToken, currentImport.endToken)
                   }
 
                   def extractExported[V](
@@ -198,7 +202,8 @@ object StructureParser {
                     newResults.procedures,
                     renameMap,
                     currentImport.filename,
-                    currentImport.token
+                    currentImport.startToken,
+                    currentImport.endToken
                   )
                   val newProcedureTokens = addProcedureTokenAliases(
                     results.procedureTokens,
@@ -275,7 +280,8 @@ object StructureParser {
     newProcedures: ProceduresMap,
     renameMap: Map[String, String],
     module: Option[String],
-    importToken: Token
+    startToken: Token,
+    endToken: Token
   ): ProceduresMap = {
 
     val changedProcedures = newProcedures.removedAll(oldProcedures.keys)
@@ -294,7 +300,9 @@ object StructureParser {
 
     aliases.keys.find(x => oldProcedureKeys.contains(x)) match {
       case Some(x) => exception(loc"""|This statement is attempting to import a procedure called ${x._1}, but
-                                      |there is already another procedure with that name""", importToken)
+                                      |there is already another procedure with that name""",
+                                startToken,
+                                endToken)
       case None => ()
     }
 
@@ -446,7 +454,7 @@ object StructureParser {
   }
 
   @throws(classOf[CompilerException])
-  def findImports(tokens: Iterator[Token]): Seq[Seq[String]] = {
+  def findImports(tokens: Iterator[Token]): Seq[(Option[ImportPathPrefix], Seq[String])] = {
     val reader = new SeqReader[Token](tokens.filter(_.tpe != TokenType.Comment).map(Namer0).to(LazyList), _.start)
     val combinators = new StructureCombinators
 
@@ -454,7 +462,8 @@ object StructureParser {
       case combinators.Success(declarations, _) => {
         declarations.flatMap(x =>
           x match {
-            case StructureDeclarations.Import(pathComponents, _, _, _) => Seq(pathComponents)
+            case StructureDeclarations.Import(components, prefix, _, _, _, _) =>
+              Seq((prefix, components))
             case _ => Seq()
           })
       }

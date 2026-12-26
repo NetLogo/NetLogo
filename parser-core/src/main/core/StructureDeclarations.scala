@@ -42,15 +42,16 @@ object StructureDeclarations {
     // List of all components in the module path.
     pathComponents: Seq[String],
 
+    // Import path prefix ("UP" or "@PACKAGE"), if any
+    pathPrefix: Option[ImportPathPrefix],
+
     // Alias for the module path.
     pathAlias: Option[String],
 
     // Map indicating what identifiers should be imported and optionally how they should be renamed.
     importedIdentifiers: Map[String, String],
 
-    token: Token
-  ) extends Declaration {
-    override val start: Token = token
-    override val end: Token = token
-  }
+    start: Token,
+    end: Token
+  ) extends Declaration
 }

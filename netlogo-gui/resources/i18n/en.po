@@ -1637,7 +1637,7 @@ msgstr "HubNet Client Editor"
 msgid "HubNet Control Center"
 msgstr "HubNet Control Center"
 
-#: parser-core/src/main/parse/StructureCombinators.scala:135
+#: parser-core/src/main/parse/StructureCombinators.scala:143
 msgid "Identifier list contains duplicates"
 msgstr "Identifier list contains duplicates"
 
@@ -1721,6 +1721,14 @@ msgstr "Import from Library..."
 #: netlogo-gui/src/main/shape/editor/ManagerDialog.scala:44
 msgid "Import from Model..."
 msgstr "Import from Model..."
+
+#: parser-core/src/main/parse/StructureCombinators.scala:124
+msgid "Import paths may not contain \"..\""
+msgstr "Import paths may not contain \"..\""
+
+#: parser-core/src/main/parse/StructureCombinators.scala:123
+msgid "Import paths may not contain \".\""
+msgstr "Import paths may not contain \".\""
 
 #: parser-core/src/main/parse/StructureChecker.scala:85
 msgid "Import paths may not contain slash or the system path separator"
